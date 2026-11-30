@@ -9,10 +9,242 @@
       "history"
     ]
   },
-  "Entre23": {
+  "Entre03": {
+    "characteristic_fr": [
+      "La Recherche"
+    ],
+    "characteristic": [
+      "La Recherche"
+    ],
+    "history_fr": [
+      "La Recherche",
+      "l’Espérance"
+    ],
+    "history": [
+      "L'Espérance",
+      "La Recherche",
+      "L' Espérance"
+    ]
+  },
+  "Entre09": {
+    "characteristic_fr": [
+      "La Recherche",
+      "L’Espérance"
+    ],
     "characteristic": [
       "La Recherche",
       "L’Espérance"
+    ]
+  },
+  "Entre13": {
+    "characteristic_fr": [
+      "La Recherche",
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "La Recherche",
+      "L’Espérance"
+    ]
+  },
+  "Entre14": {
+    "history_fr": [
+      "La Recherche",
+      "L’Espérance"
+    ]
+  },
+  "Entre15": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "L’Espérance"
+    ]
+  },
+  "Entre16": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "L’Espérance"
+    ]
+  },
+  "Entre17": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "L’Espérance"
+    ]
+  },
+  "Entre23": {
+    "characteristic_fr": [
+      "La Recherche",
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "La Recherche",
+      "L’Espérance"
+    ]
+  },
+  "Entre26": {
+    "history_fr": [
+      "L’Espérance",
+      "La Recherche"
+    ],
+    "history": [
+      "L’Espérance",
+      "La Recherche"
+    ]
+  },
+  "Entre27": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ]
+  },
+  "Entre29": {
+    "characteristic_fr": [
+      "La Recherche",
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "La Recherche",
+      "L’Espérance"
+    ]
+  },
+  "Entre30": {
+    "history_fr": [
+      "La Recherche",
+      "l’Espérance"
+    ],
+    "history": [
+      "La Recherche",
+      "L' Espérance"
+    ]
+  },
+  "Entre31": {
+    "history_fr": [
+      "La Recherche",
+      "L’Espérance"
+    ],
+    "history": [
+      "La Recherche",
+      "L’Espérance"
+    ]
+  },
+  "Entre32": {
+    "characteristic_fr": [
+      "La Recherche"
+    ],
+    "characteristic": [
+      "La Recherche"
+    ]
+  },
+  "Entre34": {
+    "characteristic_fr": [
+      "La Recherche",
+      "l’Espérance"
+    ],
+    "characteristic": [
+      "La Recherche",
+      "L'Espérance"
+    ]
+  },
+  "Entre41": {
+    "characteristic_fr": [
+      "La Recherche"
+    ],
+    "characteristic": [
+      "La Recherche"
+    ]
+  },
+  "Entre43": {
+    "characteristic_fr": [
+      "La Recherche",
+      "Patriote"
+    ],
+    "characteristic": [
+      "La Recherche",
+      "Le Patriote"
+    ]
+  },
+  "Entre46": {
+    "characteristic_fr": [
+      "La Recherche",
+      "l’Espérance"
+    ],
+    "characteristic": [
+      "La Recherche",
+      "l' Espérance"
+    ]
+  },
+  "Entre47": {
+    "characteristic_fr": [
+      "l’Espérance"
+    ],
+    "characteristic": [
+      "L'Espérance"
+    ]
+  },
+  "Entre48": {
+    "characteristic_fr": [
+      "La Recherche"
+    ],
+    "characteristic": [
+      "La Recherche"
+    ]
+  },
+  "Entre56": {
+    "characteristic_fr": [
+      "La Recherche"
+    ],
+    "characteristic": [
+      "La Recherche"
+    ]
+  },
+  "Entre57": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "L’Espérance"
+    ]
+  },
+  "Entre58": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "L’Espérance"
+    ],
+    "history_fr": [
+      "L’Espérance"
+    ],
+    "history": [
+      "L’Espérance"
+    ]
+  },
+  "Entre60": {
+    "characteristic_fr": [
+      "l’Espérance"
+    ],
+    "characteristic": [
+      "Espérance"
+    ]
+  },
+  "Entre65": {
+    "characteristic_fr": [
+      "L’Espérance"
+    ],
+    "characteristic": [
+      "L’Espérance"
+    ]
+  },
+  "Baudin050": {
+    "history_fr": [
+      "le Géographe"
+    ],
+    "history": [
+      "Le Géographe"
     ]
   },
   "Baudin064": {
@@ -95,6 +327,14 @@
   },
   "Baudin088": {
     "characteristic_fr": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin089": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
       "Le Géographe"
     ]
   },
@@ -344,6 +584,14 @@
       "Histoire philosophique et politique des établissements et du commerce des Européens dans les deux Indes"
     ]
   },
+  "Baudin144": {
+    "history_fr": [
+      "Casuarina"
+    ],
+    "history": [
+      "Le Casuarina"
+    ]
+  },
   "Baudin150": {
     "history_fr": [
       "Considérations sur les diverses méthodes à suivre dans l’observation des peuples sauvages."
@@ -427,6 +675,14 @@
       "Voyage dans les mers de l’Inde"
     ]
   },
+  "Baudin189": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
+      "Le Géographe"
+    ]
+  },
   "Baudin195": {
     "history_fr": [
       "Origines gauloises,"
@@ -454,6 +710,14 @@
       "Alexandre"
     ]
   },
+  "Baudin208": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
+      "Le Géographe"
+    ]
+  },
   "Baudin209": {
     "characteristic_fr": [
       "La Boudeuse",
@@ -474,9 +738,13 @@
       "Le Géographe"
     ],
     "history_fr": [
-      "Casuarina"
+      "Casuarina",
+      "Le Géographe",
+      "le Casuarina"
     ],
     "history": [
+      "Casuarina",
+      "Le Géographe",
       "Le Casuarina"
     ]
   },
@@ -547,6 +815,12 @@
     ]
   },
   "Baudin246": {
+    "characteristic_fr": [
+      "Universa medicina"
+    ],
+    "characteristic": [
+      "Universa medicina"
+    ],
     "history_fr": [
       "Cosmotheoria"
     ],
@@ -613,6 +887,166 @@
       "Le Géographe"
     ]
   },
+  "Baudin277": {
+    "characteristic_fr": [
+      "Géographe"
+    ],
+    "characteristic": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin284": {
+    "history_fr": [
+      "le Voltigeur"
+    ],
+    "history": [
+      "Le Voltigeur"
+    ]
+  },
+  "Baudin285": {
+    "characteristic_fr": [
+      "Voyage pittoresque de la Grèce"
+    ],
+    "characteristic": [
+      "Voyage pittoresque de la Grèce"
+    ],
+    "history_fr": [
+      "Voyage pittoresque de la Grèce"
+    ],
+    "history": [
+      "Voyage pittoresque de la Grèce"
+    ]
+  },
+  "Baudin287": {
+    "characteristic_fr": [
+      "Histoire des navigations aux terres australes"
+    ],
+    "characteristic": [
+      "Histoire des navigations aux terres australes"
+    ],
+    "history_fr": [
+      "Histoire des navigations aux terres australes",
+      "Géographe",
+      "Naturaliste"
+    ],
+    "history": [
+      "Le Géographe",
+      "Le Naturaliste",
+      "Histoire des navigations aux terres australes"
+    ]
+  },
+  "Baudin296": {
+    "history_fr": [
+      "Voyage dans la Basse et la Haute Égypte"
+    ],
+    "history": [
+      "Voyage dans la Basse et la Haute Égypte"
+    ]
+  },
+  "Baudin297": {
+    "characteristic_fr": [
+      "Voyage de découvertes aux terres australes"
+    ]
+  },
+  "Baudin303": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin306": {
+    "characteristic_fr": [
+      "Mémoire sur les moyens d’accélérer les progrès de l’économie rurale en France",
+      "Mémoire sur la liberté de la presse"
+    ],
+    "characteristic": [
+      "Mémoire sur les moyens d’accélérer les progrès de l’économie rurale en France",
+      "Mémoire sur la liberté de la presse"
+    ]
+  },
+  "Baudin309": {
+    "history_fr": [
+      "le Neptune oriental,"
+    ],
+    "history": [
+      "the Neptune oriental"
+    ]
+  },
+  "Baudin310": {
+    "characteristic_fr": [
+      "Voyage de découvertes aux terres australes,",
+      "Géographe"
+    ],
+    "characteristic": [
+      "Voyage de découvertes aux terres australes",
+      "Le Géographe"
+    ]
+  },
+  "Baudin313": {
+    "characteristic_fr": [
+      "le Géographe"
+    ],
+    "characteristic": [
+      "Le Géographe"
+    ],
+    "history_fr": [
+      "Géographe."
+    ],
+    "history": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin315": {
+    "characteristic_fr": [
+      "l’Encyclopédie méthodique"
+    ],
+    "characteristic": [
+      "Encyclopédie méthodique"
+    ],
+    "history_fr": [
+      "Voyage dans l’Empire Othoman, l’Égypte et la Perse"
+    ],
+    "history": [
+      "Voyage dans l’Empire Othoman, l’Égypte et la Perse"
+    ]
+  },
+  "Baudin318": {
+    "characteristic_fr": [
+      "Voyages du chevalier Chardin en Perse et autres lieux de l’Orient"
+    ],
+    "characteristic": [
+      "Voyages du chevalier Chardin en Perse et autres lieux de l’Orient"
+    ],
+    "history_fr": [
+      "Voyages"
+    ],
+    "history": [
+      "Voyages"
+    ]
+  },
+  "Baudin320": {
+    "characteristic_fr": [
+      "Géographe"
+    ],
+    "characteristic": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin322": {
+    "characteristic_fr": [
+      "Sirius"
+    ]
+  },
+  "Baudin328": {
+    "characteristic_fr": [
+      "Casuarina"
+    ],
+    "characteristic": [
+      "Le Casuarina"
+    ]
+  },
   "Baudin329": {
     "history_fr": [
       "Précis d’observations de chirurgie faites à l’Hôtel-Dieu de Lyon",
@@ -625,9 +1059,199 @@
       "De la médecine interne appliquée aux maladies chirurgicales"
     ]
   },
+  "Baudin331": {
+    "characteristic_fr": [
+      "Géographe",
+      "le Naturaliste"
+    ],
+    "characteristic": [
+      "Le Géographe",
+      "Le Naturaliste"
+    ],
+    "history_fr": [
+      "Casuarina"
+    ],
+    "history": [
+      "Le Casuarina"
+    ]
+  },
+  "Baudin333": {
+    "history_fr": [
+      "Essai sur la Médecine du Cœur"
+    ],
+    "history": [
+      "Essai sur la Médecine du Cœur"
+    ]
+  },
+  "Baudin336": {
+    "history_fr": [
+      "Voyage à Madagascar et aux Indes orientales",
+      "Géographe"
+    ],
+    "history": [
+      "Voyage à Madagascar et aux Indes orientales",
+      "Le Géographe"
+    ]
+  },
+  "Baudin337": {
+    "history_fr": [
+      "Son Histoire naturelle du Sénégal",
+      "Observations sur l’anthropologie"
+    ],
+    "history": [
+      "Histoire naturelle du Sénégal",
+      "Observations sur l’anthropologie"
+    ]
+  },
+  "Baudin339": {
+    "characteristic_fr": [
+      "Géographe",
+      "Casuarina"
+    ],
+    "characteristic": [
+      "Le Géographe",
+      "Le Casuarina"
+    ],
+    "history_fr": [
+      "Casuarina",
+      "Le Casuarina",
+      "le Casuarina"
+    ],
+    "history": [
+      "Le Casuarina",
+      "le Casuarina"
+    ]
+  },
+  "Baudin340": {
+    "history_fr": [
+      "du Casuarina"
+    ],
+    "history": [
+      "Le Casuarina"
+    ]
+  },
+  "Baudin343": {
+    "characteristic_fr": [
+      "Naturaliste",
+      "Le Géographe",
+      "Le Casuarina"
+    ],
+    "characteristic": [
+      "Le Naturaliste",
+      "Le Géographe",
+      "Le Casuarina"
+    ]
+  },
+  "Baudin344": {
+    "characteristic_fr": [
+      "Casuarina"
+    ],
+    "characteristic": [
+      "the Casuarina"
+    ]
+  },
+  "Baudin347": {
+    "characteristic_fr": [
+      "Naturaliste",
+      "Le Géographe",
+      "Le Casuarina"
+    ]
+  },
+  "Baudin348": {
+    "characteristic_fr": [
+      "Le Naturaliste",
+      "Le Géographe"
+    ],
+    "characteristic": [
+      "Le Naturaliste",
+      "Le Géographe."
+    ]
+  },
+  "Baudin352": {
+    "characteristic_fr": [
+      "Instruction sur un nouveau quartier de réduction"
+    ],
+    "characteristic": [
+      "Instructions for a New Reduction Instrument"
+    ]
+  },
   "Baudin355": {
     "history_fr": [
       "Catalogue des Substances Minérales Recueillies pendant le Voyage de découvertes commandé par le Capitaine Baudin"
+    ]
+  },
+  "Baudin358": {
+    "history_fr": [
+      "l’Astrolabe"
+    ],
+    "history": [
+      "l' Astrolabe"
+    ]
+  },
+  "Baudin372": {
+    "characteristic_fr": [
+      "Géographe"
+    ],
+    "characteristic": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin373": {
+    "history_fr": [
+      "le Naturaliste"
+    ],
+    "history": [
+      "Le Naturaliste"
+    ]
+  },
+  "Baudin375": {
+    "characteristic_fr": [
+      "le Naturaliste,",
+      "le Géographe"
+    ],
+    "characteristic": [
+      "Le Naturaliste",
+      "Le Géographe"
+    ]
+  },
+  "Baudin377": {
+    "characteristic_fr": [
+      "Naturaliste",
+      "le Géographe"
+    ],
+    "characteristic": [
+      "Le Naturaliste",
+      "Le Géographe"
+    ]
+  },
+  "Baudin378": {
+    "characteristic_fr": [
+      "Géographe",
+      "le Naturaliste"
+    ]
+  },
+  "Baudin390": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
+      "Le Géographe"
+    ]
+  },
+  "Baudin391": {
+    "characteristic_fr": [
+      "e Naturaliste",
+      "Géographe"
+    ],
+    "characteristic": [
+      "Le Naturaliste",
+      "Le Géographe"
+    ],
+    "history_fr": [
+      "le Naturaliste"
+    ],
+    "history": [
+      "Le Naturaliste"
     ]
   },
   "Baudin399": {
@@ -693,6 +1317,14 @@
   "Baudin415": {
     "history_fr": [
       "Le Casuarina"
+    ]
+  },
+  "Baudin417": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
+      "le Géographe"
     ]
   },
   "Baudin433": {
@@ -886,6 +1518,14 @@
       "le Casuarina"
     ]
   },
+  "Baudin492": {
+    "history_fr": [
+      "Théorie générale des équations algébriques"
+    ],
+    "history": [
+      "Théorie générale des équations algébriques"
+    ]
+  },
   "Baudin495": {
     "history_fr": [
       "Géographe"
@@ -1020,6 +1660,14 @@
   "Baudin596": {
     "history_fr": [
       "Le Géographe"
+    ]
+  },
+  "Baudin603": {
+    "history_fr": [
+      "Le Voltigeur"
+    ],
+    "history": [
+      "Le Voltigeur."
     ]
   }
 }
