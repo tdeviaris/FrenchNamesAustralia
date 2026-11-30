@@ -4,14 +4,15 @@ import test from 'node:test';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 
-test('popup italics match the current Baudin and d\'Entrecasteaux narratives', async () => {
-  const [metadata, baudin, entrecasteaux] = await Promise.all([
+test('popup italics match the current Baudin, d\'Entrecasteaux and Flinders narratives', async () => {
+  const [metadata, baudin, entrecasteaux, flinders] = await Promise.all([
     readJson('data/popup_italics.json'),
     readJson('data/baudin.json'),
     readJson('data/entrecasteaux.json'),
+    readJson('data/flinders.json'),
   ]);
   const placesByCode = new Map(
-    [...baudin, ...entrecasteaux].map((place) => [place.code, place]),
+    [...baudin, ...entrecasteaux, ...flinders].map((place) => [place.code, place]),
   );
 
   for (const [code, fields] of Object.entries(metadata)) {

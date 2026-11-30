@@ -1,7 +1,7 @@
 {
   "_meta": {
     "spreadsheetId": "1bF_fuVv-rr-KbWFBcYbGhPihuRE0fXr3Q2_0XhxvQfs",
-    "sheet": "Source",
+    "sheet": "Source, Flinders",
     "fields": [
       "characteristic_fr",
       "characteristic",
@@ -734,7 +734,7 @@
       "Géographe"
     ],
     "characteristic": [
-      "e Casuarina",
+      "Le Casuarina",
       "Le Géographe"
     ],
     "history_fr": [
@@ -1240,7 +1240,7 @@
   },
   "Baudin391": {
     "characteristic_fr": [
-      "e Naturaliste",
+      "le Naturaliste",
       "Géographe"
     ],
     "characteristic": [
@@ -1529,7 +1529,7 @@
       "La Montagne"
     ],
     "characteristic": [
-      "La Montagn"
+      "La Montagne"
     ]
   },
   "Baudin490": {
@@ -1658,7 +1658,7 @@
       "Victory,"
     ],
     "history": [
-      "e Redoutable",
+      "Le Redoutable",
       "the Victory"
     ]
   },
