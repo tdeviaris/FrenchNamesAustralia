@@ -20,6 +20,8 @@
    .document-header h1 .title-line { display: block; }
    figure { margin: 2.2em 0; text-align: center; }
    figure img { width: 100%; max-width: var(--image-max-width); height: auto; border: 1px solid #ddd; border-radius: 4px; padding: 5px; box-sizing: border-box; background: #fff; }
+   .journal-facsimile { margin-bottom: 1em; }
+   .journal-facsimile figcaption, .historical-reconstruction figcaption { margin: 0.45em auto 0; max-width: var(--image-max-width); color: #66594c; font-size: 0.92em; }
    .main-text { text-align: justify; margin-bottom: 2em; }
    .main-text p { margin: 0 0 1em; }
    .main-text h2, .main-text h3 { text-align: left; margin: 1.3em 0 0.6em; }
@@ -32,8 +34,10 @@
    .source-excerpt .excerpt-subheading { margin: -0.25em 0 1em; color: #705f4f; font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.1em; font-style: italic; text-align: left; }
    .source-excerpt .excerpt-quote { margin: 0 0 0.8em; color: #33291f; font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.12em, 1.5vw, 1.28em); font-weight: 500; letter-spacing: 0.006em; line-height: 1.55; text-align: left; }
    .source-excerpt .excerpt-editorial { margin: 1.35em 0 0.9em; padding-top: 0.9em; border-top: 1px solid rgba(122, 91, 54, 0.26); color: #66594c; font-size: 0.88em; font-style: italic; text-align: left; }
-   .source-excerpt figure { margin: 1.35em 0; }
-   .source-excerpt figure img { background: #fffdf7; border-color: #d8c8aa; }
+   .source-excerpt .plate-reproduction { width: min(100%, 13rem); margin: 1em auto 1.25em; }
+   .plate-reproduction img { display: block; padding: 3px; background: #fffdf7; border-color: #d8c8aa; }
+   .plate-reproduction figcaption { margin-top: 0.35em; font-size: 0.85em; line-height: 1.4; }
+   .plate-reproduction figcaption a { color: #684a2d; text-decoration: underline; text-underline-offset: 0.15em; }
    @media (max-width: 640px) {
     .source-excerpt { margin-left: -0.35em; margin-right: -0.35em; padding: 1.15em 1em; }
     .source-excerpt .excerpt-heading { padding-right: 2.25em; }
@@ -97,7 +101,7 @@
      Plate 3. 1801 — Jacques-Felix-Emmanuel Hamelin: restoration and naming of the place
     </h3>
     <figure>
-     <img alt="Illustration" src="rapport3_image3.jpg"/>
+     <img alt="Rounded French plaque fastened to a black-painted post with copper nails. In the background, two sailors refasten the Dutch plaque beneath a small red, white and blue flag." src="rapport3_image3_plaques_levillain.png"/>
     </figure>
     <p>
      In July 1801, during the expedition commanded by Nicolas Baudin, Captain Jacques-Felix-Emmanuel Hamelin, commanding the corvette Le Naturaliste, intervened at the site in turn. Noting the degraded condition of the earlier installations, he had new wooden posts erected at the top of the cape and had Vlamingh's plate refixed there. He also added a new French inscription engraved on a sheet of lead.
@@ -105,10 +109,17 @@
     <p>
      Through this intervention, the site was both restored and reinterpreted. The material act was accompanied by explicit naming: the place henceforth took the name Cape Inscription, consolidating in European eyes its status as a historical and memorial landmark.
     </p>
+    <figure class="journal-facsimile">
+     <img src="rapport3_hamelin_feuillets_268-269.jpg" alt="Two manuscript folios from Hamelin’s journal, with copies of the Dutch inscriptions on the left and the French inscription on the right" width="2008" height="1800" loading="lazy" decoding="async"/>
+     <figcaption>
+      Hamelin’s sea journal, folios 268 and 269. Archives nationales de France, MAR/5JJ/41.<br/>
+      <a href="rapport3_hamelin_feuillets_268-269.jpg" target="_blank" rel="noopener">View the full-resolution facsimile</a>
+     </figcaption>
+    </figure>
     <section aria-labelledby="hamelin-excerpt-title" class="source-excerpt">
     <p class="excerpt-heading" id="hamelin-excerpt-title">
      Excerpts from Hamelin's journal
-     <span class="excerpt-meta">27 Messidor, Year 9 (16 July 1801) — folios 268–269. English translation; orthography and syntax slightly modernized.</span>
+     <span class="excerpt-meta">English translation of selected passages from folios 268 and 269. The French inscription copied on folio 269 bears the date 27 Messidor, Year IX (16 July 1801). Spelling and syntax have been slightly modernized.</span>
     </p>
     <p class="excerpt-quote">
      The master made his report to me concerning what he had been able to observe with respect to the tide, and brought back a flattened pewter plate bearing an inscription left on Hartogs Island by the navigator commanding the Eendracht in 1616, and that engraved beneath it in 1697 by Vlaming, commander of the Geelvinck.
@@ -154,8 +165,9 @@ The corvette Le Naturaliste; Captain Hamelin.<br/>
     <p class="excerpt-quote">
      Citizen Le Thiers, on returning on board, brought this plate to the captain, who copied it and had it nailed again to the piece of wood, adding a small Dutch flag to it…
     </p>
-    <figure>
-     <img alt="Illustration" src="rapport3_image4.png"/>
+    <figure class="plate-reproduction">
+     <img alt="Copy of the French inscription of 1801" src="rapport3_image4.png" width="322" height="226" loading="lazy"/>
+     <figcaption><a href="rapport3_image4.png" target="_blank" rel="noopener">Enlarge the French inscription</a></figcaption>
     </figure>
     <p class="excerpt-quote">
      This lead plate was nailed with copper nails onto a piece of wood, and Citizen Bellefin, physician, was entrusted with placing it wherever he thought fit, while being urged to place it in the most visible location possible.
@@ -163,18 +175,20 @@ The corvette Le Naturaliste; Captain Hamelin.<br/>
     <p class="excerpt-quote">
      Copy of what was written on the lead plate found at the northern point of Dick Hartog Island. Latitude [blank], longitude [blank].
     </p>
-    <figure>
-     <img alt="Illustration" src="rapport3_image5.png"/>
+    <figure class="plate-reproduction">
+     <img alt="Copy of the Dutch inscriptions of 1616 and 1697" src="rapport3_image5.png" width="589" height="484" loading="lazy"/>
+     <figcaption><a href="rapport3_image5.png" target="_blank" rel="noopener">Enlarge the Dutch inscriptions</a></figcaption>
     </figure>
     </section>
     <h3>
      Plate 4. 1818 — Louis de Freycinet: circulation of objects and knowledge
     </h3>
-    <figure>
-     <img alt="Illustration" src="rapport3_image6.jpg"/>
+    <figure class="historical-reconstruction">
+     <img alt="Above, the French post with flaking black paint and the remains of the Dutch post. Below, Freycinet holds Vlamingh’s plate aboard the Uranie." src="rapport3_image6_freycinet_vlamingh.png" loading="lazy" decoding="async"/>
+     <figcaption>A two-part reconstruction showing the cape and Vlamingh’s plate aboard the <em>Uranie</em>. The French plate is shown in place to echo the preceding illustration. Its exact fate in 1818 remains uncertain.</figcaption>
     </figure>
     <p>
-     In 1818, Louis de Freycinet, former officer of Le Naturaliste, returned to Cape Inscription as part of his own expedition. He removed Vlamingh's plate, which was then transferred to France and integrated into national collections before being returned to Australia in 1947.
+     In 1818, Louis de Freycinet, a former officer of <em>Le Naturaliste</em>, returned to Cape Inscription on his own expedition. He sent Fabré and Ferrand to recover Vlamingh’s plate. According to his account, the post had been destroyed and the plate was found in the sand. Fearing it might be lost, Freycinet decided to present it to the Royal Academy of Inscriptions and Belles-Lettres. The plate was returned to Australia in 1947. <a href="https://upload.wikimedia.org/wikipedia/commons/b/b1/Freycinet_%28IA_darwin-online_1822-44_Freycinet_A776.02%29.pdf#page=111">Freycinet’s account, <em>Voyage autour du monde</em>, pp. 449 and 483</a>.
     </p>
     <p>
      This intervention marks a new stage: objects left the site to enter European scholarly and institutional circuits. The cape nonetheless remained a reference place, inscribed in a transnational network of knowledge, collections, and memories.
@@ -182,11 +196,15 @@ The corvette Le Naturaliste; Captain Hamelin.<br/>
     <h3>
      Plate 5. 1822 — Philip Parker King: the completed palimpsest
     </h3>
-    <figure>
-     <img alt="Philip Parker King and John Septimus Roe in British navigators' field dress of 1822 inscribing their names on the post" src="rapport3_image7_navigateurs_1822.png"/>
+    <figure class="historical-reconstruction">
+     <img alt="Philip Parker King leans towards the post with flaking paint and points out an old nail to John Septimus Roe." src="rapport3_image7_king_clous_1822.png" loading="lazy" decoding="async"/>
+     <figcaption>A reconstruction of the landing on 21 January 1822. King points out one of the surviving nails to Roe.</figcaption>
     </figure>
     <p>
-     In 1822, the British navigator Philip Parker King and his second-in-command, John Septimus Roe, in turn left a trace of their visit by forming their names with nails driven into the post erected by Hamelin. This discreet but durable gesture was added to earlier marks without erasing them.
+     On 21 January 1822, the British navigator Philip Parker King landed at Cape Inscription. He found that Vlamingh’s plate and the French inscription were gone. Only their fastening nails remained. On 24 January, John Septimus Roe returned to the cape and fitted an inscribed piece of wood into an opening in the larger post, with a message on vellum behind it. <a href="https://www.gutenberg.org/cache/epub/12046/pg12046-images.html#:~:text=The%20following%20morning%20we%20landed%20at%20the%20Cape">King’s account, volume II, entries for 21 and 24 January 1822</a>.
+    </p>
+    <p>
+     Hamelin’s post also bears the names ‘King’ and ‘Roe’ and the date ‘1822’, formed with nails. <a href="https://museum.wa.gov.au/maritime-archaeology-db/sites/default/files/no._10_cape_inscription_report.pdf#page=108">Western Australian Museum drawing of the post, fig. 61</a>.
     </p>
     <p>
      At this stage, Cape Inscription appears as a material palimpsest in which the different phases of European exploration of the Australian coast can be read in the superimposition of inscriptions.

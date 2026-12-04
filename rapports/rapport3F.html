@@ -20,6 +20,8 @@
    .document-header h1 .title-line { display: block; }
    figure { margin: 2.5em 0; text-align: center; }
    figure img { width: 100%; max-width: var(--image-max-width); height: auto; border: 1px solid #ddd; border-radius: 4px; padding: 5px; box-sizing: border-box; background: #fff; }
+   .journal-facsimile { margin-bottom: 1em; }
+   .journal-facsimile figcaption, .historical-reconstruction figcaption { margin: 0.45em auto 0; max-width: var(--image-max-width); color: #66594c; font-size: 0.92em; }
    .main-text { text-align: justify; margin-bottom: 2em; }
    .main-text p { margin: 0 0 1em; }
    .main-text h2, .main-text h3 { text-align: left; margin: 1.3em 0 0.6em; }
@@ -32,8 +34,10 @@
    .source-excerpt .excerpt-subheading { margin: -0.25em 0 1em; color: #705f4f; font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.1em; font-style: italic; text-align: left; }
    .source-excerpt .excerpt-quote { margin: 0 0 0.8em; color: #33291f; font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.12em, 1.5vw, 1.28em); font-weight: 500; letter-spacing: 0.006em; line-height: 1.55; text-align: left; }
    .source-excerpt .excerpt-editorial { margin: 1.35em 0 0.9em; padding-top: 0.9em; border-top: 1px solid rgba(122, 91, 54, 0.26); color: #66594c; font-size: 0.88em; font-style: italic; text-align: left; }
-   .source-excerpt figure { margin: 1.35em 0; }
-   .source-excerpt figure img { background: #fffdf7; border-color: #d8c8aa; }
+   .source-excerpt .plate-reproduction { width: min(100%, 13rem); margin: 1em auto 1.25em; }
+   .plate-reproduction img { display: block; padding: 3px; background: #fffdf7; border-color: #d8c8aa; }
+   .plate-reproduction figcaption { margin-top: 0.35em; font-size: 0.85em; line-height: 1.4; }
+   .plate-reproduction figcaption a { color: #684a2d; text-decoration: underline; text-underline-offset: 0.15em; }
    @media (max-width: 640px) {
     .source-excerpt { margin-left: -0.35em; margin-right: -0.35em; padding: 1.15em 1em; }
     .source-excerpt .excerpt-heading { padding-right: 2.25em; }
@@ -97,7 +101,7 @@
      Planche 3. 1801 — Jacques-F&#233;lix-Emmanuel Hamelin : restauration et nomination du lieu
     </h3>
     <figure>
-     <img alt="Illustration" src="rapport3_image3.jpg"/>
+     <img alt="Plaque française arrondie, fixée par des clous de cuivre sur un poteau peint en noir. À l’arrière-plan, deux marins refixent la plaque hollandaise sous un petit pavillon rouge, blanc et bleu." src="rapport3_image3_plaques_levillain.png"/>
     </figure>
     <p>
      En juillet 1801, lors de l’exp&#233;dition command&#233;e par Nicolas Baudin, le capitaine Jacques-F&#233;lix-Emmanuel Hamelin, &#224; la t&#234;te de la corvette le Naturaliste, intervient &#224; son tour sur le site. Constatant l’&#233;tat d&#233;grad&#233; des installations ant&#233;rieures, il fait dresser de nouveaux poteaux de bois au sommet du cap et y fait refixer la plaque de Vlamingh. Il ajoute &#233;galement une nouvelle inscription fran&#231;aise, grav&#233;e sur une feuille de plomb.
@@ -105,10 +109,17 @@
     <p>
      Par cette intervention, le site est &#224; la fois restaur&#233; et r&#233;interpr&#233;t&#233;. L’acte mat&#233;riel s’accompagne d’une nomination explicite : le lieu prend d&#233;sormais le nom de cap de l’Inscription, consacrant aux yeux des Europ&#233;ens son statut de rep&#232;re historique et m&#233;moriel.
     </p>
+    <figure class="journal-facsimile">
+     <img src="rapport3_hamelin_feuillets_268-269.jpg" alt="Deux feuillets manuscrits du journal d’Hamelin, avec les copies des inscriptions néerlandaises à gauche et de l’inscription française à droite" width="2008" height="1800" loading="lazy" decoding="async"/>
+     <figcaption>
+      Journal de mer d’Hamelin, feuillets 268 et 269. Archives nationales de France, MAR/5JJ/41.<br/>
+      <a href="rapport3_hamelin_feuillets_268-269.jpg" target="_blank" rel="noopener">Voir le fac-similé en pleine résolution</a>
+     </figcaption>
+    </figure>
     <section aria-labelledby="hamelin-excerpt-title" class="source-excerpt">
     <p class="excerpt-heading" id="hamelin-excerpt-title">
      Extraits du journal d’Hamelin
-     <span class="excerpt-meta">27 messidor an IX (16 juillet 1801) — feuillets 268–269</span>
+     <span class="excerpt-meta">Transcription d’extraits des feuillets 268 et 269. Le 27 messidor an IX (16 juillet 1801) est la date portée sur l’inscription française reproduite au feuillet 269.</span>
     </p>
     <p class="excerpt-quote">
      … Le mtre de timonerie m&#39;a fait son raport sur ce qu&#39;il a pu voir touchant la mar&#233;e et m&#39;a rapport&#233; un plat d&#39;&#233;tain applati sur lequel se lisait une inscription que laissa sur l&#39;ile Hartogs le navigateur commdt l&#39;Endraght en 1616 et celle que grava au dessous, en 1697, Vlaming commandant le Geelving.Il a trouv&#233; cette esp&#232;ce de m&#233;daille sur la pointe NE, tomb&#233;e au pied du poteau (pourri aujourd&#39;hui) sur lequel elle &#233;tait clou&#233;e autre fois…
@@ -140,8 +151,9 @@
     <p class="excerpt-quote">
      Le Cen Letier [Le citoyen Le Thiers], en sen retournant &#224; bord porta cette plaque auCapne. [capitaine] qui en prie copie et la fit clouer de nouveau sur lemorceau de bois en y ajoutant un petit pavillon hollandais…
     </p>
-    <figure>
-     <img alt="Illustration" src="rapport3_image4.png"/>
+    <figure class="plate-reproduction">
+     <img alt="Copie de l’inscription française de 1801" src="rapport3_image4.png" width="322" height="226" loading="lazy"/>
+     <figcaption><a href="rapport3_image4.png" target="_blank" rel="noopener">Agrandir l’inscription française</a></figcaption>
     </figure>
     <p class="excerpt-quote">
      Cette plaque &lt;arrondie&gt; de plomb &#224; &#233;t&#233; clou&#233;e avec des clous de cuivre sur un morceau de bois &lt;recouvert depeinture noire&gt;, et on en a charg&#233; le Cen. Bellefin medecin de la faire placer o&#251; bon luy semblera, l’invitant &#224; la mettre dans l’endroit &lt;la position&gt; le plus apparent possible
@@ -152,8 +164,9 @@
     <p class="excerpt-quote">
      Copie de ce qui &#233;toit ecrit sur la plaque de plomb, trouv&#233;e sur la pointe N. de l’isle Dick Hartogs. Lattitude [blanc], longt [blanc].
     </p>
-    <figure>
-     <img alt="Illustration" src="rapport3_image5.png"/>
+    <figure class="plate-reproduction">
+     <img alt="Copie des inscriptions néerlandaises de 1616 et 1697" src="rapport3_image5.png" width="589" height="484" loading="lazy"/>
+     <figcaption><a href="rapport3_image5.png" target="_blank" rel="noopener">Agrandir les inscriptions néerlandaises</a></figcaption>
     </figure>
     <p class="excerpt-editorial">
      Transcription revue pour en améliorer la lisibilité (orthographe et syntaxe modernisées).
@@ -177,11 +190,12 @@
     <h3>
      Planche 4. 1818 — Louis de Freycinet : circulation des objets et savoirs
     </h3>
-    <figure>
-     <img alt="Illustration" src="rapport3_image6.jpg"/>
+    <figure class="historical-reconstruction">
+     <img alt="En haut, le poteau français à la peinture noire écaillée et les vestiges du poteau hollandais. En bas, Freycinet tient la plaque de Vlamingh à bord de l’Uranie." src="rapport3_image6_freycinet_vlamingh.png" loading="lazy" decoding="async"/>
+     <figcaption>Évocation en deux temps du cap et du retour de la plaque de Vlamingh à bord de l’<em>Uranie</em>. La plaque française est figurée en place par continuité avec la planche précédente. Son sort exact en 1818 demeure incertain.</figcaption>
     </figure>
     <p>
-     En 1818, Louis de Freycinet, ancien officier du Naturaliste, revient au cap de l’Inscription dans le cadre de sa propre exp&#233;dition. Il retire la plaque de Vlamingh, qui est alors transf&#233;r&#233;e en France et int&#233;gr&#233;e aux collections nationales avant d’&#234;tre restitu&#233;e &#224; l’Australie en 1947.
+     En 1818, Louis de Freycinet, ancien officier du <em>Naturaliste</em>, revient au cap de l’Inscription dans le cadre de sa propre expédition. Il charge Fabré et Ferrand de rapporter la plaque de Vlamingh. Selon son récit, le poteau est détruit et la plaque est retrouvée dans le sable. Craignant qu’elle ne se perde, Freycinet la destine à l’Académie royale des inscriptions et belles-lettres. La plaque est restituée à l’Australie en 1947. <a href="https://upload.wikimedia.org/wikipedia/commons/b/b1/Freycinet_%28IA_darwin-online_1822-44_Freycinet_A776.02%29.pdf#page=111">Récit de Freycinet, <em>Voyage autour du monde</em>, p. 449 et 483</a>.
     </p>
     <p>
      Cette intervention marque une nouvelle &#233;tape : les objets quittent le site pour entrer dans des circuits savants et institutionnels europ&#233;ens. Le cap demeure n&#233;anmoins un lieu de r&#233;f&#233;rence, inscrit dans un r&#233;seau transnational de savoirs, de collections et de m&#233;moires.
@@ -189,11 +203,15 @@
     <h3>
      Planche 5. 1822 — Philip Parker King : le palimpseste achev&#233;
     </h3>
-    <figure>
-     <img alt="Philip Parker King et John Septimus Roe en tenue de navigateurs britanniques de 1822 inscrivant leurs noms sur le poteau" src="rapport3_image7_navigateurs_1822.png"/>
+    <figure class="historical-reconstruction">
+     <img alt="Philip Parker King se penche sur le poteau à la peinture écaillée et montre un ancien clou à John Septimus Roe." src="rapport3_image7_king_clous_1822.png" loading="lazy" decoding="async"/>
+     <figcaption>Évocation du débarquement du 21 janvier 1822. King montre à Roe l’un des clous qui subsistent sur le poteau.</figcaption>
     </figure>
     <p>
-     En 1822, le navigateur britannique Philip Parker King et son second, John Septimus&#160;Roe laissent &#224; leur tour la trace de leur passage en formant leurs noms &#224; l’aide de clous enfonc&#233;s dans le poteau &#233;rig&#233; par Hamelin. Ce geste, discret mais durable, s’ajoute aux marques ant&#233;rieures sans les effacer.
+     Le 21 janvier 1822, le navigateur britannique Philip Parker King débarque au cap de l’Inscription. Il constate que la plaque de Vlamingh et l’inscription française ont disparu. Seuls subsistent leurs clous de fixation. Le 24 janvier, John Septimus Roe revient au cap et insère dans une ouverture du grand poteau un morceau de bois portant une inscription, avec un message sur vélin derrière celui-ci. <a href="https://www.gutenberg.org/cache/epub/12046/pg12046-images.html#:~:text=The%20following%20morning%20we%20landed%20at%20the%20Cape">Récit de King, volume II, entrées des 21 et 24 janvier 1822</a>.
+    </p>
+    <p>
+     Le poteau d’Hamelin porte aussi les noms « King » et « Roe » et la date « 1822 », formés avec des clous. <a href="https://museum.wa.gov.au/maritime-archaeology-db/sites/default/files/no._10_cape_inscription_report.pdf#page=108">Relevé du poteau par le Western Australian Museum, fig. 61</a>.
     </p>
     <p>
      &#192; ce stade, le cap de l’Inscription appara&#238;t comme un palimpseste mat&#233;riel, o&#249; se lisent, dans la superposition des inscriptions, les diff&#233;rentes phases de l’exploration europ&#233;enne de la c&#244;te australienne.
