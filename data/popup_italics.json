@@ -161,6 +161,15 @@
       "Le Patriote"
     ]
   },
+  "Entre45": {
+    "characteristic_fr": [
+      "La Recherche",
+      "La Résolution"
+    ],
+    "characteristic": [
+      "La Résolution"
+    ]
+  },
   "Entre46": {
     "characteristic_fr": [
       "La Recherche",
@@ -168,6 +177,7 @@
     ],
     "characteristic": [
       "La Recherche",
+      "the Espérance",
       "l' Espérance"
     ]
   },
@@ -234,6 +244,35 @@
     ],
     "characteristic": [
       "L’Espérance"
+    ]
+  },
+  "Baudin014": {
+    "history_fr": [
+      "Géographe"
+    ],
+    "history": [
+      "Géographe"
+    ]
+  },
+  "Baudin022": {
+    "characteristic_fr": [
+      "Géographe"
+    ],
+    "characteristic": [
+      "Géographe,"
+    ]
+  },
+  "Baudin024": {
+    "history_fr": [
+      "l'Esprit des lois"
+    ],
+    "history": [
+      "The Spirit of the Laws"
+    ]
+  },
+  "Baudin025": {
+    "history_fr": [
+      "Bonaparte franchissant le Grand-Saint-Bernard"
     ]
   },
   "Baudin050": {
@@ -1259,6 +1298,11 @@
       "le Casuarina"
     ]
   },
+  "Baudin400": {
+    "history_fr": [
+      "Fire and Hearth: A study of Aboriginal usage and European usurpation in south-western Australia"
+    ]
+  },
   "Baudin401": {
     "characteristic": [
       "the Géographe"
@@ -1272,6 +1316,14 @@
       "the Géographe",
       "Casuarina",
       "Géographe"
+    ]
+  },
+  "Baudin402": {
+    "characteristic_fr": [
+      "Naturaliste"
+    ],
+    "characteristic": [
+      "Le Naturaliste"
     ]
   },
   "Baudin408": {
