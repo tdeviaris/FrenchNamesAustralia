@@ -17,6 +17,8 @@ import os
 import re
 import sys
 import unicodedata
+from itertools import groupby
+from pathlib import Path
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(RACINE, 'glossary.html')
@@ -94,6 +96,18 @@ def charge_anglais_seuls():
     return seuls
 
 
+def charge_notes_bilingues():
+    """Lit les compléments locaux sous les titres « langue — terme »."""
+    notes = {'fr': {}, 'en': {}}
+    chemin = Path(CORRESPONDANCES)
+    if not chemin.exists():
+        return notes
+    _, _, section = chemin.read_text(encoding='utf-8').partition('\n## Notes bilingues\n')
+    section = section.split('\n## ', 1)[0]
+    blocs = re.split(r'^### (fr|en) — (.+)\n', section, flags=re.M)
+    for langue, terme, texte in zip(blocs[1::3], blocs[2::3], blocs[3::3]):
+        notes[langue][aplatit_apostrophe(terme)] = texte.strip()
+    return notes
 
 
 def slug(texte):
@@ -112,6 +126,26 @@ def italiques(texte):
 
 def echappe(texte):
     return (texte.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'))
+
+
+def rend_note_bilingue(note):
+    def emphase(texte):
+        return re.sub(
+            r'\*\*([^*]+)\*\*|\*([^*]+)\*',
+            lambda m: f'<strong>{m[1]}</strong>' if m[1] else f'<em>{m[2]}</em>',
+            echappe(texte),
+        )
+
+    lignes = (ligne.strip() for ligne in note.splitlines() if ligne.strip())
+    for liste, groupe in groupby(lignes, key=lambda ligne: ligne.startswith('- ')):
+        if liste:
+            yield '<ul>'
+            for ligne in groupe:
+                yield f'    <li>{emphase(ligne[2:])}</li>'
+            yield '</ul>'
+        else:
+            for ligne in groupe:
+                yield f'<p>{emphase(ligne)}</p>'
 
 
 def lit_source(chemin):
@@ -155,7 +189,7 @@ def lit_source(chemin):
     return volets
 
 
-def rend_volet(volet, prefixe, langue, renvois=None):
+def rend_volet(volet, prefixe, langue, renvois=None, notes=None):
     """Le sommaire du volet, puis ses notices.
 
     Les deux langues tiennent le meme terme -- « Abattre » reste « Abattre »
@@ -205,7 +239,8 @@ def rend_volet(volet, prefixe, langue, renvois=None):
         ancre = next(suivante)
         corps = '\n                '.join(
             f'<p>{echappe(p)}</p>' for p in paragraphes) or '<p></p>'
-        renvoi = (renvois or {}).get(aplatit_apostrophe(terme))
+        cle_terme = aplatit_apostrophe(terme)
+        renvoi = (renvois or {}).get(cle_terme)
         if renvoi:
             mots_autres, niveau, note = renvoi
             if niveau == 'aucun':
@@ -229,6 +264,9 @@ def rend_volet(volet, prefixe, langue, renvois=None):
                 dit += f' — <em>{italiques(note)}</em>'
             corps += (f'\n                <p class="renvoi renvoi--{niveau}">'
                       f'<span class="renvoi-clef">{ETIQUETTE[langue]}</span> {dit}</p>')
+        note_bilingue = (notes or {}).get(cle_terme)
+        if note_bilingue:
+            corps += '\n                ' + '\n                '.join(rend_note_bilingue(note_bilingue))
         lignes.append(f'''
             <section class="entry">
                 <h4 id="{ancre}" class="entry-title is-term">
@@ -259,6 +297,7 @@ def main():
         html = f.read()
 
     couples = charge_correspondances()
+    notes_bilingues = charge_notes_bilingues()
     # Le renvoi mene au terme de l'autre langue : on le prepare dans les deux sens.
     renvois = {'fr': {}, 'en': {}}
     accumule = {'fr': {}, 'en': {}}
@@ -292,7 +331,7 @@ def main():
         volets = lit_source(chemin)
         for volet, (cle, prefixe) in zip(volets, VOLETS):
             html = pose(html, langue, cle,
-                        rend_volet(volet, prefixe, langue, renvois[langue]))
+                        rend_volet(volet, prefixe, langue, renvois[langue], notes_bilingues[langue]))
         termes = sum(1 for v in volets for c in v['contenu'] if c[0] == 'terme')
         print(f'{langue} : {termes} termes posés{repli}')
 

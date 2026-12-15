@@ -153,7 +153,7 @@ s'il manque, c'est que le journal ne l'écrit pas.
 | ◐ | **Conserves et salaisons** | Provisions | Voir aussi *sour krout*, *spruce beer*, *sweet wort*. |
 | ◐ | **Géographe ou ingénieur-géographe** | Hydrographer | Deux traditions savantes, deux titres. |
 | ● | **Histoire naturelle** | Natural history |  |
-| ◐ | **Minéralogiste** | Geological terms | Pas de minéralogiste embarqué chez Flinders ; le vocabulaire subsiste. |
+| ◐ | **Minéralogiste** | Geological terms |  |
 | ◐ | **Naturaliste** | Botanist, botanists | Brown est botaniste ; le naturaliste français couvre plus large. |
 | ● | **Ravitaillement** | Provisions |  |
 | ○ | **Relâche** | — | L'escale de réparation et de repos : décrite sans être nommée. |
@@ -196,3 +196,23 @@ rapports à la guerre.
 
 « Tournevire » figure deux fois au glossaire français — sous les ancres et sous
 les palans — et ne compte ici qu'une fois.
+
+## Notes bilingues
+
+Chaque note est rattachée au titre de l’entrée dans la langue indiquée.
+
+### fr — Minéralogiste
+
+Un **minéralogiste nommé John Allen** faisait partie de l’expédition de Matthew Flinders à bord du *HMS Investigator* (1801–1803). Il avait été recruté à l’initiative de **Sir Joseph Banks**, qui avait organisé l’équipe scientifique de l’expédition. Son rôle était principalement d’étudier les roches, les minéraux et la géologie des territoires explorés. Il est désigné de différentes manières dans les sources historiques :
+
+- **Mineralogist** (minéralogiste)
+- **Practical miner** (mineur expérimenté)
+- **Geological assistant** (assistant en géologie)
+
+### en — Geological terms
+
+A **mineralogist named John Allen** was part of Matthew Flinders’s expedition aboard *HMS Investigator* (1801–1803). He was recruited at the initiative of **Sir Joseph Banks**, who organised the expedition’s scientific team. His main role was to study the rocks, minerals and geology of the areas explored. Historical sources refer to him by several titles:
+
+- **Mineralogist**
+- **Practical miner**
+- **Geological assistant**
