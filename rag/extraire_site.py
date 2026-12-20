@@ -56,6 +56,7 @@ JOURNAUX_DU_SITE = {
     'journal_flinders_navigation': "Journal de navigation de Flinders sur l'Investigator (State Library of NSW)",
     'journal_hamelin': "Journal de Hamelin, commandant du Naturaliste, cahier 1 (transcription de Dany Bréelle)",
     'journal_hamelin_manuscrit': "Journal de Hamelin, commandant du Naturaliste, cahier 2 (lecture du manuscrit)",
+    'journal_entrecasteaux': "Voyage de Dentrecasteaux, rédigé par M. de Rossel (1808), tome 1",
     'journal_labillardiere': "Labillardière, Relation du voyage à la recherche de La Pérouse",
 }
 
