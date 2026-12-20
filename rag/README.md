@@ -55,6 +55,7 @@ l'autre état, sans qu'on sache lequel.
 | `corpus/journaux/` | 35 | Les journaux et documents du dehors, un fichier chacun. |
 | `corpus/routes/` | 118 | Les relevés de route des trois expéditions (Rossel pour d'Entrecasteaux, Freycinet pour Baudin, Flinders), un fichier par expédition et par mois, et la table de Freycinet mois par mois. Chaque journée a son titre et une phrase qui nomme l'expédition, le navire et la position. |
 | `corpus/donnees/` | 10 | Chronologies, attributions Hakluyt, citations, relevés de la carte de Flinders, repères des journaux. |
+| `corpus/dossiers/` | 1 | Dossiers thématiques sur Flinders, écrits à la main et sourcés (captivité à Maurice…). Source : `../FlindersPlaceNames/data/dossiers/`, recopiée par `scripts/synchro_flinders.sh`. Mise à jour seule : `node rag/indexer.mjs --remplacer vs_xxx --dossier dossiers`. |
 
 Chaque `.md` commence par un en-tête YAML — titre, auteur, langue, source, cote
 — que `file_search` rend au modèle avec le passage trouvé. C'est ce qui permet

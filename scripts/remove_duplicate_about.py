@@ -17,7 +17,7 @@ files = [
     'sources.html'
 ]
 
-base_dir = Path('/Users/tdeviaris/Desktop/Toponymes/FrenchNamesAustralia')
+base_dir = Path(__file__).resolve().parent.parent  # racine du depot, ou qu'il soit
 
 for filename in files:
     filepath = base_dir / filename

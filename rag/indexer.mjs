@@ -6,6 +6,9 @@
  * Le corpus est produit par les deux scripts Python d'à côté :
  *   python3 rag/extraire_site.py        (le site : pages, fiches, données, journaux)
  *   python3 rag/convertir_sources.py    (les journaux et documents du dehors)
+ *   scripts/synchro_flinders.sh         (rag/corpus/dossiers/ : les dossiers
+ *                                        thématiques écrits à la main, venus de
+ *                                        ../FlindersPlaceNames/data/dossiers/)
  *
  * L'indexation crée un magasin NEUF et ne touche pas à l'ancien : tant que
  * VECTOR_STORE_ID n'a pas bougé sur Vercel, le chatbot en production continue
@@ -23,6 +26,10 @@
  * au reste ni interrompre le site :
  *
  *   node rag/indexer.mjs --remplacer vs_xxx --dossier journaux_site --morceaux 400
+ *
+ * Après l'ajout ou la retouche d'un dossier thématique :
+ *
+ *   scripts/synchro_flinders.sh && node rag/indexer.mjs --remplacer vs_xxx --dossier dossiers
  *
  * Les fichiers de même nom sont retirés du magasin avant que les nouveaux ne
  * soient envoyés, sans quoi les deux versions y cohabiteraient et la même
@@ -66,9 +73,17 @@ function listeDuCorpus(seulement = null) {
  */
 async function retireParNom(openai, magasinId, noms) {
   const voulus = new Set(noms);
+  // Les anciens magasins, gardés pour un retour arrière, ont des fichiers de
+  // même nom : on ne retire que ceux de ce magasin-ci. (Le 2026-10-04, faute
+  // de ce filtre, un remplacement du dossier journaux a supprimé du compte les
+  // journaux des magasins du 20 au 25 septembre.)
+  const duMagasin = new Set();
+  for await (const vf of openai.vectorStores.files.list(magasinId, { limit: 100 })) {
+    duMagasin.add(vf.id);
+  }
   const idsParNom = new Map();
   for await (const f of openai.files.list({ purpose: 'assistants' })) {
-    if (voulus.has(f.filename)) idsParNom.set(f.id, f.filename);
+    if (voulus.has(f.filename) && duMagasin.has(f.id)) idsParNom.set(f.id, f.filename);
   }
   let retires = 0;
   for (const [id, nom] of idsParNom) {

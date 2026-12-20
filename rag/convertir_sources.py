@@ -317,6 +317,71 @@ def convertit_documents_locaux(motif):
         ecrit(nom, entete(titre, auteur, source, langue, complements) + corps + '\n')
 
 
+def texte_slnsw(chemin):
+    """Une transcription HTML de la State Library of NSW (Mitchell Library).
+
+    Les ratures (<strike>) deviennent ⟦…⟧, comme dans le journal de navigation
+    du site ; les marques de page « [page n] » sont gardées.
+    """
+    import html as html_mod
+    t = open(chemin, encoding='utf-8', errors='replace').read()
+    t = re.sub(r'(?is)<head.*?</head>', '', t)
+    t = re.sub(r'(?is)<strike>(.*?)</strike>', lambda m: '⟦' + m.group(1).strip() + '⟧', t)
+    t = re.sub(r'(?i)<br\s*/?>', '\n', t)
+    t = re.sub(r'(?i)</p>|</tr>', '\n\n', t)
+    t = re.sub(r'(?i)</td>', ' | ', t)
+    t = re.sub(r'<[^>]+>', '', t)
+    t = html_mod.unescape(t).replace('\t', ' ')
+    t = re.sub(r'[  ]+', ' ', t)
+    t = re.sub(r' *\n *', '\n', t)
+    return re.sub(r'\n{3,}', '\n\n', t).strip()
+
+
+# Sources Flinders du domaine public, déposées dans rag/sources/flinders/.
+# Les transcriptions SLNSW sont décrites ici ; les autres textes (Scott, lettres
+# de Greenwich, Banks Papers…) le sont dans rag/sources/flinders/manifeste.json.
+FLINDERS_SLNSW = [
+    ('slnsw_journal_prive_1803-1814.html',
+     "Journal privé, 17 décembre 1803 – 8 juillet 1814", 'Matthew Flinders', 'en',
+     "State Library of NSW, transcription : https://acms.sl.nsw.gov.au/_transcript/2013/D17745/a007.html",
+     'Mitchell Library, Safe 1/58'),
+    ('slnsw_lettres_privees_vol1_1801-1806.html',
+     "Lettres privées, vol. 1, 1801-1806 (registre de copies)", 'Matthew Flinders', 'en',
+     "State Library of NSW, transcription : https://acms.sl.nsw.gov.au/_transcript/2013/D17747/a050.html",
+     'Mitchell Library, Safe 1/55'),
+]
+
+
+def convertit_flinders(motif):
+    import json
+    racine = os.path.join(SOURCES, 'flinders')
+    if not os.path.isdir(racine):
+        return
+    print('\n📕 Sources Flinders du domaine public (rag/sources/flinders/)')
+    pieces = [(f, t, a, l, s, c, '', '') for f, t, a, l, s, c in FLINDERS_SLNSW]
+    manifeste = os.path.join(racine, 'manifeste.json')
+    if os.path.exists(manifeste):
+        for d in json.load(open(manifeste, encoding='utf-8')):
+            pieces.append((d['fichier'], d['titre'], d.get('auteur', ''), d.get('langue', 'en'),
+                           d['source'], d.get('cote', ''), str(d.get('date', '')), d.get('remarque', '')))
+    for fichier, titre, auteur, langue, source, cote, date, remarque in pieces:
+        if motif and motif.lower() not in fichier.lower():
+            continue
+        chemin = os.path.join(racine, fichier)
+        if not os.path.exists(chemin):
+            print(f'  ⚠️  absent : {fichier}')
+            continue
+        if fichier.endswith('.html'):
+            corps = texte_slnsw(chemin)
+        else:
+            corps = open(chemin, encoding='utf-8', errors='replace').read().strip()
+        base = ardoise(os.path.splitext(fichier)[0])
+        nom = (base if base.startswith('flinders') else 'flinders_' + base) + '.md'
+        ecrit(nom, entete(titre, auteur, source, langue,
+                          [('cote', cote), ('date', date), ('expedition', 'Flinders'),
+                           ('remarque', remarque.replace('"', "'"))]) + corps + '\n')
+
+
 def main():
     motif = None
     if '--seulement' in sys.argv:
@@ -326,6 +391,11 @@ def main():
     convertit_hamelin(motif)
     convertit_gutenberg(motif)
     convertit_documents_locaux(motif)
+    convertit_flinders(motif)
+    # Quatre PDF de Sydney sortent en partie « décalés » (police sans table
+    # Unicode) : voir repare_police.py.
+    from repare_police import repare_corpus
+    repare_corpus()
     fichiers = sorted(f for f in os.listdir(CORPUS) if f.endswith('.md'))
     total = sum(os.path.getsize(os.path.join(CORPUS, f)) for f in fichiers)
     print(f'\n📦 rag/corpus/journaux/ : {len(fichiers)} fichiers, {total / 1e6:.1f} Mo')
