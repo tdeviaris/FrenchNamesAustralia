@@ -31,7 +31,7 @@
   "expedition": "B",
   "navire": "le Géographe",
   "libelle": {
-   "fr": "Mouillage dans le port Nord-Ouest de l'Île-de-France",
+   "fr": "Mouillage dans le Port Nord-Ouest de l'Île-de-France",
    "en": "Anchoring in the North-West harbour of the Île de France"
   }
  },
@@ -67,7 +67,7 @@
   "expedition": "B",
   "navire": "le Géographe",
   "libelle": {
-   "fr": "Le Géographe mouille dans la baie des Chiens-Marins",
+   "fr": "Le Géographe mouille dans la Baie des Chiens-Marins",
    "en": "The Géographe anchors in Shark Bay"
   }
  },
@@ -76,7 +76,7 @@
   "expedition": "B",
   "navire": "le Naturaliste",
   "libelle": {
-   "fr": "Le Naturaliste rejoint la baie des Chiens-Marins",
+   "fr": "Le Naturaliste rejoint la Baie des Chiens-Marins",
    "en": "The Naturaliste reaches Shark Bay"
   }
  },
@@ -94,7 +94,7 @@
   "expedition": "B",
   "navire": "le Naturaliste",
   "libelle": {
-   "fr": "Le Naturaliste mouille dans la baie de Coupang",
+   "fr": "Le Naturaliste mouille dans la Baie de Coupang",
    "en": "The Naturaliste anchors in Kupang bay"
   }
  },
@@ -184,7 +184,7 @@
   "expedition": "B",
   "navire": "le Géographe",
   "libelle": {
-   "fr": "Mouillage dans la baie Bougainville, île Decrès",
+   "fr": "Mouillage dans la Baie Bougainville, île Decrès",
    "en": "Anchoring in Bougainville Bay, Decrès Island"
   }
  },
@@ -193,7 +193,7 @@
   "expedition": "B",
   "navire": "le Géographe",
   "libelle": {
-   "fr": "Le Géographe mouille dans le port du Roi-George",
+   "fr": "Le Géographe mouille dans le Port du Roi-George",
    "en": "The Géographe anchors in King George Sound"
   }
  },
@@ -202,7 +202,7 @@
   "expedition": "B",
   "navire": "le Géographe",
   "libelle": {
-   "fr": "Retour à la baie des Chiens-Marins",
+   "fr": "Retour à la Baie des Chiens-Marins",
    "en": "Return to Shark Bay"
   }
  },
@@ -301,7 +301,7 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Arrivée au port du Nord, Terre de Van-Diémen",
+   "fr": "Arrivée au Port du Nord, Terre de Van-Diémen",
    "en": "Arrival at Port du Nord, Van Diemen's Land"
   }
  },
@@ -310,8 +310,8 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Appareillage du port du Nord pour Amboine",
-   "en": "Sailing from Port du Nord for Amboina"
+   "fr": "Après la reconnaissance du canal d’Entrecasteaux, appareillage du Port du Nord pour Amboine",
+   "en": "After surveying the D’Entrecasteaux Channel, the expedition set sail from Port du Nord for Amboina"
   }
  },
  {
@@ -328,8 +328,8 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Départ d'Amboine pour la côte méridionale",
-   "en": "Departure from Amboina for the southern coast"
+   "fr": "Départ pour les côtes de la terre de Nuytz, Nouvelle-Hollande",
+   "en": "Departure for the coast of Terre de Nuytz, New Holland"
   }
  },
  {
@@ -337,7 +337,7 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Arrivée au port de l'Espérance, terre de Nuyts",
+   "fr": "Arrivée au Port de l'Espérance, terre de Nuyts",
    "en": "Arrival at Port de l’Espérance, Nuyts Land"
   }
  },
@@ -346,7 +346,7 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Départ du port de l'Espérance pour la Terre de Van-Diémen",
+   "fr": "Départ du Port de l'Espérance pour la Terre de Van-Diémen",
    "en": "Departure from Port de l’Espérance for Van Diemen's Land"
   }
  },
@@ -355,7 +355,7 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Arrivée au port du Sud, Terre de Van-Diémen",
+   "fr": "Arrivée au Port du Sud, Terre de Van-Diémen",
    "en": "Arrival at Port du Sud, Van Diemen's Land"
   }
  },
@@ -364,8 +364,8 @@
   "expedition": "E",
   "navire": "la Recherche",
   "libelle": {
-   "fr": "Appareillage du port du Sud pour Tongatabou",
-   "en": "Sailing from Port du Sud for Tongatapu"
+   "fr": "Appareillage de la Baie de l’Adventure pour Tongatabou",
+   "en": "Sailing from Baie de l’Adventure for Tongatapu"
   }
  },
  {
@@ -490,7 +490,7 @@
   "expedition": "F",
   "navire": "l'Investigator",
   "libelle": {
-   "fr": "Relâche au port du Roi-George, avant la côte sud",
+   "fr": "Relâche au Port du Roi-George, avant la côte sud",
    "en": "Call at King George's Sound, before the south coast"
   }
  },
