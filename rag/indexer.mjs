@@ -41,6 +41,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { ecritCatalogue, etiquette } from './etiqueter.mjs';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.dirname(__dirname);
 const CORPUS = path.join(__dirname, 'corpus');
@@ -126,6 +128,26 @@ function inscritDansEnv(cle, valeur) {
   fs.writeFileSync(chemin, contenu);
 }
 
+// uploadAndPoll (SDK 4.104) ne transmet que les fichiers et laisse tomber
+// chunking_strategy : --morceaux restait sans effet. On envoie donc en deux temps.
+async function envoieLot(openai, magasinId, lot, decoupe = {}) {
+  const ids = [];
+  const file = lot.values();
+  await Promise.all(Array.from({ length: 5 }, async () => {
+    for (const chemin of file) {
+      const f = await openai.files.create({ file: fs.createReadStream(chemin), purpose: 'assistants' });
+      ids.push(f.id);
+    }
+  }));
+  return openai.vectorStores.fileBatches.createAndPoll(magasinId, { file_ids: ids, ...decoupe });
+}
+
+// Sans ses étiquettes, un fichier renvoyé échappe à l'outil MCP search_documents.
+async function poseEtiquettes(openai, magasinId) {
+  const { poses, absents } = await etiquette(openai, magasinId, ecritCatalogue());
+  console.log(`   🏷️  ${poses} étiquettes posées${absents.length ? `, ${absents.length} documents absents du magasin` : ''}`);
+}
+
 function optionApres(nom) {
   const i = process.argv.indexOf(nom);
   return i === -1 ? null : process.argv[i + 1];
@@ -188,14 +210,12 @@ async function main() {
       const numero = Math.floor(i / TAILLE_LOT) + 1;
       const total = Math.ceil(fichiers.length / TAILLE_LOT);
       process.stdout.write(`   lot ${numero}/${total} (${lot.length})… `);
-      const resultat = await openai.vectorStores.fileBatches.uploadAndPoll(magasinARemplacer, {
-        files: lot.map((f) => fs.createReadStream(f)),
-        ...decoupe,
-      });
+      const resultat = await envoieLot(openai, magasinARemplacer, lot, decoupe);
       faits += lot.length;
       const rates = resultat.file_counts?.failed || 0;
       console.log(`✅ ${faits}/${fichiers.length}${rates ? `  (${rates} en échec)` : ''}`);
     }
+    await poseEtiquettes(openai, magasinARemplacer);
     const etat = await openai.vectorStores.retrieve(magasinARemplacer);
     console.log(`\n✅ Remplacement termine — ${JSON.stringify(etat.file_counts)}`);
     return;
@@ -248,8 +268,7 @@ async function main() {
     process.stdout.write(`   lot ${numero}/${total} (${lot.length} fichiers)… `);
 
     try {
-      const flux = lot.map((f) => fs.createReadStream(f));
-      const résultat = await openai.vectorStores.fileBatches.uploadAndPoll(magasinId, { files: flux });
+      const résultat = await envoieLot(openai, magasinId, lot);
       faits += lot.length;
       journal.envoyes.push(...lot.map((f) => path.relative(CORPUS, f)));
       const ratés = résultat.file_counts?.failed || 0;
@@ -264,6 +283,7 @@ async function main() {
   journal.fin = new Date().toISOString();
   fs.writeFileSync(JOURNAL, JSON.stringify(journal, null, 2));
 
+  await poseEtiquettes(openai, magasinId);
   const final = await openai.vectorStores.retrieve(magasinId);
   console.log('\n════════════════════════════════════════════════════════');
   console.log(`✅ Indexation terminée — ${JSON.stringify(final.file_counts)}`);

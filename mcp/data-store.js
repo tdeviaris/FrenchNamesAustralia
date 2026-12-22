@@ -83,11 +83,23 @@ const ROUTE_FILES = [
   },
 ];
 
+// Les journaux que la carte affiche, en français et en anglais, un champ par
+// journal et par date. Un journal peut n'exister que là (`fields` seul), ou
+// tenir son texte français d'un fichier à lui (`path`) et n'y prendre que sa
+// traduction anglaise.
+const SITE_JOURNALS = {
+  Baudin: 'baudin',
+  Entrecasteaux: 'entrecasteaux',
+  Flinders: 'flinders',
+};
+
 const JOURNAL_FILES = [
   {
     source: 'baudin',
+    expedition: 'Baudin',
     path: 'data/journal_baudin.json',
     url: new URL('../data/journal_baudin.json', import.meta.url),
+    fields: ['journal_baudin'],
     title: 'Journal de Nicolas Baudin',
   },
   // Volumes 2 à 5 du journal de mer, tels que la carte les affiche : l'édition
@@ -96,31 +108,84 @@ const JOURNAL_FILES = [
   // la BnF, trop bruité pour être cité.
   {
     source: 'baudin_autographe',
-    path: 'data/journaux/baudin_fr.json',
-    url: new URL('../data/journaux/baudin_fr.json', import.meta.url),
-    urlEn: new URL('../data/journaux/baudin_en.json', import.meta.url),
-    field: 'journal_baudin_autographe',
+    expedition: 'Baudin',
+    fields: ['journal_baudin_autographe'],
     title: 'Journal de mer de Baudin, manuscrit autographe, transcription de Marc Soviche',
   },
   {
     source: 'breton',
+    expedition: 'Baudin',
     path: 'data/journal_breton.json',
     url: new URL('../data/journal_breton.json', import.meta.url),
+    fields: ['journal_breton_geographe', 'journal_breton_naturaliste'],
     title: 'Journal de François-Désiré Breton (le Géographe, puis le Naturaliste)',
   },
   {
     source: 'anonyme',
+    expedition: 'Baudin',
     path: 'data/journal_anonyme.json',
     url: new URL('../data/journal_anonyme.json', import.meta.url),
+    fields: ['journal_anonyme'],
     title: 'Journal anonyme du Naturaliste',
   },
   {
     source: 'geographe',
+    expedition: 'Baudin',
     path: 'data/journal_geographe.json',
     url: new URL('../data/journal_geographe.json', import.meta.url),
+    fields: ['journal_geographe'],
     title: 'Journal tenu à bord du Géographe',
   },
-];
+  {
+    source: 'hamelin',
+    expedition: 'Baudin',
+    fields: ['journal_hamelin'],
+    title: 'Journal de Hamelin, commandant du Naturaliste, cahier 1 (transcription de Dany Bréelle)',
+  },
+  {
+    source: 'hamelin_manuscrit',
+    expedition: 'Baudin',
+    fields: ['journal_hamelin_manuscrit'],
+    title: 'Journal de Hamelin, commandant du Naturaliste, cahier 2 (lecture du manuscrit, à relire)',
+  },
+  {
+    source: 'charles_baudin',
+    expedition: 'Baudin',
+    fields: ['journal_charles_baudin'],
+    title: "Souvenirs de jeunesse de l'amiral Charles Baudin (le Géographe, récit dicté après coup)",
+  },
+  {
+    source: 'entrecasteaux',
+    expedition: 'Entrecasteaux',
+    fields: ['journal_entrecasteaux'],
+    title: 'Voyage de Dentrecasteaux, rédigé par M. de Rossel (1808), tome 1',
+  },
+  {
+    source: 'labillardiere',
+    expedition: 'Entrecasteaux',
+    fields: ['journal_labillardiere'],
+    title: 'Labillardière, Relation du voyage à la recherche de La Pérouse',
+  },
+  // Les deux textes de Flinders sont en anglais ; c'est le français qui traduit.
+  {
+    source: 'flinders',
+    expedition: 'Flinders',
+    originalLanguage: 'en',
+    fields: ['journal_flinders'],
+    title: 'Récit de Matthew Flinders, A Voyage to Terra Australis',
+  },
+  {
+    source: 'flinders_navigation',
+    expedition: 'Flinders',
+    originalLanguage: 'en',
+    fields: ['journal_flinders_navigation'],
+    title: "Journal de navigation de Flinders sur l'Investigator (State Library of NSW)",
+  },
+].map((journal) => ({
+  originalLanguage: 'fr',
+  ...journal,
+  path: journal.path ?? `data/journaux/${SITE_JOURNALS[journal.expedition]}_fr.json`,
+}));
 
 function readJson(url) {
   return JSON.parse(readFileSync(url, 'utf8'));
@@ -310,29 +375,56 @@ export const ROUTE_POSITIONS = Object.freeze(
 
 export const ROUTE_TRAJECTORIES = Object.freeze(routeTrajectories);
 
+// Les fichiers sont nommés en toutes lettres : c'est ainsi que Vercel sait
+// qu'il doit les joindre à la fonction.
+const SITE_JOURNAL_TEXTS = {
+  Baudin: {
+    fr: readJson(new URL('../data/journaux/baudin_fr.json', import.meta.url)),
+    en: readJson(new URL('../data/journaux/baudin_en.json', import.meta.url)),
+  },
+  Entrecasteaux: {
+    fr: readJson(new URL('../data/journaux/entrecasteaux_fr.json', import.meta.url)),
+    en: readJson(new URL('../data/journaux/entrecasteaux_en.json', import.meta.url)),
+  },
+  Flinders: {
+    fr: readJson(new URL('../data/journaux/flinders_fr.json', import.meta.url)),
+    en: readJson(new URL('../data/journaux/flinders_en.json', import.meta.url)),
+  },
+};
+
+function siteJournalText(expedition, language, date, fields) {
+  const day = SITE_JOURNAL_TEXTS[expedition][language][date];
+  return fields
+    .map((field) => day?.[field])
+    .filter(Boolean)
+    .map((text) => (Array.isArray(text) ? text.join('\n\n') : String(text)))
+    .join('\n\n')
+    .replace(/^\uFEFF/, '');
+}
+
 export const JOURNAL_ENTRIES = Object.freeze(
-  JOURNAL_FILES.flatMap(({ source, path, url, urlEn, field, title }) => {
-    const raw = readJson(url);
-    const english = urlEn ? readJson(urlEn) : {};
+  JOURNAL_FILES.flatMap(({ source, expedition, originalLanguage, path, url, fields, title }) => {
+    const raw = url ? readJson(url) : SITE_JOURNAL_TEXTS[expedition].fr;
     return Object.entries(raw)
       .filter(([date]) => /^\d{4}-\d{2}-\d{2}$/.test(date))
-      .filter(([, value]) => !field || value?.[field])
       .map(([date, value]) => {
-        const picked = field ? value[field] : value;
-        const payload = Array.isArray(picked) ? { texte: picked.join('\n\n') } : picked;
+        const payload = url ? value : siteJournalText(expedition, 'fr', date, fields);
         const body = typeof payload === 'string' ? { texte: payload } : payload;
         return Object.freeze({
           source,
           sourceTitle: title,
+          expedition,
+          originalLanguage,
           date,
           texte: String(body.texte ?? ''),
-          texte_en: field ? String(english[date]?.[field] ?? '') : '',
+          texte_en: siteJournalText(expedition, 'en', date, fields),
           entete: body.entete ?? '',
           republicain: body.republicain ?? '',
           etat: body.etat ?? '',
           _provenance: Object.freeze({ dataset: path, date }),
         });
-      });
+      })
+      .filter((entry) => url || entry.texte);
   }).sort((a, b) => a.date.localeCompare(b.date) || a.source.localeCompare(b.source)),
 );
 
@@ -420,9 +512,11 @@ export const DATASET_SUMMARY = Object.freeze({
   routeVesselLabels: [
     ...new Set(ROUTE_POSITIONS.map((position) => position.navire).filter(Boolean)),
   ].sort(),
-  journalSources: JOURNAL_FILES.map(({ source, title, path }) => ({
+  journalSources: JOURNAL_FILES.map(({ source, title, path, expedition, originalLanguage }) => ({
     source,
     title,
+    expedition,
+    originalLanguage,
     entries: JOURNAL_ENTRIES.filter((entry) => entry.source === source).length,
     dataset: path,
   })),
@@ -451,6 +545,6 @@ export const DATASET_SUMMARY = Object.freeze({
     'data/flinders_citations_fr.json',
     'data/attributions_hakluyt.json',
     ...ROUTE_FILES.map(({ path }) => path),
-    ...JOURNAL_FILES.map(({ path }) => path),
+    ...new Set(JOURNAL_FILES.map(({ path }) => path)),
   ],
 });

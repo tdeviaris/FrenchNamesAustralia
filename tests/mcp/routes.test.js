@@ -242,3 +242,19 @@ test('route and journal schemas reject incoherent input', () => {
   assert.equal(SearchJournalsSchema.safeParse({ sources: ['inconnu'] }).success, false);
   assert.equal(GetJournalDaySchema.safeParse({ date: '8 avril 1802' }).success, false);
 });
+
+test('the twelve journals of the three expeditions are served in both languages', () => {
+  assert.equal(JOURNAL_ENTRIES.length, 4642);
+  assert.equal(new Set(JOURNAL_ENTRIES.map((entry) => entry.source)).size, 12);
+  assert.ok(JOURNAL_ENTRIES.every((entry) => entry.texte.trim()));
+
+  for (const source of ['hamelin', 'hamelin_manuscrit', 'charles_baudin', 'entrecasteaux', 'labillardiere', 'flinders', 'flinders_navigation']) {
+    const [day] = searchJournals({ sources: [source], language: 'both', limit: 1, full: true }).items;
+    assert.ok(day.texte_en && day.texte_en !== day.texte, `${source} must have an English text`);
+    assert.equal(SearchJournalsSchema.safeParse({ sources: [source] }).success, true);
+  }
+
+  const flinders = searchJournals({ expedition: 'Flinders', limit: 100 });
+  assert.equal(flinders.total, 876);
+  assert.ok(flinders.items.every((item) => item.originalLanguage === 'en'));
+});

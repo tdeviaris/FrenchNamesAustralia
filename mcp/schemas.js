@@ -276,12 +276,20 @@ export const JournalSourceSchema = z.enum([
   'breton',
   'anonyme',
   'geographe',
+  'hamelin',
+  'hamelin_manuscrit',
+  'charles_baudin',
+  'entrecasteaux',
+  'labillardiere',
+  'flinders',
+  'flinders_navigation',
 ]);
 
 export const SearchJournalsSchema = z
   .object({
     query: z.string().max(500).default(''),
-    sources: z.array(JournalSourceSchema).max(5).optional(),
+    sources: z.array(JournalSourceSchema).max(12).optional(),
+    expedition: ExpeditionSchema,
     language: LanguageSchema,
     dateFrom: IsoDateSchema.optional(),
     dateTo: IsoDateSchema.optional(),
@@ -300,7 +308,7 @@ export const SearchJournalsSchema = z
 export const GetJournalDaySchema = z
   .object({
     date: IsoDateSchema,
-    sources: z.array(JournalSourceSchema).max(5).optional(),
+    sources: z.array(JournalSourceSchema).max(12).optional(),
     language: LanguageSchema,
   })
   .strict();
@@ -321,3 +329,27 @@ export const RemarkableDatesSchema = z
   .refine((value) => !value.dateFrom || !value.dateTo || value.dateFrom <= value.dateTo, {
     message: 'dateFrom must be before or equal to dateTo',
   });
+
+export const SearchDocumentsSchema = z
+  .object({
+    query: z
+      .string()
+      .max(500)
+      .default('')
+      .describe('What to look for, in plain words, French or English. Leave empty to list the documents.'),
+    collection: z
+      .enum(['pages', 'documents'])
+      .optional()
+      .describe(
+        '"pages": the pages and detail sheets of the website. "documents": journals, letters, books and bibliographies the website does not publish. Omit for both.',
+      ),
+    document: z
+      .string()
+      .max(200)
+      .optional()
+      .describe('Search inside one document only: the "document" value returned by this tool.'),
+    documentLanguage: z.enum(['fr', 'en']).optional(),
+    limit: z.number().int().min(1).max(50).default(10),
+    cursor: z.string().max(500).optional().describe('For the list of documents only.'),
+  })
+  .strict();

@@ -6,9 +6,10 @@ This repository contains a read-only Model Context Protocol server for the Frenc
 
 The server exposes:
 
-- 1021 toponym records from the Baudin, d'Entrecasteaux, and Flinders expeditions;
-- 1875 dated route positions for the three expeditions, plus 7 vessel trajectories;
-- 2086 day entries from the five transcribed onboard journals;
+- 1020 toponym records from the Baudin, d'Entrecasteaux, and Flinders expeditions;
+- 2914 dated route positions for the three expeditions, plus 7 vessel trajectories;
+- 4642 day entries from twelve onboard journals of the three expeditions, in French and English;
+- passages from 533 pages of the website and 75 documents it does not publish;
 - 125 events from the Baudin expedition timeline;
 - 73 bilingual remarkable dates covering the three expeditions;
 - latitude and longitude for every located toponym;
@@ -16,7 +17,7 @@ The server exposes:
 - 343 French translations of Flinders quotations and 143 Hakluyt attributions;
 - structured, exhaustive statistics over the matching corpus.
 
-The JSON and GeoJSON files in `data/` remain the sources of truth. The MCP server does not call an LLM and does not modify the datasets.
+The JSON and GeoJSON files in `data/` remain the sources of truth. The MCP server does not call an LLM and does not modify the datasets. One tool, `search_documents`, queries OpenAI's vector store search; every other tool answers from the repository alone.
 
 ### Known data caveats
 
@@ -48,7 +49,8 @@ The endpoint uses stateless Streamable HTTP with JSON responses. Since it is alr
 | `analyze_toponyms` | Calculate exhaustive statistics, field coverage, distinct counts, and geographic summaries. |
 | `search_route_positions` | Search the daily route positions by expedition, vessel, date, area, and route qualifier. |
 | `get_route_summary` | Aggregate the routes by expedition, vessel, year, section, or route table. |
-| `search_journals` | Full-text search across the five transcribed journals. |
+| `search_journals` | Exhaustive full-text search across the twelve journals. |
+| `search_documents` | Closest passages, by meaning, in the website pages and the documents the website does not publish. Not exhaustive. |
 | `get_journal_day` | Read one ISO date across every journal, route position, timeline event, and milestone. |
 | `search_timeline` | Search Baudin timeline events by text, date, vessel, and interpolation status. |
 | `list_remarkable_dates` | List the milestone dates of the three expeditions, in French and English. |
@@ -101,11 +103,21 @@ Group `get_route_summary` by `coque` to count one row per ship, a shared reading
 
 ### Journal sources
 
-`baudin`, `baudin_autographe`, `breton`, `anonyme`, `geographe`.
+`baudin`, `baudin_autographe`, `breton`, `anonyme`, `geographe`, `hamelin`, `hamelin_manuscrit`, `charles_baudin` (Baudin); `entrecasteaux`, `labillardiere` (d'Entrecasteaux); `flinders`, `flinders_navigation` (Flinders).
 
-`baudin_autographe` covers volumes 2 to 5 of Baudin's sea journal (20 February 1801 – 5 August 1803), from the autograph manuscript (Archives nationales, Marine 5JJ/37 to 40) as edited by Marc Soviche — the text `map.html` displays, read from `data/journaux/baudin_fr.json` and `baudin_en.json`. It is the only journal with an English translation: pass `language: "en"` to `search_journals` or `get_journal_day` to receive it. Three days the edition leaves out (18–20 June 1802, observations only) were transcribed by eye from the BnF typescript copy and say so in a bracketed note.
+Every journal has an English text: pass `language: "en"`. `originalLanguage` says which text is the original: English for Flinders, French elsewhere. 114 days of Breton are not translated and stay in French.
+
+`baudin_autographe` covers volumes 2 to 5 of Baudin's sea journal (20 February 1801 – 5 August 1803), from the autograph manuscript (Archives nationales, Marine 5JJ/37 to 40) as edited by Marc Soviche — the text `map.html` displays, read from `data/journaux/baudin_fr.json` and `baudin_en.json`. Three days the edition leaves out (18–20 June 1802, observations only) were transcribed by eye from the BnF typescript copy and say so in a bracketed note.
 
 The raw OCR of the BnF typescript (`data/journal_baudin_bnf.json`) is no longer served: its text was too noisy to quote.
+
+### Website pages and other documents
+
+`search_documents` searches the assistant's vector store, restricted to two collections: `pages` (the website's pages and detail sheets) and `documents` (Gicquel, Ronsard, Leschenault, Louis and Henri Freycinet, Bougainville, Flinders's letters and books, research files, bibliographies). An empty `query` lists them; `document` searches inside one.
+
+- It needs `OPENAI_API_KEY` and `VECTOR_STORE_ID`, already set on Vercel for the assistant. Each search is billed by OpenAI (list price: 2.50 USD per 1,000).
+- The texts stay out of the repository, which is public: only `mcp/documents_catalogue.json` (titles, authors, sources) is committed.
+- The filters rely on attributes set on the store's files. `rag/indexer.mjs` sets them after each upload and rewrites the catalogue; `node rag/etiqueter.mjs --magasin vs_xxx` does it alone. Commit the catalogue when it changes.
 
 ## Resources
 
@@ -128,11 +140,11 @@ Supported languages are `fr`, `en`, and `both`. Supported expeditions are `Baudi
 
 ## Test environment
 
-Four npm scripts. None of them needs Vercel, a network, or an API key.
+Four npm scripts. None of them needs Vercel, a network, or an API key (`mcp:smoke` only lists the documents).
 
 ```bash
 npm install
-npm test            # 30 tests over the datasets, the queries, and the MCP transport
+npm test            # 38 tests over the datasets, the queries, and the MCP transport
 npm run mcp:smoke   # calls every tool and resource once, and reports
 npm run mcp:dev     # HTTP endpoint on http://localhost:3333/api/mcp
 npm run mcp:stdio   # stdio endpoint, for local MCP clients
@@ -148,7 +160,7 @@ npm run mcp:dev -- --port 4000
 `npm run mcp:smoke` is the quickest way to see the whole surface answer at once. It prints, per tool, the response time, the weight of the payload in a context window, and a one-line reading of the result:
 
 ```text
-  ok   get_dataset_summary        5 ms     5 Ko  1021 toponymes, 1875 positions, 2086 jours de journal
+  ok   get_dataset_summary        8 ms     7 Ko  1020 toponymes, 2914 positions, 4642 jours de journal
   ok   search_route_positions     4 ms     3 Ko  695 relevés placent le Géographe
   ok   get_route_summary          5 ms     6 Ko  le Naturaliste 702, le Géographe 695, l'Espérance 535, …
 ```
@@ -401,6 +413,7 @@ Read one day across every source:
 
 - All tools are marked read-only, non-destructive, and idempotent.
 - There is no arbitrary SQL, filesystem path, or URL input.
+- `search_documents` returns passages only, and never the path of a personal folder.
 - Inputs are validated with Zod and detailed lists are capped at 200 records per page.
 - Unknown browser origins and host headers are rejected.
 - Server-side MCP clients may connect without an `Origin` header.
@@ -411,4 +424,4 @@ Before a public production launch, configure monitoring and reasonable traffic p
 
 ## Footprint
 
-Loading every dataset takes about 280 ms and roughly 120 MB of heap on a cold start. The two Natural Earth basemap files in `data/` are never loaded by the server.
+Loading every dataset takes about 1 s and roughly 390 MB of heap on a cold start. The two Natural Earth basemap files in `data/` are never loaded by the server.

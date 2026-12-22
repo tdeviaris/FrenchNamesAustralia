@@ -23,6 +23,7 @@ const CALLS = [
   ['search_route_positions', { vessel: 'le Géographe' }, (r) => `${r.total} relevés placent le Géographe`],
   ['get_route_summary', { groupBy: ['coque'] }, (r) => r.groups.map((g) => `${g.dimensions.coque} ${g.count}`).join(', ')],
   ['search_journals', { query: 'mouillage', limit: 3 }, (r) => `${r.total} jours de journal`],
+  ['search_documents', { collection: 'documents', limit: 3 }, (r) => `${r.total} documents, 1er : ${r.items[0]?.titre}`],
   ['get_journal_day', { date: '1802-04-08' }, (r) => `${r.entries.length} sources, ${r.routePositions.length} positions`],
   ['search_timeline', { language: 'fr', limit: 3 }, (r) => `${r.total} évènements`],
   ['list_remarkable_dates', { expedition: 'Flinders' }, (r) => `${r.total} jalons`],

@@ -1,6 +1,7 @@
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 
 import { normalizeText, TOPONYMS } from './data-store.js';
+import { DOCUMENTS_SUMMARY, searchDocuments } from './documents.js';
 import {
   AnalyzeToponymsSchema,
   GetJournalDaySchema,
@@ -8,6 +9,7 @@ import {
   NearbyToponymsSchema,
   RemarkableDatesSchema,
   RouteSummarySchema,
+  SearchDocumentsSchema,
   SearchJournalsSchema,
   SearchRoutePositionsSchema,
   SearchTimelineSchema,
@@ -85,12 +87,15 @@ export function createFrenchNamesMcpServer() {
     {
       capabilities: { tools: {}, resources: {} },
       instructions:
-        'Read-only access to the Baudin, d\'Entrecasteaux, and Flinders corpora: 1021 toponyms, ' +
-        'the daily route positions of the three expeditions, the onboard journals, the Baudin timeline, ' +
-        'and the remarkable dates. Prefer get_toponym for complete bilingual narratives, ' +
+        `Read-only access to the Baudin, d'Entrecasteaux, and Flinders corpora: ${TOPONYMS.length} toponyms, ` +
+        'the daily route positions of the three expeditions, twelve onboard journals, the Baudin timeline, ' +
+        'the remarkable dates, the pages of the website, and journals, letters and books it does not publish ' +
+        '(Gicquel, Ronsard, Leschenault, the Freycinet brothers, Flinders\'s letters...). Prefer get_toponym for complete bilingual narratives, ' +
         'find_nearby_toponyms for coordinates, analyze_toponyms for exhaustive statistics, ' +
         'search_route_positions for where a vessel was on a given day, and get_journal_day to read ' +
-        'every source for one date at once. Thirty-two toponyms carry no coordinates: they are flagged ' +
+        'every source for one date at once. search_journals is exhaustive over its twelve journals; ' +
+        'search_documents returns only the closest passages of the website pages and of the other documents, ' +
+        'so use both to survey a theme, and never present its results as a complete count. Thirty-two toponyms carry no coordinates: they are flagged ' +
         'located: false and are excluded from geographic filters. Always pass language: "fr" or "en", ' +
         'matching the language of the user\'s question, so that narratives come back in that language only. ' +
         'Lists carry short excerpts; call get_toponym for the full text of a record.',
@@ -200,11 +205,31 @@ export function createFrenchNamesMcpServer() {
     {
       title: 'Search the onboard journals',
       description:
-        'Full-text search across the five transcribed journals of the Baudin expedition (Baudin volume 1, Baudin volumes 2 to 5 from the autograph manuscript as edited by Marc Soviche, Breton, the anonymous Naturaliste journal, and the Géographe journal). Baudin\'s autograph journal is also available in English. Returns excerpts around the match by default; set full to true for complete day entries.',
+        'Exhaustive full-text search across twelve journals. Baudin expedition: Baudin volume 1, Baudin volumes 2 to 5 from the autograph manuscript edited by Marc Soviche, Breton, the anonymous Naturaliste journal, the Géographe journal, Hamelin (two notebooks, the second a reading still to be proofread), and Charles Baudin\'s recollections. D\'Entrecasteaux expedition: d\'Entrecasteaux/Rossel and Labillardière. Flinders expedition: A Voyage to Terra Australis and the Investigator navigation journal. All are available in French and English; originalLanguage tells which one is the original. The query is matched literally: search one word or short phrase at a time. It is looked up in both languages, so also try the English word: the French manuscripts spell the same word in several ways. Returns excerpts around the match by default; set full to true for complete day entries.',
       inputSchema: SearchJournalsSchema,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (input) => result(searchJournals(withLanguage(input))),
+  );
+
+  server.registerTool(
+    'search_documents',
+    {
+      title: 'Search the website pages and the other documents',
+      description:
+        `Search by meaning in the ${DOCUMENTS_SUMMARY.pages} pages and detail sheets of the website and in ${DOCUMENTS_SUMMARY.documents} documents it does not publish: journals of Gicquel, Ronsard, Leschenault, Louis and Henri Freycinet, Bougainville and others, Flinders\'s letters and books, research files, bibliographies. Returns the closest passages with their title, author and source; it is not exhaustive. Leave query empty to list the documents, and pass document to search inside a single one.`,
+      inputSchema: SearchDocumentsSchema,
+      annotations: { ...READ_ONLY_ANNOTATIONS, openWorldHint: true },
+    },
+    async (input) => {
+      try {
+        return result(await searchDocuments(input));
+      } catch (error) {
+        return notFound(
+          error.name === 'TimeoutError' ? 'The document search timed out. Try again in a moment.' : error.message,
+        );
+      }
+    },
   );
 
   server.registerTool(

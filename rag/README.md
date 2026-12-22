@@ -58,6 +58,10 @@ l'autre état, sans qu'on sache lequel.
 | `corpus/donnees/` | 10 | Chronologies, attributions Hakluyt, citations, relevés de la carte de Flinders, repères des journaux. |
 | `corpus/dossiers/` | 1 | Dossiers thématiques sur Flinders, écrits à la main et sourcés (captivité à Maurice…). Source : `../FlindersPlaceNames/data/dossiers/`, recopiée par `scripts/synchro_flinders.sh`. Mise à jour seule : `node rag/indexer.mjs --remplacer vs_xxx --dossier dossiers`. |
 
+Les dossiers `site`, `journaux`, `journaux_dates` et `dossiers` servent aussi à l'outil
+MCP `search_documents` : `indexer.mjs` les étiquette dans le magasin et réécrit
+`mcp/documents_catalogue.json` (à valider dans git s'il a changé).
+
 Chaque `.md` commence par un en-tête YAML — titre, auteur, langue, source, cote
 — que `file_search` rend au modèle avec le passage trouvé. C'est ce qui permet
 au chatbot de dire « selon le journal de Ronsard » plutôt que « selon mes

@@ -833,8 +833,8 @@ export function getRouteSummary(options = {}) {
   };
 }
 
-// Seul le journal de Baudin est traduit : l'anglais le remplace quand on le
-// demande, les autres journaux restent dans leur français d'origine.
+// L'anglais remplace le français quand on le demande ; une journée sans version
+// anglaise reste en français.
 function journalText(entry, language) {
   if (language === 'en' && entry.texte_en) return { texte: entry.texte_en };
   if (language === 'both' && entry.texte_en) return { texte: entry.texte, texte_en: entry.texte_en };
@@ -846,6 +846,7 @@ export function searchJournals(options = {}) {
     query = '',
     language = 'both',
     sources,
+    expedition,
     dateFrom,
     dateTo,
     limit = 20,
@@ -856,6 +857,7 @@ export function searchJournals(options = {}) {
 
   const matches = JOURNAL_INDEX.filter(({ entry, normalized }) => {
     if (sources?.length && !sources.includes(entry.source)) return false;
+    if (expedition && entry.expedition !== expedition) return false;
     if (dateFrom && entry.date < dateFrom) return false;
     if (dateTo && entry.date > dateTo) return false;
     if (!normalizedQuery) return true;
@@ -871,6 +873,8 @@ export function searchJournals(options = {}) {
     items: page.items.map((entry) => ({
       source: entry.source,
       sourceTitle: entry.sourceTitle,
+      expedition: entry.expedition,
+      originalLanguage: entry.originalLanguage,
       date: entry.date,
       republicain: entry.republicain,
       entete: entry.entete,
@@ -917,6 +921,8 @@ export function getJournalDay(options = {}) {
     entries: entries.map((entry) => ({
       source: entry.source,
       sourceTitle: entry.sourceTitle,
+      expedition: entry.expedition,
+      originalLanguage: entry.originalLanguage,
       republicain: entry.republicain,
       entete: entry.entete,
       etat: entry.etat,

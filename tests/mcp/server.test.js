@@ -24,7 +24,7 @@ async function withClient(callback) {
   }
 }
 
-test('MCP server exposes the eleven read-only tools', async () => {
+test('MCP server exposes the twelve read-only tools', async () => {
   await withClient(async (client) => {
     const response = await client.listTools();
     const names = response.tools.map((tool) => tool.name).sort();
@@ -36,6 +36,7 @@ test('MCP server exposes the eleven read-only tools', async () => {
       'get_route_summary',
       'get_toponym',
       'list_remarkable_dates',
+      'search_documents',
       'search_journals',
       'search_route_positions',
       'search_timeline',
