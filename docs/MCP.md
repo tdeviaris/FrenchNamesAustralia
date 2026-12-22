@@ -11,7 +11,7 @@ The server exposes:
 - 4642 day entries from twelve onboard journals of the three expeditions, in French and English;
 - passages from 533 pages of the website and 75 documents it does not publish;
 - 125 events from the Baudin expedition timeline;
-- 73 bilingual remarkable dates covering the three expeditions;
+- 75 bilingual remarkable dates covering the three expeditions;
 - latitude and longitude for every located toponym;
 - complete French and English characteristics and history;
 - 343 French translations of Flinders quotations and 143 Hakluyt attributions;
@@ -86,14 +86,14 @@ Resolved, the readings place the hulls as follows:
 
 | Hull | Readings | Own tables |
 | --- | --- | --- |
-| le Naturaliste | 702 | 387 |
-| le Géographe | 695 | 202 |
-| la Recherche | 535 | — |
-| l'Espérance | 535 | — |
-| le Casuarina | 215 | 70 |
-| l'Investigator | 158 | 158 |
-| le Cumberland | 25 | 25 |
-| le Porpoise | 5 | 5 |
+| la Recherche | 1009 | — |
+| l'Espérance | 1009 | — |
+| le Naturaliste | 950 | 561 |
+| le Géographe | 776 | 207 |
+| l'Investigator | 448 | 448 |
+| le Casuarina | 220 | 75 |
+| le Cumberland | 39 | 39 |
+| le Porpoise | 6 | 6 |
 
 Group `get_route_summary` by `coque` to count one row per ship, a shared reading counting for each; by `navire` for the reconciled pairs; by `navireSource` to go back to the published tables.
 
@@ -160,9 +160,9 @@ npm run mcp:dev -- --port 4000
 `npm run mcp:smoke` is the quickest way to see the whole surface answer at once. It prints, per tool, the response time, the weight of the payload in a context window, and a one-line reading of the result:
 
 ```text
-  ok   get_dataset_summary        8 ms     7 Ko  1020 toponymes, 2914 positions, 4642 jours de journal
-  ok   search_route_positions     4 ms     3 Ko  695 relevés placent le Géographe
-  ok   get_route_summary          5 ms     6 Ko  le Naturaliste 702, le Géographe 695, l'Espérance 535, …
+  ok   get_dataset_summary        4 ms     7 Ko  1020 toponymes, 2914 positions, 4642 jours de journal
+  ok   search_route_positions     6 ms     7 Ko  776 relevés placent le Géographe
+  ok   get_route_summary         17 ms     6 Ko  l'Espérance 1009, la Recherche 1009, le Naturaliste 950, …
 ```
 
 It runs in memory by default. Point it at a running endpoint, local or deployed, to test the network path:

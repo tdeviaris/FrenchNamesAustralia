@@ -181,7 +181,7 @@ export function createFrenchNamesMcpServer() {
     {
       title: 'Search daily route positions',
       description:
-        'Search the 1875 dated positions of the Baudin, d\'Entrecasteaux, and Flinders routes. Filter by expedition, vessel, date interval, bounding box, radius, and route qualifiers such as mouillage, extrapole, or releve_carte. Returns coordinates, the route table and section, the remark, and the qualifiers that hold; set includeObservation for the onboard weather reading.',
+        'Search the 2914 dated positions of the Baudin, d\'Entrecasteaux, and Flinders routes. Filter by expedition, vessel, date interval, bounding box, radius, and route qualifiers such as mouillage, extrapole, or releve_carte. Returns coordinates, the route table and section, the remark, and the qualifiers that hold; set includeObservation for the onboard weather reading.',
       inputSchema: SearchRoutePositionsSchema,
       annotations: READ_ONLY_ANNOTATIONS,
     },
@@ -249,7 +249,7 @@ export function createFrenchNamesMcpServer() {
     {
       title: 'List the remarkable dates of the three expeditions',
       description:
-        'Search the 73 bilingual milestone dates covering Baudin, d\'Entrecasteaux, and Flinders, by text, expedition, vessel, and date interval.',
+        'Search the 75 bilingual milestone dates covering Baudin, d\'Entrecasteaux, and Flinders, by text, expedition, vessel, and date interval.',
       inputSchema: RemarkableDatesSchema,
       annotations: READ_ONLY_ANNOTATIONS,
     },
