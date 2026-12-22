@@ -505,6 +505,9 @@ function main() {
         ? html.replace(/<\/body\s*>/i, `${sharedScript}</body>`)
         : `${html}\n${sharedScript}`;
     }
+    if (!/js\/analytics\.js|googletagmanager/i.test(html)) {
+      html = html.replace(/<\/head>/i, '<script src="../js/analytics.js" defer></script>\n</head>');
+    }
     fs.writeFileSync(htmlPath, html, 'utf8');
 
     const copiedSource = args.copySource ? copySourceDocument(sourcePath, targetBase) : null;
