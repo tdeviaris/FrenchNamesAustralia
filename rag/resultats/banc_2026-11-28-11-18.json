@@ -1,0 +1,80 @@
+{
+ "magasin": "vs_6ababc23fea8819196940e424ce95271",
+ "debut": "2026-11-28T11:18:07.406Z",
+ "repetitions": 3,
+ "tarifs": {
+  "gpt-5.6-terra": {
+   "entree": 2,
+   "cache": 0.2,
+   "sortie": 12
+  },
+  "gpt-6.1-terra": {
+   "entree": 1,
+   "cache": 0.05,
+   "sortie": 5
+  },
+  "gpt-6.2-sol": {
+   "entree": 2,
+   "cache": 0.1,
+   "sortie": 10
+  }
+ },
+ "mesures": [
+  {
+   "rep": 0,
+   "etiquette": "attribution",
+   "question": "Que dit le journal de Hamelin de l'escale de Port Jackson en juin 1802 ?",
+   "modele": "gpt-5.6-terra",
+   "texte": "Il faut distinguer deux moments : en juin, le *Naturaliste* n’est pas continûment à Port Jackson. Après avoir quitté sa première relâche le 18 mai, Hamelin tente de gagner l’île de France, mais les vents d’ouest, la grosse mer, les avaries et l’insuffisance des vivres le contraignent à renoncer.\n\nDans son journal, Hamelin note le [8 juin 1802]{journal:1802-06-08@le Naturaliste} que le navire fait trois à quatre pouces d’eau par heure lorsqu’il fatigue, que la saison est rude et que les vivres ne permettraient pas les 80 à 90 jours de mer restant à courir. Il décide donc de retourner à Port Jackson pour y passer la mauvaise saison, sauf à y retrouver [Nicolas Baudin]{person:Nicolas_Baudin} et recevoir ses ordres.  Le lendemain, [le 9 juin 1802]{journal:1802-06-09@le Naturaliste}, il « prend la route du Port Jakson » et rétablit la ration entière de l’équipage. \n\nLe retour est difficile. Le [27 juin 1802]{journal:1802-06-27@le Naturaliste}, Hamelin aperçoit la côte dans la brume, croit reconnaître celle des 34° 20′, mais, faute d’une latitude observée la veille et doutant de son identification, préfère mettre en panne jusqu’à midi.  Le [28 juin 1802]{journal:1802-06-28@le Naturaliste}, il longe la côte à environ un mille, repère le fanal de Port Jackson à quelque six milles, mais renonce d’abord à entrer parce que la nuit tombe. Il finit par gagner le port à 23 heures et mouille à l’entrée, sans pilote ; un pilote vient aussitôt lui apprendre que Baudin est au mouillage dans Neutral Harbour avec *le Géographe*. \n\nLes premiers jours de cette seconde relâche sont marqués par le mauvais temps et les difficultés de mouillage. Le [29 juin 1802]{journal:1802-06-29@le Naturaliste}, Hamelin envoie son canot au *Géographe*, avec notamment les citoyens Freycinet, Saint-Cricq, Bellefin, Deschamps et Duval d’Ailly. L’ancre chasse sous la force du vent ; le navire doit mouiller une ancre de veille, et la chaloupe est endommagée par les roulis. Hamelin demande alors à Baudin de lui prêter la chaloupe du *Géographe*.  Le [30 juin 1802]{journal:1802-06-30@le Naturaliste}, après avoir reçu cette chaloupe, il constate qu’un câble est coupé près de son étalingure, probablement par les bègues de l’ancre ; il décrit un fond « très uni de beau sable », par cinq brasses d’eau. \n\nCette lecture provient du cahier 2 du journal de Hamelin, une lecture du manuscrit qui n’a pas encore été entièrement relue : les mentions « [?] » et « [illisible] » signalent donc des passages incertains. Le point de route associé au mouillage du *Naturaliste* est reconstitué, non observé ce jour-là : 33°51′ S, 151°17′ E.",
+   "ttft": 16921,
+   "total": 25641,
+   "entree": 68682,
+   "cache": 0,
+   "sortie": 1275,
+   "raisonnement": 451,
+   "appelsFS": 4,
+   "cout": 0.162664,
+   "griefs": [
+    "personne non balisée : {person:Nicolas_Baudin}"
+   ],
+   "liens": 1
+  },
+  {
+   "rep": 0,
+   "etiquette": "attribution",
+   "question": "Que dit le journal de Hamelin de l'escale de Port Jackson en juin 1802 ?",
+   "modele": "gpt-6.1-terra",
+   "texte": "Le journal de Hamelin montre que l’escale de juin 1802 est un **retour contraint** : le *Naturaliste* avait déjà séjourné à Port Jackson d’avril à mai, avant de repartir. Il y revient le 28 juin, où il retrouve le *Géographe*. \n\nLe passage cité ici provient du **deuxième cahier du journal**, dans une lecture du manuscrit qui reste à relire ; certains mots y sont incertains.\n\n- [Le 9 juin]{journal:1802-06-09@le Naturaliste}, Hamelin note qu’il reprend la route du port. Il précise que l’équipage recevra désormais sa ration entière. Les difficultés de navigation, les entrées d’eau et la faiblesse des provisions motivent ce retour.  \n- [Le 29 juin]{journal:1802-06-29@le Naturaliste}, après l’arrivée, les manœuvres sont difficiles : le vent fait chasser l’ancre, la mer est très grosse et le pilote fait mouiller une seconde ancre. En tentant de mettre la chaloupe à l’eau, l’équipage l’endommage à cause du roulis. Hamelin demande alors au commandant Baudin de lui envoyer la sienne, sachant qu’il a beaucoup de malades. \n- [Le 30 juin]{journal:1802-06-30@le Naturaliste}, il reçoit la chaloupe demandée. Mais en voulant relever l’ancre de veille, les hommes découvrent que son câble est coupé près de son point d’attache. Hamelin suppose que la rupture s’est produite sur l’ancre elle-même. \n\nCes premières journées donnent ainsi l’image d’une escale encore marquée par le **mauvais temps, les difficultés de mouillage et le souci des malades**.",
+   "ttft": 8532,
+   "total": 14922,
+   "entree": 36229,
+   "cache": 0,
+   "sortie": 625,
+   "raisonnement": 160,
+   "appelsFS": 2,
+   "cout": 0.044354,
+   "griefs": [],
+   "liens": 0
+  },
+  {
+   "rep": 0,
+   "etiquette": "attribution",
+   "question": "Que dit le journal de Hamelin de l'escale de Port Jackson en juin 1802 ?",
+   "modele": "gpt-6.2-sol",
+   "texte": "Le journal de [Jacques Félix Emmanuel Hamelin]{person:Jacques_Félix_Emmanuel_Hamelin} raconte une **seconde escale à Port Jackson**, après celle d’avril–mai : le *Naturaliste* y retrouve le *Géographe*, mais le vent et la houle compliquent les premiers jours au mouillage. Voici ce qu’en dit le cahier 2, dans une lecture du manuscrit français qui reste à relire.   \n\n- **[Le 28 juin 1802]{journal:1802-06-28@le Naturaliste}**, Hamelin aperçoit le fanal, mais remet d’abord le cap au large parce que la nuit avance. Après une nouvelle approche gênée par la brume, il note qu’à « 23 heures » il entre dans le port et mouille à l’entrée, « faute de pilote ». Un pilote monte à bord presque aussitôt et lui apprend que le *Géographe* est déjà dans le port. [Désiré Breton]{person:Désiré_Breton} et le journal anonyme du *Naturaliste* donnent, eux, **11 h 30** pour le mouillage.   \n- **[Le 29 juin 1802]{journal:1802-06-29@le Naturaliste}**, l’ancre chasse sous l’effet du vent et le pilote fait mouiller une seconde ancre. Le roulis est si violent qu’un palan cède pendant la mise à l’eau de la chaloupe, qui est endommagée. Hamelin écrit alors à [Nicolas Baudin]{person:Nicolas_Baudin} pour lui demander sa chaloupe, tout en notant que le commandant a « beaucoup de malades ». \n- **[Le 30 juin 1802]{journal:1802-06-30@le Naturaliste}**, la chaloupe du *Géographe* arrive. En voulant relever la seconde ancre, l’équipage découvre que son câble est coupé près du point d’attache. Hamelin soupçonne que l’ancre elle-même a entamé le câble : le fond, note-t-il, est de sable uni, par cinq brasses.",
+   "ttft": 11547,
+   "total": 18740,
+   "entree": 52529,
+   "cache": 0,
+   "sortie": 775,
+   "raisonnement": 188,
+   "appelsFS": 3,
+   "cout": 0.120308,
+   "griefs": [
+    "personne non balisée : {person:Désiré_Breton}",
+    "personne non balisée : {person:Nicolas_Baudin}"
+   ],
+   "liens": 3
+  }
+ ]
+}
