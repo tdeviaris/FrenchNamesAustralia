@@ -396,6 +396,9 @@ def main():
     # Unicode) : voir repare_police.py.
     from repare_police import repare_corpus
     repare_corpus()
+    # Le journal de Gicquel, découpé par journée : voir decoupe_gicquel.py.
+    from decoupe_gicquel import decoupe
+    decoupe()
     fichiers = sorted(f for f in os.listdir(CORPUS) if f.endswith('.md'))
     total = sum(os.path.getsize(os.path.join(CORPUS, f)) for f in fichiers)
     print(f'\n📦 rag/corpus/journaux/ : {len(fichiers)} fichiers, {total / 1e6:.1f} Mo')

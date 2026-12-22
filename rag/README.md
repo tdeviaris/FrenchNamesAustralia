@@ -52,7 +52,8 @@ l'autre état, sans qu'on sache lequel.
 | `corpus/toponymes/` | 1 021 | Une notice par lieu — 602 Baudin, 351 Flinders, 68 d'Entrecasteaux. Origine du nom, caractéristiques et histoire dans les deux langues, coordonnées, nom autochtone. |
 | `corpus/site/` | 513 | Les 34 pages de la racine et les 483 fiches détaillées de `details/`, texte extrait. |
 | `corpus/journaux_site/` | 271 | Les journaux que porte le site, un fichier par journal et par mois. **Toutes** les journées, y compris celles sans position : 307 journées de Flinders, 42 de Baudin et 114 de Breton que la carte ne montre jamais. |
-| `corpus/journaux/` | 35 | Les journaux et documents du dehors, un fichier chacun. |
+| `corpus/journaux/` | 51 | Les journaux et documents du dehors, un fichier chacun. |
+| `corpus/journaux_dates/` | 13 | Le journal de Pierre-Guillaume Gicquel (5JJ55), un titre par journée de mer ou par note datée, découpé par `rag/decoupe_gicquel.py` à la fin de `convertir_sources.py`. Mise à jour seule : `node rag/indexer.mjs --remplacer vs_xxx --dossier journaux_dates --morceaux 400`. |
 | `corpus/routes/` | 118 | Les relevés de route des trois expéditions (Rossel pour d'Entrecasteaux, Freycinet pour Baudin, Flinders), un fichier par expédition et par mois, et la table de Freycinet mois par mois. Chaque journée a son titre et une phrase qui nomme l'expédition, le navire et la position. |
 | `corpus/donnees/` | 10 | Chronologies, attributions Hakluyt, citations, relevés de la carte de Flinders, repères des journaux. |
 | `corpus/dossiers/` | 1 | Dossiers thématiques sur Flinders, écrits à la main et sourcés (captivité à Maurice…). Source : `../FlindersPlaceNames/data/dossiers/`, recopiée par `scripts/synchro_flinders.sh`. Mise à jour seule : `node rag/indexer.mjs --remplacer vs_xxx --dossier dossiers`. |
