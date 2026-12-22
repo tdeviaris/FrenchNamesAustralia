@@ -106,7 +106,7 @@ const JOURNAL_FILES = [
     source: 'breton',
     path: 'data/journal_breton.json',
     url: new URL('../data/journal_breton.json', import.meta.url),
-    title: 'Journal de Pierre-Guillaume Gicquel Breton',
+    title: 'Journal de François-Désiré Breton (le Géographe, puis le Naturaliste)',
   },
   {
     source: 'anonyme',
