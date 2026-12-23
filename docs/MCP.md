@@ -116,7 +116,7 @@ The raw OCR of the BnF typescript (`data/journal_baudin_bnf.json`) is no longer 
 `search_documents` searches the assistant's vector store, restricted to two collections: `pages` (the website's pages and detail sheets) and `documents` (Gicquel, Ronsard, Leschenault, Louis and Henri Freycinet, Bougainville, Flinders's letters and books, research files, bibliographies). An empty `query` lists them; `document` searches inside one.
 
 - It needs `OPENAI_API_KEY` and `VECTOR_STORE_ID`, already set on Vercel for the assistant. Each search is billed by OpenAI (list price: 2.50 USD per 1,000).
-- The texts stay out of the repository, which is public: only `mcp/documents_catalogue.json` (titles, authors, sources) is committed.
+- The texts stay out of this repository, which is public: only `mcp/documents_catalogue.json` (titles, authors, sources) is committed. The exception is the eleven research files on Flinders, which are public in the [FlindersPlaceNames repository](https://github.com/tdeviaris/FlindersPlaceNames/tree/main/data/dossiers) and on its website.
 - The filters rely on attributes set on the store's files. `rag/indexer.mjs` sets them after each upload and rewrites the catalogue; `node rag/etiqueter.mjs --magasin vs_xxx` does it alone. Commit the catalogue when it changes.
 
 ## Resources
