@@ -228,8 +228,10 @@ def convertit_hamelin(motif):
          "la reprise la plus récente de la transcription, révisée en février 2023"),
         ('Hamelin_vol1_pp1-15.doc', "Journal du Naturaliste, volume 1, pages 1 à 15",
          "déchiffrement détaillé des quinze premières pages"),
-        ('Hamelin_et_sa_mission.doc', "Hamelin et sa mission", "notice de Dany Bréelle"),
     ]
+    # Deux pièces du même dossier ne sont volontairement pas indexées :
+    # Hamelin_et_sa_mission.doc, des notes de travail, et l'article de Michel
+    # Jangoux sur le Naturaliste au Port Jackson (2004), sous droit d'auteur.
     for fichier, titre, note in autres:
         chemin = os.path.join(racine, fichier)
         if not os.path.exists(chemin):
@@ -243,15 +245,6 @@ def convertit_hamelin(motif):
             [('transcription', 'Dany Bréelle'), ('expedition', 'Baudin'),
              ('navire', 'le Naturaliste'), ('note', note)],
         ) + texte_du_document(chemin) + '\n')
-
-    pdf = os.path.join(racine, 'Hamelin_Naturaliste_Port_Jackson.pdf')
-    if os.path.exists(pdf):
-        ecrit('hamelin_naturaliste_port_jackson.md', entete(
-            "Le Naturaliste au Port Jackson : le témoignage du capitaine Hamelin",
-            "Dany Bréelle",
-            f'{origine}, Naturalisteau Port Jackson le temoignagedu capitaineHamelin.pdf', 'fr',
-            [('expedition', 'Baudin'), ('navire', 'le Naturaliste')],
-        ) + texte_du_pdf(pdf) + '\n')
 
 
 def convertit_gutenberg(motif):

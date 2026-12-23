@@ -9,7 +9,7 @@ The server exposes:
 - 1020 toponym records from the Baudin, d'Entrecasteaux, and Flinders expeditions;
 - 2914 dated route positions for the three expeditions, plus 7 vessel trajectories;
 - 4642 day entries from twelve onboard journals of the three expeditions, in French and English;
-- passages from 533 pages of the website and 75 documents it does not publish;
+- passages from 533 pages of the website and 73 documents it does not publish;
 - 125 events from the Baudin expedition timeline;
 - 75 bilingual remarkable dates covering the three expeditions;
 - latitude and longitude for every located toponym;
