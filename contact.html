@@ -239,7 +239,7 @@ gtag('config', 'G-LCWV2EVPVQ');
                 <div class="form-row">
                     <div class="form-field">
                         <label for="contact-name" data-i18n="contact-name-label">Nom</label>
-                        <input type="text" id="contact-name" name="name" autocomplete="name"
+                        <input type="text" id="contact-name" name="name" maxlength="200" autocomplete="name"
                             data-i18n-placeholder="contact-name-placeholder"
                             placeholder="Votre nom">
                     </div>
@@ -248,7 +248,7 @@ gtag('config', 'G-LCWV2EVPVQ');
                             <span data-i18n="contact-email-label">Adresse e-mail</span>
                             <span class="required" aria-hidden="true">*</span>
                         </label>
-                        <input type="email" id="contact-email" name="email" required autocomplete="email"
+                        <input type="email" id="contact-email" name="email" required maxlength="254" autocomplete="email"
                             data-i18n-placeholder="contact-email-placeholder"
                             placeholder="votre@email.com">
                         <span id="email-hint" role="alert" style="display:none; font-size:0.85rem; color:#c0392b; margin-top:4px;"></span>
@@ -258,7 +258,7 @@ gtag('config', 'G-LCWV2EVPVQ');
                 <!-- Objet -->
                 <div class="form-field">
                     <label for="contact-subject" data-i18n="contact-subject-label">Objet</label>
-                    <input type="text" id="contact-subject" name="subject"
+                    <input type="text" id="contact-subject" name="subject" maxlength="200"
                         data-i18n-placeholder="contact-subject-placeholder"
                         placeholder="Objet de votre message">
                 </div>
@@ -266,7 +266,7 @@ gtag('config', 'G-LCWV2EVPVQ');
                 <!-- Message -->
                 <div class="form-field">
                     <label for="contact-message" data-i18n="contact-message-label">Message</label>
-                    <textarea id="contact-message" name="message" rows="12"
+                    <textarea id="contact-message" name="message" rows="12" maxlength="5000"
                         data-i18n-placeholder="contact-message-placeholder"
                         placeholder="Décrivez votre demande..."></textarea>
                 </div>
