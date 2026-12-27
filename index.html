@@ -243,6 +243,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
+            height: 100dvh; /* hauteur réellement visible sous les barres du navigateur mobile */
             background: #000;
             z-index: 9999;
             display: flex;
@@ -261,6 +262,12 @@
             object-fit: contain;
             background: #000;
             cursor: pointer;
+        }
+        /* Téléphone tenu verticalement : la vidéo verticale remplit tout l'écran */
+        @media (orientation: portrait) {
+            .video-intro-overlay.is-vertical video {
+                object-fit: cover;
+            }
         }
         .video-skip-button {
             position: absolute;
@@ -355,9 +362,21 @@ gtag('config', 'G-LCWV2EVPVQ');
 <body>
     <!-- Video Introduction Overlay -->
     <div class="video-intro-overlay" id="video-intro">
-        <video id="intro-video" muted playsinline preload="auto" webkit-playsinline poster="img/introduction-poster.jpg?v=20251123">
-            <source src="img/introduction.mp4?v=20251123" type="video/mp4">
-        </video>
+        <video id="intro-video" muted playsinline preload="auto" webkit-playsinline></video>
+        <script>
+        {
+            // Sur un téléphone tenu verticalement, version verticale (travelling de droite à gauche) ;
+            // ailleurs, version paysage. Le choix se fait ici pour ne télécharger qu'un seul fichier.
+            const vertical = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+            const video = document.getElementById('intro-video');
+            const source = document.createElement('source');
+            source.type = 'video/mp4';
+            source.src = vertical ? 'img/introduction-mobile.mp4?v=20261227' : 'img/introduction.mp4?v=20251123';
+            video.poster = vertical ? 'img/introduction-mobile-poster.jpg?v=20261227' : 'img/introduction-poster.jpg?v=20251123';
+            document.getElementById('video-intro').classList.toggle('is-vertical', vertical);
+            video.appendChild(source);
+        }
+        </script>
         <button class="video-skip-button" id="skip-video" data-i18n="skip-intro">Skip</button>
     </div>
 
@@ -756,13 +775,22 @@ gtag('config', 'G-LCWV2EVPVQ');
             skipButton.addEventListener('click', endVideoIntro);
         }
 
-        // Shorter fallback: if video hasn't started after 5 seconds, show content
+        // Fallback: if video hasn't started after 5 seconds, show content.
+        // A video that is playing is left to finish (8 s).
         setTimeout(() => {
-            if (!videoIntroEnded) {
+            if (!videoIntroEnded && !(introVideo?.currentTime > 0)) {
                 console.warn('Video intro timeout - showing main content');
                 endVideoIntro();
             }
-        }, 5000); // 5 second timeout (reduced from 30)
+        }, 5000);
+
+        // Last resort: playback started but stalled (slow network)
+        setTimeout(() => {
+            if (!videoIntroEnded) {
+                console.warn('Video intro stalled - showing main content');
+                endVideoIntro();
+            }
+        }, 20000);
     </script>
 </body>
 </html>
