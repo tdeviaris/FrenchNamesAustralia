@@ -153,7 +153,7 @@ def deplace_sommet(gj, navire, avant, apres):
     """Fait suivre la trajectoire du navire, qui repasse par chaque relevé.
 
     La carte retrace la route depuis les points, mais les LineString sont lues
-    par scripts/contournements.py et par qui ouvre le fichier ailleurs."""
+    par commun/scripts/contournements.py et par qui ouvre le fichier ailleurs."""
     n = 0
     for f in gj['features']:
         if f['geometry']['type'] != 'LineString' or f['properties'].get('navire') != navire:
