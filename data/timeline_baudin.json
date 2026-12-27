@@ -54,10 +54,10 @@
     "casuarina": false,
     "flinders": false,
     "latitudeSouthDegrees": "0°",
-    "longitudeEastParisDegrees": "23° 40'",
+    "longitudeEastParisDegrees": "24° 50'",
     "lat": 0.0,
-    "lon": -21.32944,
-    "interpolation": false
+    "lon": -22.49611,
+    "interpolation": true
   },
   {
     "id": 500,
