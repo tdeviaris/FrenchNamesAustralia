@@ -79,6 +79,28 @@ MORCEAUX = [
      r"which confirms the table; it is the longitude, taken from the timekeeper, that falls on land. The narrative places Kangaroo Island "
      r"to the north and the coast followed “at two miles and often less”: the reading is moved 1.1 km south, to the nearest water "
      r"on the side where the ship was (table 18, p. 513)"),
+    (r"longitude 21°27′48″ O de Paris corrigée en 21°57′48″ O — Breton note ce jour-là 22°6′6″ à la montre n° 38, et le Géographe "
+     r"signale 22°6′ au Naturaliste \(journal de Hamelin\)\. La valeur imprimée s'écarte de Breton de 38′, contre 10′ la veille et "
+     r"1′ le surlendemain\. Un 5 a sans doute été pris pour un 2 \(table 2, p\. 477\)",
+     r"longitude 21°27′48″ W of Paris corrected to 21°57′48″ W — that day Breton notes 22°6′6″ by timekeeper no. 38, and the Géographe "
+     r"signals 22°6′ to the Naturaliste (Hamelin’s journal). The printed value differs from Breton by 38′, against 10′ the day before and "
+     r"1′ two days later. A 5 was probably mistaken for a 2 (table 2, p. 477)"),
+    (r"longitude 20°2′2″ O de Paris corrigée en 22°2′2″ O — position estimée, faute de soleil à midi ; Breton estime de son côté "
+     r"22°6′12″\. La valeur imprimée ferait courir aux corvettes 205 milles vers l'ouest le lendemain, malgré une nuit passée en "
+     r"grande partie en calme\. Un 2 a sans doute été pris pour un 0 \(table 2, p\. 477\)",
+     r"longitude 20°2′2″ W of Paris corrected to 22°2′2″ W — dead-reckoning position, there being no sun at noon; Breton’s own reckoning "
+     r"gives 22°6′12″. The printed value would have the corvettes run 205 miles to the west by the next day, despite a night spent "
+     r"largely becalmed. A 2 was probably mistaken for a 0 (table 2, p. 477)"),
+    (r"latitude 0°19′ S corrigée en 0°19′ N — à midi la ligne n'est pas encore coupée : la remarque de la table place le passage à "
+     r"6 h du soir, et Baudin observe 0°18′56″ de latitude nord\. La mention « Sud » est imprimée une ligne trop haut ; ",
+     r"latitude 0°19′ S corrected to 0°19′ N — at noon the line had not yet been crossed: the table’s own remark puts the crossing at "
+     r"6 in the evening, and Baudin observes a latitude of 0°18′56″ north. The word “Sud” (South) is printed one row too high; "),
+    (r"longitude 23°40′29″ O de Paris corrigée en 24°40′29″ O — correction probable : les montres de Baudin donnent 24°48′\. "
+     r"La valeur imprimée s'en écarte de 1°8′, contre moins de 15′ la veille et le lendemain\. La remarque, qui porte 23°37′ au passage "
+     r"de la ligne, est laissée telle qu'imprimée \(table 2, p\. 477\)",
+     r"longitude 23°40′29″ W of Paris corrected to 24°40′29″ W — probable correction: Baudin’s timekeepers give 24°48′. "
+     r"The printed value differs from them by 1°8′, against less than 15′ the day before and the day after. The remark, which gives 23°37′ "
+     r"for the crossing of the line, is left as printed (table 2, p. 477)"),
     (r"position ramenée à la sortie nord du canal d'Entrecasteaux, franchie « vers midi » \(Labillardière, t\. I, p\. 190\) "
      r"et tracée sur la carte de Beautemps-Beaupré\. La table de Rossel \(p\. 531\) ne donne qu'une estime, 43°10′ S et 145°25′ E de Paris, "
      r"soit 147°45′ E de Greenwich ; le raccord automatique des longitudes la reportait de 0,75° vers l'ouest, jusque dans la rivière Huon",
