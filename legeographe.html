@@ -104,6 +104,73 @@
             .text { text-align: left; }
         }
 
+        .bouton-3d {
+            display: block;
+            margin: 16px auto 0;
+            padding: 12px 26px;
+            border: 0;
+            border-radius: 999px;
+            background: #1f1f1f;
+            color: #fff;
+            font: 700 1rem/1.3 'Lato', sans-serif;
+            cursor: pointer;
+        }
+        .bouton-3d em { margin-right: 0.1em; }
+        .bouton-3d:hover { background: #0056b3; }
+        .bouton-3d:focus-visible,
+        .vue-3d-fermer:focus-visible { outline: 3px solid #4c9be8; outline-offset: 2px; }
+
+        html:has(.vue-3d[open]) { overflow: hidden; }
+        .vue-3d {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            overflow: hidden;
+            background: linear-gradient(#f7f9fc, #dfe6ee);
+            color: #222;
+        }
+        .vue-3d-scene,
+        .vue-3d model-viewer { width: 100%; height: 100%; }
+        .vue-3d model-viewer { background: transparent; --progress-bar-color: #0056b3; }
+        .vue-3d-fermer {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            min-height: 44px;
+            padding: 8px 20px;
+            border: 0;
+            border-radius: 999px;
+            background: #1f1f1f;
+            color: #fff;
+            font: 700 1rem/1.3 'Lato', sans-serif;
+            cursor: pointer;
+        }
+        .vue-3d-fermer:hover { background: #0056b3; }
+        .vue-3d-aide,
+        .vue-3d-etat {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 0 16px;
+            text-align: center;
+            pointer-events: none;
+        }
+        .vue-3d-aide { bottom: 14px; font-size: 0.9rem; line-height: 1.4; }
+        .vue-3d-aide > span {
+            width: fit-content;
+            margin: 0 auto;
+            padding: 6px 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .vue-3d-etat { top: 46%; font-size: 1.05rem; }
+        .vue-3d-etat[hidden] { display: none; }
+
         [data-lang] { display: none; }
         html[lang^="en"] [data-lang="en"],
         html[lang^="fr"] [data-lang="fr"] { display: block; }
@@ -124,18 +191,19 @@
             <div class="text">
                 <p><em>Le Géographe</em> était une corvette française et le bâtiment principal de l’expédition Baudin.</p>
                 <p>Ce navire est très probablement l’ex-<em>Uranie</em>, l’une des corvettes issues du programme naval révolutionnaire de 1793. Sa construction fut entreprise en 1794 à Honfleur, dans le chantier de l’entrepreneur Loquet, sur ordre du ministre de la Marine et des Colonies, d’après les plans du sous-ingénieur Le Tellier. Encore inachevé, le bâtiment fut rebaptisé <em>Galatée</em> en 1799, du nom d’une Néréide de la mythologie grecque. Son constructeur refusa d’abord de le mettre à l’eau, faute d’avoir été payé. Le lancement eut finalement lieu en juin 1800, et le navire fut renommé <em>Le Géographe</em> le 23 août 1800, nom qu’il conserva jusqu’à sa radiation en 1819.</p>
-                <p>Long de 124 pieds du Roi (40,28 m), mesurés de râblure en râblure à la flottaison, et large de 30 pieds (9,75 m) au maître-bau, <em>Le Géographe</em> avait un déplacement de 796 tonneaux. Lors de son lancement, il était armé de 24 canons de 12 livres.</p>
+                <p>Long de 124 pieds du Roi (40,28 m), mesurés de râblure en râblure à la flottaison, et large de 30 pieds (9,75 m) au maître-bau, <em>Le Géographe</em> avait un déplacement de 796 tonneaux. À l’origine, il était armé de 24 canons de 12 livres. Pour l’expédition, son artillerie fut réduite à six canons de 6 livres, placés dans la batterie à raison de trois par bord, et à un canon de campagne.</p>
                 <p>Il appareilla du Havre le 19 octobre 1800 sous le commandement de Nicolas Baudin, avec 118 hommes à bord. Cet effectif comprenait l’équipage proprement dit, 45 officiers de tous grades et douze savants, artistes et jardiniers officiellement attachés à l’expédition.</p>
                 <p>Trois de ces derniers, l’astronome Frédéric Bissy, le peintre paysagiste Jacques-Gérard Milbert et le dessinateur-architecte Louis Lebrun, quittèrent l’expédition lors de l’escale à l’île de France (actuelle île Maurice), en avril 1801, avant même que celle-ci n’atteigne les Terres australes et n’y entreprenne ses travaux d’exploration et de recherche scientifique.</p>
                 <p>À cette même escale, le zoologiste Stanislas Levillain fut transféré sur le <em>Naturaliste</em>, tandis que l’astronome Pierre-François Bernier rejoignit le <em>Géographe</em>. Charles-Alexandre Lesueur et Nicolas-Martin Petit, tous deux initialement embarqués à bord du <em>Géographe</em> en qualité d’aides-canonniers de 4ᵉ classe, prirent la relève des artistes ayant quitté l’expédition et assurèrent dès lors les travaux d’illustration scientifique et ethnographique.</p>
                 <p><em>Le Géographe</em> acheva son voyage en arrivant à Lorient en mars 1804, rapportant d’importantes collections d’histoire naturelle ainsi qu’une remarquable documentation cartographique, scientifique et iconographique.</p>
                 <figure class="figure">
                     <picture>
-                        <source srcset="img/legeographe_plan.avif" type="image/avif">
-                        <img src="img/legeographe_plan.jpg" alt="Plan du Géographe" loading="lazy" decoding="async">
+                        <source srcset="img/legeographe_vues_fr.avif" type="image/avif">
+                        <img src="img/legeographe_vues_fr.jpg" width="2120" height="2446" alt="Vue de dessus et profil du Géographe, avec ses trois pavillons et trois sabords ouverts par bord" loading="lazy" decoding="async">
                     </picture>
-                    <figcaption><strong>Vue de dessus, montrant l’aménagement du pont et la disposition de l’artillerie, et profil du <em>Géographe</em></strong>, réalisés par Robert Sexton, reproduits dans Horner, F. (1987), <em>The French Reconnaissance. Baudin in Australia 1801–1803</em>, Melbourne University Press, pp. 58–59.</figcaption>
+                    <figcaption><strong>Vue de dessus et profil du <em>Géographe</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette des Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), les dimensions relevées par Baudin et le journal de Gicquel. Les six canons sont dans la batterie, sous le pont supérieur : vus de dessus, seuls dépassent les mantelets rouges de leurs sabords. Pavillons d’après l’aquarelle du journal de Baudin (Archives nationales, MAR/5JJ/35) et, pour les couleurs, la maquette du musée Ernest-Cognacq (Saint-Martin-de-Ré). Arc du haut de la poupe d’après la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX).</figcaption>
                 </figure>
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Géographe</em> en 3D</span></button>
             </div>
 
             <div>
@@ -162,8 +230,9 @@
                             <th>Armement</th>
                             <td>
                                 <ul>
-                                    <li>1800 : 24 x canons longs de 12 livres</li>
-                                    <li>1804 : 24 x canons longs de 8 livres</li>
+                                    <li>À l’origine (1800) : 24 x canons longs de 12 livres</li>
+                                    <li><strong>Expédition Baudin (1800–1804) : 6 x canons de 6 livres et 1 canon de campagne</strong></li>
+                                    <li>Après le retour (1804) : 24 x canons longs de 8 livres</li>
                                     <li>1806 : 20 x canons longs de 8 livres</li>
                                     <li>1811 : 14 x canons longs de 8 livres</li>
                                 </ul>
@@ -182,6 +251,7 @@
             <figcaption><strong>Le Géographe (1800)</strong> — Évocation historique numérique du navire de Nicolas Baudin.</figcaption>
         </figure>
         <p class="source-credit">Pour approfondir : <a href="details/Baudin409F.html" target="_blank" rel="noopener noreferrer">Le Géographe</a></p>
+        <p class="source-credit">Sources de l’armement : pour l’expédition, journal de Pierre-Guillaume Gicquel (Archives nationales, Marine, 5JJ55) ; pour les autres dates, Winfield et Roberts (2015), p. 173, cités par <a href="https://en.wikipedia.org/wiki/French_corvette_G%C3%A9ographe" target="_blank" rel="noopener noreferrer">Wikipédia</a>.</p>
     </div>
 
     <div data-lang="en">
@@ -190,18 +260,19 @@
             <div class="text">
                 <p><em>Le Géographe</em> was a French corvette and the flagship of the Baudin expedition.</p>
                 <p>The vessel was most probably the former <em>Uranie</em>, one of the corvettes built under the revolutionary naval programme of 1793. Her construction began in 1794 at Honfleur, in the shipyard of the contractor Loquet, on the orders of the Minister of the Navy and Colonies, and to the designs of the assistant naval engineer Le Tellier. While still under construction, she was renamed <em>Galatée</em> in 1799, after a Nereid in Greek mythology. Her builder initially refused to launch her because he had not been paid. She was eventually launched in June 1800 and renamed <em>Le Géographe</em> on 23 August 1800, a name she retained until she was struck off the naval register in 1819.</p>
-                <p>Measuring 124 French feet (40.28 m) in length, from rabbet to rabbet at the waterline, and 30 French feet (9.75 m) at her maximum beam, <em>Le Géographe</em> had a displacement of 796 French tons (<em>tonneaux</em>). At the time of her launch, she was armed with twenty-four 12-pounder guns.</p>
+                <p>Measuring 124 French feet (40.28 m) in length, from rabbet to rabbet at the waterline, and 30 French feet (9.75 m) at her maximum beam, <em>Le Géographe</em> had a displacement of 796 French tons (<em>tonneaux</em>). She was originally armed with twenty-four 12-pounder guns. For the expedition, her artillery was reduced to six 6-pounder guns, mounted on the gun deck, three on each side, and one field gun.</p>
                 <p>She departed Le Havre on 19 October 1800 under the command of Nicolas Baudin, with 118 men on board. This complement comprised the ship’s crew, 45 officers of various ranks, and twelve scientists, artists and gardeners officially attached to the expedition.</p>
                 <p>Three of the latter — the astronomer Frédéric Bissy, the landscape painter Jacques-Gérard Milbert and the architectural draughtsman Louis Lebrun — left the expedition during the stopover at the Île de France (present-day Mauritius) in April 1801, before the expedition had even reached the Southern Lands and begun its work of exploration and scientific research.</p>
                 <p>During the same stopover, the zoologist Stanislas Levillain was transferred to <em>Le Naturaliste</em>, while the astronomer Pierre-François Bernier joined <em>Le Géographe</em>. Charles-Alexandre Lesueur and Nicolas-Martin Petit, both originally enlisted aboard <em>Le Géographe</em> as fourth-class assistant gunners (<em>aides-canonniers de 4e classe</em>), took over from the departing artists and were thereafter responsible for the expedition’s scientific and ethnographic illustrations.</p>
                 <p><em>Le Géographe</em> completed her voyage upon reaching Lorient in March 1804, bringing back extensive natural history collections, together with a remarkable body of cartographic, scientific and pictorial documentation.</p>
                 <figure class="figure">
                     <picture>
-                        <source srcset="img/legeographe_plan.avif" type="image/avif">
-                        <img src="img/legeographe_plan.jpg" alt="Plan of Le Géographe" loading="lazy" decoding="async">
+                        <source srcset="img/legeographe_vues_en.avif" type="image/avif">
+                        <img src="img/legeographe_vues_en.jpg" width="2120" height="2446" alt="Top view and side profile of Le Géographe, with her three flags and three open gun ports on each side" loading="lazy" decoding="async">
                     </picture>
-                    <figcaption><strong>Top view showing the deck layout and arrangement of the guns, and side profile of <em>Le Géographe</em></strong>, drawn by Robert Sexton and reproduced in Horner, F. (1987), <em>The French Reconnaissance. Baudin in Australia 1801–1803</em>, Melbourne University Press, pp. 58–59.</figcaption>
+                    <figcaption><strong>Top view and side profile of <em>Le Géographe</em> during the expedition.</strong> 3D reconstruction based on the model made by the Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), the dimensions recorded by Baudin and Gicquel’s journal. The six guns stand on the gun deck, below the upper deck: from above, only the red lids of their ports can be seen projecting. Flags after the watercolour in Baudin’s journal (Archives nationales, MAR/5JJ/35) and, for their colours, the model in the Musée Ernest-Cognacq (Saint-Martin-de-Ré). Arched top of the stern after the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX).</figcaption>
                 </figure>
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Géographe</em> in 3D</span></button>
             </div>
 
             <div>
@@ -228,8 +299,9 @@
                             <th>Armament</th>
                             <td>
                                 <ul>
-                                    <li>1800: 24 x 12-pounder long guns</li>
-                                    <li>1804: 24 x 8-pounder long guns</li>
+                                    <li>As built (1800): 24 x 12-pounder long guns</li>
+                                    <li><strong>Baudin expedition (1800–1804): 6 x 6-pounder guns and 1 field gun</strong></li>
+                                    <li>After her return (1804): 24 x 8-pounder long guns</li>
                                     <li>1806: 20 x 8-pounder long guns</li>
                                     <li>1811: 14 x 8-pounder long guns</li>
                                 </ul>
@@ -248,8 +320,29 @@
             <figcaption><strong>Le Géographe (1800)</strong> — Digital historical depiction of Nicolas Baudin’s ship.</figcaption>
         </figure>
         <p class="source-credit">Read more: <a href="details/Baudin409E.html" target="_blank" rel="noopener noreferrer">Le Géographe</a></p>
+        <p class="source-credit">Sources for the armament: for the expedition, the journal of Pierre-Guillaume Gicquel (Archives nationales, Marine, 5JJ55); for the other dates, Winfield and Roberts (2015), p. 173, cited by <a href="https://en.wikipedia.org/wiki/French_corvette_G%C3%A9ographe" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
     </div>
     </main>
+
+    <dialog class="vue-3d" id="vue-3d" aria-label="Le Géographe, 3D">
+        <div class="vue-3d-scene" id="vue-3d-scene"></div>
+        <p class="vue-3d-etat" id="vue-3d-etat" role="status">
+            <span data-lang="fr">Chargement du modèle…</span>
+            <span data-lang="en">Loading the model…</span>
+        </p>
+        <p class="vue-3d-etat" id="vue-3d-echec" role="alert" hidden>
+            <span data-lang="fr">Le modèle 3D n’a pas pu s’afficher. Vérifiez la connexion, puis rouvrez cette vue.</span>
+            <span data-lang="en">The 3D model could not be displayed. Check your connection, then reopen this view.</span>
+        </p>
+        <p class="vue-3d-aide">
+            <span data-lang="fr">Glissez pour tourner, zoomez avec la molette ou en pinçant, cliquez sur un détail pour le centrer.</span>
+            <span data-lang="en">Drag to rotate, scroll or pinch to zoom, click or tap a detail to centre it.</span>
+        </p>
+        <button type="button" class="vue-3d-fermer" id="vue-3d-fermer" autofocus>
+            <span data-lang="fr">Fermer</span>
+            <span data-lang="en">Close</span>
+        </button>
+    </dialog>
 
     <script>
         (function () {
@@ -257,6 +350,70 @@
             if (savedLang === 'fr' || savedLang === 'en') {
                 document.documentElement.lang = savedLang;
             }
+        })();
+
+        // Vue 3D : la visionneuse et le modèle (environ 6 Mo) ne sont chargés qu'à la première ouverture.
+        (function () {
+            const VISIONNEUSE = 'lib/model-viewer/model-viewer.min.js?v=4.4.0';
+            const MODELE = 'img/legeographe.glb?v=20261228';
+            const fenetre = document.getElementById('vue-3d');
+            const scene = document.getElementById('vue-3d-scene');
+            const etat = document.getElementById('vue-3d-etat');
+            const echec = document.getElementById('vue-3d-echec');
+            const sansMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let vue = null;
+            let echecs = 0;
+
+            const signaleEchec = () => {
+                etat.hidden = true;
+                echec.hidden = false;
+                vue?.remove();
+                vue = null;
+                echecs += 1;
+            };
+
+            const prepare = async () => {
+                if (vue) return;
+                etat.hidden = false;
+                echec.hidden = true;
+                vue = document.createElement('model-viewer');
+                const reglages = {
+                    alt: document.documentElement.lang.startsWith('en') ? '3D model of the corvette Le Géographe' : 'Modèle 3D de la corvette Le Géographe',
+                    'camera-controls': '',
+                    'touch-action': 'none',
+                    'interaction-prompt': 'none',
+                    'camera-orbit': `142deg 76deg ${window.innerWidth < window.innerHeight ? 138 : 104}m`,
+                    'camera-target': '3.5m 17m 0m',
+                    'min-camera-orbit': 'auto auto 3m',
+                    'max-camera-orbit': 'auto 170deg 160m',
+                    'field-of-view': '32deg',
+                    'min-field-of-view': '12deg',
+                    'max-field-of-view': '45deg',
+                    'shadow-intensity': '0',
+                    'tone-mapping': 'neutral',
+                    'rotation-per-second': '9deg'
+                };
+                Object.entries(reglages).forEach(([nom, valeur]) => vue.setAttribute(nom, valeur));
+                if (!sansMouvement) vue.setAttribute('auto-rotate', '');
+                vue.addEventListener('load', () => { etat.hidden = true; });
+                vue.addEventListener('error', signaleEchec);
+                // La visionneuse mémorise les échecs par adresse : un nouvel essai demande une adresse nouvelle.
+                vue.setAttribute('src', echecs ? `${MODELE}&essai=${echecs}` : MODELE);
+                scene.append(vue);
+                try {
+                    await import(new URL(VISIONNEUSE, document.baseURI).href);
+                } catch (erreur) {
+                    signaleEchec();
+                }
+            };
+
+            document.querySelectorAll('[data-ouvre-3d]').forEach((bouton) => {
+                bouton.addEventListener('click', () => {
+                    fenetre.showModal();
+                    prepare();
+                });
+            });
+            document.getElementById('vue-3d-fermer').addEventListener('click', () => fenetre.close());
         })();
     </script>
 </body>
