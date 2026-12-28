@@ -111,6 +111,44 @@ MORCEAUX = [
      r"\(p\. 543 : latitude observée 43°20′31″ S ; longitude estimée, déjà ajustée de 0,45° vers l'ouest\)",
      r"position moved onto the track engraved by Beautemps-Beaupré, 3.7 km north of Rossel’s reading "
      r"(p. 543: observed latitude 43°20′31″ S; estimated longitude, already adjusted by 0.45° to the west)"),
+    (r"longitude de la montre marine donnée par le récit de Rossel \(t\. I, p\. 47\) : 142°17′26″ E de Paris à midi, soit 144°37′40″ "
+     r"E de Greenwich\. La table \(p\. 531\) ne porte que l'estime, 140°55′ E de Paris, soit 143°15′ E de Greenwich, trop à l'ouest",
+     r"longitude by marine chronometer, given in Rossel’s narrative (vol. I, p. 47): 142°17′26″ E of Paris at noon, or 144°37′40″ E "
+     r"of Greenwich. The table (p. 531) gives only the dead-reckoning longitude, 140°55′ E of Paris, or 143°15′ E of Greenwich, "
+     r"which is too far west"),
+    (r"longitude ramenée de 0,15° vers l'ouest, sur la route gravée des frégates\. La table de Rossel \(p\. 543\) donne 144°42′26″ E "
+     r"de Paris, soit 147°2′40″ E de Greenwich ; mais à midi Labillardière relève Mewstone à l'O\. 16°30′ S\., Eddystone au "
+     r"S\.-S\.-E\. et la côte à 3 km au N\.-N\.-O\., ce qui place les frégates près du cap Sud-Est\. La latitude observée est "
+     r"conservée",
+     r"longitude moved 0.15° to the west, onto the engraved track of the frigates. Rossel’s table (p. 543) gives 144°42′26″ E of "
+     r"Paris, or 147°2′40″ E of Greenwich; but at noon Labillardière took bearings of Mewstone at W 16°30′ S, Eddystone to the SSE "
+     r"and the coast 3 km to the NNW, which places the frigates near South East Cape. The observed latitude is kept"),
+    (r"latitude ramenée sur la route gravée des frégates, au nord de l'île\. La table de Rossel \(p\. 545\) ne donne qu'une estime, "
+     r"10°44′ S, qui tombe à terre ; or ce jour-là les frégates longent de près la côte septentrionale de Santa-Cruz, sans entrer "
+     r"dans la baie Trévanion \(t\. I, p\. 375-380\)",
+     r"latitude moved onto the engraved track of the frigates, north of the island. Rossel’s table (p. 545) gives only a "
+     r"dead-reckoning latitude, 10°44′ S, which falls on land; on that day the frigates were sailing close along the northern coast "
+     r"of Santa Cruz, without entering Trevanion Bay (vol. I, pp. 375-380)"),
+    (r"latitude ramenée sur la route gravée des frégates\. La table de Rossel \(p\. 545\) ne donne qu'une latitude estimée, 11°9′ S "
+     r"; le lendemain, la hauteur du soleil fit connaître que les courants avaient porté les frégates de 28′ vers le nord \(t\. I, "
+     r"p\. 381\)\. La longitude de la table est conservée",
+     r"latitude moved onto the engraved track of the frigates. Rossel’s table (p. 545) gives only a dead-reckoning latitude, 11°9′ "
+     r"S; the next day, the sun’s altitude showed that currents had carried the frigates 28′ to the north (vol. I, p. 381). The "
+     r"longitude in the table is kept"),
+    (r"position ramenée sur la route gravée des frégates\. La table de Rossel \(p\. 545\) ne donne qu'une estime, 10°12′ S et "
+     r"160°11′ E de Paris ; or, dans la matinée, les courants portaient les frégates avec violence vers l'est, et elles se "
+     r"trouvaient à un peu plus d'une lieue à l'ouest de la pointe sud de l'île des Contrariétés \(t\. I, p\. 389\)",
+     r"position moved onto the engraved track of the frigates. Rossel’s table (p. 545) gives only dead reckoning, 10°12′ S and "
+     r"160°11′ E of Paris; yet that morning the currents were carrying the frigates strongly eastward, and they lay a little over a "
+     r"league west of the southern point of the île des Contrariétés (vol. I, p. 389)"),
+    (r"longitude diminuée d'un degré : la table de Rossel \(p\. 547\) imprime 148°57′24″ E de Paris par la montre et 148°37′20″ "
+     r"corrigée, sans doute pour 147°57′24″ et 147°37′20″\. Telle quelle, elle placerait les frégates à l'est de la veille, alors "
+     r"que l'estime les porte de 32′ vers l'ouest et que le récit les montre dépassant de nouvelles îles en gouvernant au Sud-Ouest "
+     r"\(t\. I, p\. 425-426\)\. Corrigée, la position tombe sur la route gravée",
+     r"longitude reduced by one degree: Rossel’s table (p. 547) prints 148°57′24″ E of Paris by chronometer and 148°37′20″ "
+     r"corrected, probably for 147°57′24″ and 147°37′20″. As printed, it would place the frigates east of the previous day’s "
+     r"position, whereas dead reckoning carries them 32′ westward and the account has them passing new islands while steering "
+     r"south-west (vol. I, pp. 425-426). Once corrected, the position falls on the engraved track"),
 ]
 
 
