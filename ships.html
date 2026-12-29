@@ -67,9 +67,12 @@
         .ship-open:hover { background-color: #003f82; }
         .ship-open:focus-visible { outline: 3px solid #FFD700; outline-offset: 3px; }
 
+        /* Remplie colonne par colonne : l'expédition Baudin (trois navires) à gauche, celle de d'Entrecasteaux à droite. */
         .ship-duo {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(3, auto);
+            grid-auto-flow: column;
             gap: 16px;
             margin-top: 14px;
         }
@@ -188,7 +191,7 @@
         .ship-modal-frame { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
 
         @media (max-width: 900px) {
-            .ship-duo { grid-template-columns: 1fr; }
+            .ship-duo { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
             .ship-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
@@ -238,32 +241,6 @@
                 <div class="ship-duo">
                     <div class="ship-rubric">
                         <div class="ship-rubric-header">
-                            <a class="ship-rubric-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, flagship of the d&rsquo;Entrecasteaux expedition (1791–1794)">La Recherche</a>
-                        </div>
-                        <div class="ship-rubric-body">
-                            <a class="ship-thumb-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, flagship of the d&rsquo;Entrecasteaux expedition (1791–1794)" aria-label="Open La Recherche">
-                                <img class="ship-rubric-thumb" src="img/larecherche.jpg" alt="" loading="lazy" decoding="async">
-                            </a>
-                            <p class="ship-rubric-desc">d'Entrecasteaux expedition: Marsouin-class <em>gabare</em> of the French Royal Navy</p>
-                        </div>
-                    </div>
-
-                    <div class="ship-rubric">
-                        <div class="ship-rubric-header">
-                            <a class="ship-rubric-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, consort vessel of the d&rsquo;Entrecasteaux expedition (1791–1794)">L'Espérance</a>
-                        </div>
-                        <div class="ship-rubric-body">
-                            <a class="ship-thumb-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, consort vessel of the d&rsquo;Entrecasteaux expedition (1791–1794)" aria-label="Open L'Espérance">
-                                <img class="ship-rubric-thumb" src="img/lesperance.jpg" alt="" loading="lazy" decoding="async">
-                            </a>
-                            <p class="ship-rubric-desc">d'Entrecasteaux expedition: Rhône-class <em>gabare</em> of the French Royal Navy</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="ship-duo" style="margin-top: 22px;">
-                    <div class="ship-rubric">
-                        <div class="ship-rubric-header">
                             <a class="ship-rubric-link" href="legeographe.html" data-ship-modal="legeographe.html" data-ship-title="Le G&eacute;ographe, principal vessel of the Baudin expedition (1800–1804)">Le Géographe</a>
                         </div>
                         <div class="ship-rubric-body">
@@ -303,6 +280,30 @@
                             <p class="ship-rubric-desc">Baudin expedition:<br>small schooner acquired at Port Jackson (Sydney) in 1802</p>
                         </div>
                     </div>
+
+                    <div class="ship-rubric">
+                        <div class="ship-rubric-header">
+                            <a class="ship-rubric-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, flagship of the d&rsquo;Entrecasteaux expedition (1791–1794)">La Recherche</a>
+                        </div>
+                        <div class="ship-rubric-body">
+                            <a class="ship-thumb-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, flagship of the d&rsquo;Entrecasteaux expedition (1791–1794)" aria-label="Open La Recherche">
+                                <img class="ship-rubric-thumb" src="img/larecherche.jpg" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <p class="ship-rubric-desc">d'Entrecasteaux expedition: Marsouin-class <em>gabare</em> of the French Royal Navy</p>
+                        </div>
+                    </div>
+
+                    <div class="ship-rubric">
+                        <div class="ship-rubric-header">
+                            <a class="ship-rubric-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, consort vessel of the d&rsquo;Entrecasteaux expedition (1791–1794)">L'Espérance</a>
+                        </div>
+                        <div class="ship-rubric-body">
+                            <a class="ship-thumb-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, consort vessel of the d&rsquo;Entrecasteaux expedition (1791–1794)" aria-label="Open L'Espérance">
+                                <img class="ship-rubric-thumb" src="img/lesperance.jpg" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <p class="ship-rubric-desc">d'Entrecasteaux expedition: Rhône-class <em>gabare</em> of the French Royal Navy</p>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -313,32 +314,6 @@
                 <h2 class="subtitle">Les navires des expéditions d’Entrecasteaux et de Baudin</h2>
 
                 <div class="ship-duo">
-                    <div class="ship-rubric">
-                        <div class="ship-rubric-header">
-                            <a class="ship-rubric-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, navire amiral de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)">La Recherche</a>
-                        </div>
-                        <div class="ship-rubric-body">
-                            <a class="ship-thumb-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, navire amiral de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)" aria-label="Ouvrir La Recherche">
-                                <img class="ship-rubric-thumb" src="img/larecherche.jpg" alt="" loading="lazy" decoding="async">
-                            </a>
-                            <p class="ship-rubric-desc">Expédition d'Entrecasteaux : gabare de classe Marsouin de la Marine Royale Française</p>
-                        </div>
-                    </div>
-
-                    <div class="ship-rubric">
-                        <div class="ship-rubric-header">
-                            <a class="ship-rubric-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, second navire de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)">L'Espérance</a>
-                        </div>
-                        <div class="ship-rubric-body">
-                            <a class="ship-thumb-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, second navire de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)" aria-label="Ouvrir L'Espérance">
-                                <img class="ship-rubric-thumb" src="img/lesperance.jpg" alt="" loading="lazy" decoding="async">
-                            </a>
-                            <p class="ship-rubric-desc">Expédition d'Entrecasteaux : gabare de classe Rhône de la Marine Royale Française</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="ship-duo" style="margin-top: 22px;">
                     <div class="ship-rubric">
                         <div class="ship-rubric-header">
                             <a class="ship-rubric-link" href="legeographe.html" data-ship-modal="legeographe.html" data-ship-title="Le G&eacute;ographe, b&acirc;timent principal de l&rsquo;exp&eacute;dition Baudin (1800–1804)">Le Géographe</a>
@@ -378,6 +353,30 @@
                                 </picture>
                             </a>
                             <p class="ship-rubric-desc">Expédition Baudin :<br>petite goélette acquise à Port Jackson (Sydney) en 1802</p>
+                        </div>
+                    </div>
+
+                    <div class="ship-rubric">
+                        <div class="ship-rubric-header">
+                            <a class="ship-rubric-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, navire amiral de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)">La Recherche</a>
+                        </div>
+                        <div class="ship-rubric-body">
+                            <a class="ship-thumb-link" href="larecherche.html" data-ship-modal="larecherche.html" data-ship-title="La Recherche, navire amiral de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)" aria-label="Ouvrir La Recherche">
+                                <img class="ship-rubric-thumb" src="img/larecherche.jpg" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <p class="ship-rubric-desc">Expédition d'Entrecasteaux : gabare de classe Marsouin de la Marine Royale Française</p>
+                        </div>
+                    </div>
+
+                    <div class="ship-rubric">
+                        <div class="ship-rubric-header">
+                            <a class="ship-rubric-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, second navire de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)">L'Espérance</a>
+                        </div>
+                        <div class="ship-rubric-body">
+                            <a class="ship-thumb-link" href="lesperance.html" data-ship-modal="lesperance.html" data-ship-title="L&rsquo;Esp&eacute;rance, second navire de l&rsquo;exp&eacute;dition d&rsquo;Entrecasteaux (1791–1794)" aria-label="Ouvrir L'Espérance">
+                                <img class="ship-rubric-thumb" src="img/lesperance.jpg" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <p class="ship-rubric-desc">Expédition d'Entrecasteaux : gabare de classe Rhône de la Marine Royale Française</p>
                         </div>
                     </div>
                 </div>
