@@ -1,6 +1,9 @@
 // js/translations.js -- textes propres au site French Place Names. Se charge apres
 // commun/js/traductions-communes.js, dont il complete ou remplace les cles.
 Object.assign(translations.fr, {
+        "collaboration-title": "Collaboration scientifique",
+        "collaboration-mayer": "<strong>Wolf Mayer</strong>, géologue émérite de l’Australian National University (ANU), à Canberra, a consacré d’importants travaux aux <a class=\"inline-link\" href=\"https://openresearch-repository.anu.edu.au/bitstreams/4e4a589a-4779-4645-a66f-348ae6f000cc/download\" target=\"_blank\" rel=\"noopener noreferrer\">recherches géologiques</a> menées en Australie par les membres de l’expédition Baudin (1801–1803).",
+        "collaboration-project": "Dany Bréelle et Wolf Mayer ont collaboré à des recherches sur la toponymie française de l’époque napoléonienne en Australie. Réunissant leurs perspectives respectives de géographe et de géologue, ils poursuivent aujourd’hui leur réflexion autour d’un projet commun de publication consacré aux voyages français de découverte et à leurs contributions à la connaissance de l’Australie.",
         "about-author-lead": "<strong style=\"color:#111;\">Dany Bréelle</strong> est agrégée et docteur en géographie, et l’auteure du projet <em>French Names Along the Australian Coastline</em>.",
         "about-baudin-expedition-audio-src": "data/podcast_fr.m4a",
         "about-baudin-expedition-subtitle": "Découvrez l'expédition Baudin (1800-1804) à travers ce dialogue présentant les objectifs, le déroulement et les résultats de l'expédition.",
@@ -139,6 +142,9 @@ Object.assign(translations.fr, {
         "technologies-meta-title": "Les technologies — French Place Names Australia"
 });
 Object.assign(translations.en, {
+        "collaboration-title": "Research collaboration",
+        "collaboration-mayer": "<strong>Wolf Mayer</strong>, an emeritus earth scientist at the Australian National University (ANU) in Canberra, has published seminal research on the <a class=\"inline-link\" href=\"https://openresearch-repository.anu.edu.au/bitstreams/4e4a589a-4779-4645-a66f-348ae6f000cc/download\" target=\"_blank\" rel=\"noopener noreferrer\">geological work</a> of the Baudin expedition in Australia (1801–1803).",
+        "collaboration-project": "Dany Bréelle and Wolf Mayer have collaborated on research into French toponymy in Australia during the Napoleonic era. Drawing on their complementary backgrounds in geography and geology, they continue to explore the possibility of a joint publication on French voyages of discovery and their contributions to the understanding of Australia.",
         "about-author-lead": "<strong style=\"color:#111;\">Dany Bréelle</strong> holds the French agrégation and a PhD in geography and is the author of the <em>French Names Along the Australian Coastline</em> project.",
         "about-baudin-expedition-audio-src": "data/podcast_en.m4a",
         "about-baudin-expedition-subtitle": "Discover the Baudin expedition (1800-1804) through this dialogue presenting the objectives, progress and results of the expedition.",
