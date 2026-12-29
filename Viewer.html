@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <title>Voyage — page 35 (Mirador, IIIF)</title>
+  <title>Voyage de découvertes aux terres australes — atlas</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
     html,body{height:100%;margin:0}
     #mirador{height:100vh; background:#0b0b0b;}
 
@@ -47,6 +48,22 @@
       background-position: center !important;
       background-repeat: no-repeat !important;
     }
+
+    /* Sommaire : les vignettes des pages, par-dessus la visionneuse */
+    #sommaire { position: fixed; inset: 0; z-index: 12000; overflow-y: auto; box-sizing: border-box; padding: 28px clamp(16px, 4vw, 48px) 48px; background: #0b0b0b; color: #efe6cf; color-scheme: dark; font-family: 'Lato', sans-serif; }
+    #sommaire[hidden] { display: none; }
+    /* À droite, la place du bouton de fermeture que la page Illustrations pose sur le cadre. */
+    .sommaire-entete { margin: 0 64px 28px 8px; }
+    .sommaire-entete h1 { margin: 0; font: 400 clamp(1.5rem, 3.4vw, 2.2rem)/1.2 'EB Garamond', Georgia, serif; text-wrap: balance; }
+    .sommaire-entete p { margin: 6px 0 0; color: #b9ae93; }
+    #sommaire-vignettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(165px, 40vw), 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none; }
+    .vignette { display: block; width: 100%; box-sizing: border-box; padding: 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .vignette:hover { background: #1e1c17; }
+    .vignette:focus-visible { outline: 3px solid #FFD700; }
+    .vignette[aria-current] { background: #2b2719; }
+    .vignette img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: left bottom; }
+    .vignette-titre { display: block; margin-top: 10px; font: 400 1.1rem/1.25 'EB Garamond', Georgia, serif; }
+    .vignette-lieu { display: block; margin-top: 3px; font-size: 0.82rem; line-height: 1.35; color: #b9ae93; }
   </style>
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LCWV2EVPVQ"></script>
@@ -60,11 +77,125 @@
 <body>
   <div id="mirador"></div>
 
+  <main id="sommaire" aria-labelledby="sommaire-titre">
+    <header class="sommaire-entete">
+      <h1 id="sommaire-titre" lang="fr">Voyage de découvertes aux terres australes</h1>
+      <p id="sommaire-sous-titre"></p>
+    </header>
+    <p id="sommaire-attente" role="status"></p>
+    <ol id="sommaire-vignettes"></ol>
+  </main>
+
   <script src="commun/lib/mirador/mirador.min.js?v=20260309"></script>
   <script>
     const manifest = 'https://iiif.archive.org/iiif/voyagededcouve03pr/manifest.json';
     const fallbackUrl = 'https://archive.org/details/voyagededcouve03pr/mode/2up';
     const manifestTimeoutMs = 12000;
+
+    // Langue choisie sur le site, sinon celle du navigateur (même règle que main.js).
+    const langue = (localStorage.getItem('language') || navigator.language).startsWith('fr') ? 'fr' : 'en';
+    document.documentElement.lang = langue;
+    const textes = {
+      fr: { sousTitre: 'Atlas par MM. Lesueur et Petit', attente: 'Chargement des vignettes…', retour: 'Sommaire', planche: 'Pl.' },
+      en: { sousTitre: 'Atlas by Lesueur and Petit', attente: 'Loading thumbnails…', retour: 'Contents', planche: 'Pl.' }
+    }[langue];
+
+    // Les pages de l'atlas qui portent quelque chose. Chacune est désignée par son rang dans le
+    // manifeste (à partir de 0), qu'archive.org inscrit dans l'identifiant de la vue :
+    // « …voyagededcouve03pr$34/canvas ». Les vues absentes de cette liste sont vierges.
+    // Les titres sont ceux gravés sur les planches, abrégés. « enTravers » signale les planches
+    // gravées de côté, qu'un quart de tour horaire redresse.
+    const diemen = { fr: 'Terre de Diémen', en: 'Van Diemen’s Land' };
+    const hollande = { fr: 'Nouvelle-Hollande', en: 'New Holland' };
+    const galles = { fr: 'Nouvelle-Galles du Sud', en: 'New South Wales' };
+    const timor = { fr: 'Timor', en: 'Timor' };
+    const ileKing = { fr: 'Île King', en: 'King Island' };
+    const ileDecres = { fr: 'Île Decrès', en: 'Decrès Island' };
+    const enTravers = true;
+    const pages = new Map([
+      [0, '', 'Couverture', 'Front cover'],
+      [1, '', 'Contreplat', 'Inside front cover'],
+      [2, '', 'Page de garde, ex-libris', 'Endpaper with bookplate'],
+      [4, '', 'Mention de numérisation', 'Digitisation notice'],
+      [6, '', 'Page de titre', 'Title page'],
+      [7, '', 'Verso du titre, note au crayon', 'Back of the title page, pencil note'],
+      [8, '', 'Tableau général des planches', 'List of plates'],
+      [9, '', 'Tableau des planches (suite)', 'List of plates (continued)'],
+      [10, '', 'Tableau des planches (suite)', 'List of plates (continued)'],
+      [11, '', 'Tableau des planches (fin)', 'List of plates (end)'],
+      [12, 'II', 'Plan de la ville de Sydney', 'Plan of the town of Sydney', hollande, enTravers],
+      [14, 'III', 'Vues de côtes', 'Coastal views', { fr: 'Terre de Diémen et Nouvelle-Hollande', en: 'Van Diemen’s Land and New Holland' }, enTravers],
+      [16, 'IV', 'Vues de côtes', 'Coastal views', diemen, enTravers],
+      [18, 'V', 'Vues de côtes', 'Coastal views', { fr: 'Terre Napoléon', en: 'Terre Napoléon' }, enTravers],
+      [20, 'VI', 'Vues de côtes', 'Coastal views', { fr: 'De la terre de Nuyts à la terre de Witt', en: 'From Nuyts Land to Witt Land' }, enTravers],
+      [22, 'VII', 'Vues de côtes', 'Coastal views', { fr: 'Terre de Witt et terre de Diémen du Nord', en: 'Witt Land and northern Van Diemen’s Land' }, enTravers],
+      [24, 'VIII', 'Bara-Ourou', 'Bara-Ourou', diemen],
+      [26, 'IX', 'Ouriaga', 'Ouriaga', diemen],
+      [28, 'X', 'Grou-Agara', 'Grou-Agara', diemen],
+      [30, 'XI', 'Parabéri', 'Parabéri', diemen],
+      [32, 'XII', 'Arra-Maïda', 'Arra-Maïda', diemen],
+      [34, 'XIII', 'Armes et ornements', 'Weapons and ornaments', diemen],
+      [36, 'XIV', 'Navigation, côte orientale de l’île Schouten', 'Canoes, east coast of Schouten Island', diemen, enTravers],
+      [38, 'XV', 'Habitations', 'Dwellings', diemen, enTravers],
+      [40, 'XVI', 'Tombeaux, île Maria', 'Tombs, Maria Island', diemen, enTravers],
+      [42, 'XVII', 'Gnoung-a-gnoung-a, mour-re-mour-ga, dit Collins', 'Gnoung-a-gnoung-a, mour-re-mour-ga, known as Collins', hollande],
+      [44, 'XVIII', 'Cour-rou-bari-gal', 'Cour-rou-bari-gal', hollande],
+      [46, 'XIX', 'Y-erran-gou-la-ga', 'Y-erran-gou-la-ga', hollande],
+      [48, 'XX', 'Norou-gal-derri s’avançant pour combattre', 'Norou-gal-derri advancing to fight', galles],
+      [50, 'XXI', 'Oui-ré-kine', 'Oui-ré-kine', hollande],
+      [52, 'XXII', 'Vases, armes, pêche', 'Vessels, weapons, fishing', hollande],
+      [54, 'XXIII', 'Navigation', 'Canoes', galles, enTravers],
+      [56, 'XXIV', 'Cabanes de la presqu’île Péron', 'Huts on the Péron Peninsula', { fr: 'Terre d’Endracht', en: 'Endracht Land' }, enTravers],
+      [58, 'XXV', 'Naba-Leba, roi de l’île Solor', 'Naba-Leba, king of Solor Island', timor],
+      [60, 'XXVI', 'Canda, jeune fille malaise', 'Canda, a young Malay woman', timor],
+      [62, 'XXVII', 'Kangourou à bandes', 'Banded kangaroo', { fr: 'Île Bernier', en: 'Bernier Island' }, enTravers],
+      [64, 'XXVIII', 'Le wombat', 'The wombat', ileKing, enTravers],
+      [66, 'XXIX', 'Mollusques et zoophytes', 'Molluscs and zoophytes'],
+      [68, 'XXX', 'Mollusques et zoophytes', 'Molluscs and zoophytes'],
+      [70, 'XXXI', 'Mollusques et zoophytes', 'Molluscs and zoophytes'],
+      [72, 'XXXII', 'Éléphant marin, ou phoque à trompe', 'Elephant seal', ileKing, enTravers],
+      [74, 'XXXIII', 'Dasyure à longue queue', 'Long-tailed dasyure (quoll)', galles, enTravers],
+      [76, 'XXXIV', 'Ornithorynques', 'Platypuses', galles, enTravers],
+      [78, 'XXXV', 'Rhinolophe cruménifère', 'Horseshoe bat (Rhinolophus crumeniferus)', timor, enTravers],
+      [80, 'XXXVI', 'Casoar de la Nouvelle-Hollande (émeu)', 'New Holland cassowary (emu)', ileDecres, enTravers],
+      [82, 'XLI', 'Détails du casoar', 'Details of the cassowary', ileDecres, enTravers],
+      [84, 'XXXVII', 'Vue de Sydney et de l’entrée du port Jackson', 'View of Sydney and the entrance to Port Jackson', galles, enTravers],
+      [86, 'XXXVIII', 'Vue de la partie méridionale de Sydney', 'View of the southern part of Sydney', galles],
+      [88, 'XXXIX', 'Vue de la rade, de la ville et du fort de Coupang', 'View of the harbour, town and fort of Coupang', timor],
+      [90, 'XL', 'Thermobatomètre, pour mesurer la température de la mer', 'Thermobathometer, for measuring sea temperature', { fr: 'Physique', en: 'Physics' }, enTravers],
+      [95, '', 'Quatrième de couverture', 'Back cover']
+    ].map(([rang, numero, fr, en, lieu, angle]) =>
+      [rang, { numero, titre: { fr, en }[langue], lieu: lieu && lieu[langue], angle: angle ? 90 : 0 }]));
+    const pageDeLaVue = (canvasId) =>
+      pages.get(Number((/\$(\d+)\/canvas$/.exec(canvasId || '') || [])[1]));
+
+    // Retirer les vues vierges du manifeste reçu : les boutons « précédente » et « suivante »
+    // passent alors d'une page utile à l'autre sans rien charger entre les deux.
+    const retirerVuesVierges = (url, action) => {
+      const vues = action && action.manifestJson && action.manifestJson.items;
+      if (url !== manifest || !vues) return action;
+      const items = vues.filter((vue) => pageDeLaVue(vue.id));
+      return { ...action, manifestJson: { ...action.manifestJson, items } };
+    };
+
+    // À l'arrivée de chaque page, la présenter dans son sens de lecture et en entier.
+    // Le bouton de rotation reste utilisable : son effet dure jusqu'au changement de page.
+    const osdPrepares = new WeakSet();
+    const orienterLesPages = {
+      target: 'OpenSeadragonViewer',
+      mode: 'add',
+      component: ({ viewer: osd, windowId }) => {
+        if (osd && !osdPrepares.has(osd)) {
+          osdPrepares.add(osd);
+          osd.world.addHandler('add-item', () => {
+            const { canvasId } = viewer.store.getState().windows[windowId] || {};
+            osd.viewport.setRotation(pageDeLaVue(canvasId)?.angle || 0, true);
+            osd.viewport.goHome(true);
+          });
+        }
+        return null;
+      }
+    };
 
     const handleViewerFailure = (reason) => {
       try {
@@ -86,6 +217,7 @@
 
     const viewer = Mirador.viewer({
       id: 'mirador',
+      language: langue,
 
       // Thème dark par défaut
       selectedTheme: 'dark',
@@ -118,6 +250,8 @@
         prefixUrl: 'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/'
       },
 
+      requests: { postprocessors: [retirerVuesVierges] },
+
       // Activer la barre d'outils de manipulation
       workspaceControlPanel: { enabled: false },
 
@@ -136,13 +270,85 @@
 
       // Catalogue avec le manifest
       catalog: [{ manifestId: manifest }]
-    });
+    }, [orienterLesPages]);
+
+    // Sommaire : affiché à l'ouverture, puis à la demande par le bouton placé devant
+    // « précédente » et « suivante ».
+    const sommaire = document.getElementById('sommaire');
+    const attente = document.getElementById('sommaire-attente');
+    const vignettes = document.getElementById('sommaire-vignettes');
+    const boutonSommaire = document.createElement('button');
+    const fenetre = () => Object.entries(viewer.store.getState().windows)[0];
+
+    const afficherSommaire = (visible) => {
+      sommaire.hidden = !visible;
+      document.getElementById('mirador').inert = visible;
+    };
+
+    const ouvrirPage = (canvasId) => {
+      viewer.store.dispatch(Mirador.actions.setCanvas(fenetre()[0], canvasId));
+      afficherSommaire(false);
+      boutonSommaire.focus();
+    };
+
+    const revenirAuSommaire = () => {
+      afficherSommaire(true);
+      const { canvasId } = fenetre()[1];
+      vignettes.querySelectorAll('.vignette').forEach((vignette) => {
+        vignette.removeAttribute('aria-current');
+        if (vignette.dataset.canvasId !== canvasId) return;
+        vignette.setAttribute('aria-current', 'page');
+        vignette.scrollIntoView({ block: 'center' });
+        vignette.focus({ preventScroll: true });
+      });
+    };
+
+    const creerVignette = (vue) => {
+      const { numero, titre, lieu, angle } = pageDeLaVue(vue.id);
+      const element = (balise, classe, texte) =>
+        Object.assign(document.createElement(balise), { className: classe, textContent: texte });
+
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      image.alt = '';
+      image.src = `${vue.items[0].items[0].body.service[0].id}/full/!400,400/${angle}/default.jpg`;
+
+      const bouton = element('button', 'vignette', '');
+      bouton.type = 'button';
+      bouton.dataset.canvasId = vue.id;
+      bouton.append(image, element('span', 'vignette-titre', titre));
+      const lieuEtNumero = [numero && `${textes.planche} ${numero}`, lieu].filter(Boolean).join(' · ');
+      if (lieuEtNumero) bouton.append(element('span', 'vignette-lieu', lieuEtNumero));
+      bouton.addEventListener('click', () => ouvrirPage(vue.id));
+
+      const entree = document.createElement('li');
+      entree.append(bouton);
+      return entree;
+    };
+
+    document.getElementById('sommaire-sous-titre').textContent = textes.sousTitre;
+    attente.textContent = textes.attente;
+    boutonSommaire.type = 'button';
+    boutonSommaire.title = textes.retour;
+    boutonSommaire.setAttribute('aria-label', textes.retour);
+    boutonSommaire.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>';
+    boutonSommaire.addEventListener('click', revenirAuSommaire);
+    afficherSommaire(true);
+
+    // Le bouton reprend l'habillage de ses voisins, dont les classes sont générées par Mirador.
+    const poserBoutonSommaire = (navBar) => {
+      const voisin = navBar.querySelector('.mirador-next-canvas-button');
+      if (!voisin || navBar.contains(boutonSommaire)) return;
+      boutonSommaire.className = voisin.className.replace(/mirador-next-canvas-button|Mui-disabled/g, '');
+      boutonSommaire.firstChild.setAttribute('class', voisin.querySelector('svg').getAttribute('class'));
+      navBar.prepend(boutonSommaire);
+    };
 
     // S'abonner aux changements d'état pour détecter le chargement du manifest
-    let hasNavigated = false;
+    let hasLoaded = false;
     let hasFailed = false;
     const manifestLoadTimeout = setTimeout(() => {
-      if (!hasNavigated && !hasFailed) {
+      if (!hasLoaded && !hasFailed) {
         hasFailed = true;
         handleViewerFailure('manifest-timeout');
       }
@@ -174,9 +380,11 @@
       };
 
       if (navBar) {
+        poserBoutonSommaire(navBar);
         applyImportant(navBar, {
           position: 'fixed',
-          bottom: '20px',
+          // Sur un écran étroit, au-dessus du compteur de pages au lieu de le masquer.
+          bottom: window.innerWidth < 600 ? '44px' : '20px',
           right: '24px',
           left: 'auto',
           top: 'auto',
@@ -225,7 +433,7 @@ const tweakInterval = setInterval(() => {
     window.addEventListener('resize', tweakChrome);
 
     viewer.store.subscribe(() => {
-      if (hasNavigated || hasFailed) return;
+      if (hasLoaded || hasFailed) return;
 
       const state = viewer.store.getState();
       const manifestData = state.manifests && state.manifests[manifest];
@@ -239,24 +447,15 @@ const tweakInterval = setInterval(() => {
       // Vérifier que le manifest est chargé (IIIF v3 utilise "items" au lieu de "sequences")
       if (manifestData && manifestData.json && manifestData.json.items) {
         clearTimeout(manifestLoadTimeout);
-        const windowIds = Object.keys(state.windows);
-
-        if (windowIds.length > 0) {
-          const actualWindowId = windowIds[0];
-          const canvases = manifestData.json.items;
-
-          if (canvases && canvases.length > 34) {
-            hasNavigated = true;
-            const targetCanvasId = canvases[34].id;
-
-            // Utiliser setCanvas pour forcer le changement
-            setTimeout(() => {
-              viewer.store.dispatch(
-                Mirador.actions.setCanvas(actualWindowId, targetCanvasId)
-              );
-            }, 1000);
-          }
+        // Aucune page reconnue : archive.org aurait changé ses identifiants.
+        if (!manifestData.json.items.length) {
+          hasFailed = true;
+          handleViewerFailure('manifest-inattendu');
+          return;
         }
+        hasLoaded = true;
+        attente.hidden = true;
+        vignettes.append(...manifestData.json.items.map(creerVignette));
       }
     });
 
