@@ -13,6 +13,7 @@ import {
   TOPONYM_BY_CODE,
   TOPONYMS,
 } from './data-store.js';
+import { detailsUrl } from './site.js';
 
 const SEARCH_FIELDS = {
   code: ['code'],
@@ -255,8 +256,8 @@ function recordSummary(record, language = 'both', query = '') {
       ? { citation_fr: excerpt(record.citation_fr, query, LIST_EXCERPT_LENGTH) }
       : {}),
     ...(record.attribution ? { attribution: record.attribution } : {}),
-    ...(language !== 'en' ? { detailsLink: record.detailsLink } : {}),
-    ...(language !== 'fr' ? { detailsLink_en: record.detailsLink_en } : {}),
+    ...(language !== 'en' ? { detailsLink: detailsUrl(record.detailsLink) } : {}),
+    ...(language !== 'fr' ? { detailsLink_en: detailsUrl(record.detailsLink_en) } : {}),
   };
 }
 
@@ -268,6 +269,9 @@ function localizedFullRecord(record, language = 'both') {
   // laisser filer vers un client qui en ferait une adresse.
   for (const cle of ['wiki_fr', 'wiki_en']) {
     if (cle in result && !hasUsableWikiLink(result[cle])) result[cle] = '';
+  }
+  for (const cle of ['detailsLink', 'detailsLink_en']) {
+    if (cle in result) result[cle] = detailsUrl(result[cle]);
   }
   if (language === 'fr') {
     delete result.characteristic;

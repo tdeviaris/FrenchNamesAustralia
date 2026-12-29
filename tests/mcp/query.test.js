@@ -241,3 +241,26 @@ test('schemas reject excessive pages and incomplete radius filters', () => {
     false,
   );
 });
+
+test('detail sheets come back as full addresses a client can open', () => {
+  const site = 'https://www.frenchplacenames.au/details/';
+  assert.equal(getToponym('Baudin409', 'fr').detailsLink, `${site}Baudin409F.html`);
+  assert.equal(getToponym('Baudin409', 'en').detailsLink_en, `${site}Baudin409E.html`);
+
+  const listed = searchToponyms({ query: 'Baudin409', fields: ['code'], language: 'both' }).items[0];
+  assert.equal(listed.detailsLink, `${site}Baudin409F.html`);
+  assert.equal(listed.detailsLink_en, `${site}Baudin409E.html`);
+});
+
+test('detail links follow the same repairs as the map, and stay empty when there is no sheet', () => {
+  const links = TOPONYMS.flatMap(({ code }) => {
+    const record = getToponym(code, 'both');
+    return [record.detailsLink, record.detailsLink_en];
+  }).filter(Boolean);
+  assert.ok(links.length > 700);
+  assert.deepEqual(
+    links.filter((link) => !/^https:\/\/www\.frenchplacenames\.au\/details\/[^/]+\.html$/.test(link)),
+    [],
+  );
+  assert.equal(getToponym('Flinders009', 'fr').detailsLink || '', '');
+});
