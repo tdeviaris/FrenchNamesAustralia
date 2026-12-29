@@ -99,25 +99,64 @@
         .specs ul { margin: 0; padding-left: 18px; }
         .specs li { margin: 4px 0; }
 
+        /* Sous le tableau, le visuel occupe la hauteur restée libre à côté du texte. L'image est plus haute que nécessaire :
+           seuls du ciel et de la mer sont rognés, jamais le navire. */
+        .fiche {
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+        }
+        .visuel-3d {
+            position: relative;
+            flex: 1 1 0;
+            min-height: 480px;
+            width: 100%;
+            margin: 16px 0 0;
+            padding: 0;
+            border: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(#f7f9fc, #dfe6ee);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+            cursor: pointer;
+        }
+        .visuel-3d img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .visuel-3d:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
         @media (max-width: 860px) {
             .columns { grid-template-columns: 1fr; }
             .text { text-align: left; }
+            .visuel-3d {
+                flex: none;
+                align-self: center;
+                width: min(100%, 520px);
+                min-height: 0;
+                aspect-ratio: 5 / 7;
+            }
         }
 
         .bouton-3d {
             display: block;
-            margin: 16px auto 0;
+            margin: 22px auto 0;
             padding: 12px 26px;
             border: 0;
             border-radius: 999px;
-            background: #1f1f1f;
+            background: #0056b3;
             color: #fff;
             font: 700 1rem/1.3 'Lato', sans-serif;
             cursor: pointer;
+            transition: background-color 0.2s ease;
         }
         .bouton-3d em { margin-right: 0.1em; }
-        .bouton-3d:hover { background: #0056b3; }
+        .bouton-3d:hover { background: #003f82; }
         .bouton-3d:focus-visible,
+        .visuel-3d:focus-visible,
         .vue-3d-fermer:focus-visible { outline: 3px solid #4c9be8; outline-offset: 2px; }
 
         html:has(.vue-3d[open]) { overflow: hidden; }
@@ -203,10 +242,9 @@
                     </picture>
                     <figcaption><strong>Vue de dessus et profil du <em>Géographe</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette des Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), les dimensions relevées par Baudin et le journal de Gicquel. Les six canons sont dans la batterie, sous le pont supérieur : vus de dessus, seuls dépassent les mantelets rouges de leurs sabords. Pavillons d’après l’aquarelle du journal de Baudin (Archives nationales, MAR/5JJ/35) et, pour les couleurs, la maquette du musée Ernest-Cognacq (Saint-Martin-de-Ré). Arc du haut de la poupe d’après la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX). Dans la vue 3D, la corvette est sous voiles : huniers, focs et voile d’étai d’après l’aquarelle de Baudin ; basses voiles, perroquets et brigantine d’après l’aquarelle semblable du <em>Naturaliste</em> ; perruche, clin-foc et autres voiles d’étai restitués d’après la liste des vergues de Baudin et les journaux de bord.</figcaption>
                 </figure>
-                <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Géographe</em> en 3D</span></button>
             </div>
 
-            <div>
+            <div class="fiche">
                 <table class="specs" aria-label="Caractéristiques du Géographe">
                     <tbody>
                         <tr><th>Nom</th><td><em>Le Géographe</em></td></tr>
@@ -240,6 +278,13 @@
                         </tr>
                     </tbody>
                 </table>
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Géographe</em> en 3D</span></button>
+                <button type="button" class="visuel-3d" data-ouvre-3d>
+                    <picture>
+                        <source srcset="img/legeographe_visuel_3d.avif" type="image/avif">
+                        <img src="img/legeographe_visuel_3d.jpg" width="1100" height="2530" alt="Ouvrir la vue 3D : Le Géographe sous voiles, vu de trois quarts avant" loading="lazy" decoding="async">
+                    </picture>
+                </button>
             </div>
         </div>
 
@@ -272,10 +317,9 @@
                     </picture>
                     <figcaption><strong>Top view and side profile of <em>Le Géographe</em> during the expedition.</strong> 3D reconstruction based on the model made by the Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), the dimensions recorded by Baudin and Gicquel’s journal. The six guns stand on the gun deck, below the upper deck: from above, only the red lids of their ports can be seen projecting. Flags after the watercolour in Baudin’s journal (Archives nationales, MAR/5JJ/35) and, for their colours, the model in the Musée Ernest-Cognacq (Saint-Martin-de-Ré). Arched top of the stern after the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX). In the 3D view the corvette is under sail: topsails, jibs and staysail after Baudin’s watercolour; courses, topgallants and spanker after the matching watercolour of <em>Le Naturaliste</em>; mizzen topgallant, flying jib and other staysails reconstructed from Baudin’s list of yards and the ships’ journals.</figcaption>
                 </figure>
-                <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Géographe</em> in 3D</span></button>
             </div>
 
-            <div>
+            <div class="fiche">
                 <table class="specs" aria-label="Le Géographe specifications">
                     <tbody>
                         <tr><th>Name</th><td><em>Le Géographe</em></td></tr>
@@ -309,6 +353,13 @@
                         </tr>
                     </tbody>
                 </table>
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Géographe</em> in 3D</span></button>
+                <button type="button" class="visuel-3d" data-ouvre-3d>
+                    <picture>
+                        <source srcset="img/legeographe_visuel_3d.avif" type="image/avif">
+                        <img src="img/legeographe_visuel_3d.jpg" width="1100" height="2530" alt="Open the 3D view: Le Géographe under sail, seen from the bow quarter" loading="lazy" decoding="async">
+                    </picture>
+                </button>
             </div>
         </div>
 
