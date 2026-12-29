@@ -194,6 +194,12 @@ test('journals are searchable across sources and return excerpts by default', ()
   assert.ok(scoped.items.every((item) => item.source === 'breton'));
 });
 
+test('les journées de Breton sans point sur la route ont aussi leur anglais', () => {
+  const day = getJournalDay({ date: '1801-10-29', language: 'en' });
+  const breton = day.entries.find((entry) => entry.source === 'breton');
+  assert.match(breton.texte, /Tartuffe told me/);
+});
+
 test('one day gathers every journal, position, and milestone at once', () => {
   const day = getJournalDay({ date: '1801-05-27' });
   assert.equal(day.date, '1801-05-27');

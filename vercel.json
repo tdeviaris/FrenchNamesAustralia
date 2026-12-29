@@ -7,6 +7,13 @@
       "maxDuration": 60
     }
   },
+  "redirects": [
+    {
+      "source": "/teachings.html",
+      "destination": "/findings.html",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

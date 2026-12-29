@@ -392,6 +392,12 @@ const SITE_JOURNAL_TEXTS = {
   },
 };
 
+// Le site n'affiche que les journées qui ont un point sur la route. Les 114
+// autres de Breton ont leur traduction à part.
+const HORS_ROUTE_EN = {
+  breton: readJson(new URL('../data/journal_breton_en.json', import.meta.url)),
+};
+
 function siteJournalText(expedition, language, date, fields) {
   const day = SITE_JOURNAL_TEXTS[expedition][language][date];
   return fields
@@ -417,7 +423,7 @@ export const JOURNAL_ENTRIES = Object.freeze(
           originalLanguage,
           date,
           texte: String(body.texte ?? ''),
-          texte_en: siteJournalText(expedition, 'en', date, fields),
+          texte_en: siteJournalText(expedition, 'en', date, fields) || HORS_ROUTE_EN[source]?.[date] || '',
           entete: body.entete ?? '',
           republicain: body.republicain ?? '',
           etat: body.etat ?? '',

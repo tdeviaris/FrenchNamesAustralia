@@ -10,7 +10,7 @@ The server exposes:
 - 2914 dated route positions for the three expeditions, plus 7 vessel trajectories;
 - 4642 day entries from twelve onboard journals of the three expeditions, in French and English;
 - passages from 533 pages of the website and 73 documents it does not publish;
-- 125 events from the Baudin expedition timeline;
+- 134 events from the Baudin expedition timeline;
 - 75 bilingual remarkable dates covering the three expeditions;
 - latitude and longitude for every located toponym;
 - complete French and English characteristics and history;
@@ -23,7 +23,7 @@ The JSON and GeoJSON files in `data/` remain the sources of truth. The MCP serve
 
 ### Known data caveats
 
-- 32 toponyms carry no coordinates (7 Baudin, 25 Flinders). They are returned with `located: false`, excluded from every geographic filter, and listed under `invariants.unlocatedCodes`.
+- 24 toponyms carry no coordinates (3 Baudin, 21 Flinders). They are returned with `located: false`, excluded from every geographic filter, and listed under `invariants.unlocatedCodes`.
 - The published route tables sometimes record a position under a collective label, which does not name the same hulls throughout the voyage. The server resolves those labels and never returns one as a vessel. See **Collective labels** below.
 - `data/retour_naturaliste.json` and `data/flinders_carte_releves.json` are already folded into the route GeoJSON files, which the server treats as the single source for routes.
 - State codes are spelled inconsistently across corpora (`Tas` and `QLD`). All state matching ignores case.
@@ -135,7 +135,7 @@ Group `get_route_summary` by `coque` to count one row per ship, a shared reading
 
 `baudin`, `baudin_autographe`, `breton`, `anonyme`, `geographe`, `hamelin`, `hamelin_manuscrit`, `charles_baudin` (Baudin); `entrecasteaux`, `labillardiere` (d'Entrecasteaux); `flinders`, `flinders_navigation` (Flinders).
 
-Every journal has an English text: pass `language: "en"`. `originalLanguage` says which text is the original: English for Flinders, French elsewhere. 114 days of Breton are not translated and stay in French.
+Every journal has an English text: pass `language: "en"`. `originalLanguage` says which text is the original: English for Flinders, French elsewhere. The 114 days of Breton that have no point on the route, and so are not shown on the map, have their translation in `data/journal_breton_en.json`.
 
 `baudin_autographe` covers volumes 2 to 5 of Baudin's sea journal (20 February 1801 – 5 August 1803), from the autograph manuscript (Archives nationales, Marine 5JJ/37 to 40) as edited by Marc Soviche — the text `map.html` displays, read from `data/journaux/baudin_fr.json` and `baudin_en.json`. Three days the edition leaves out (18–20 June 1802, observations only) were transcribed by eye from the BnF typescript copy and say so in a bracketed note.
 

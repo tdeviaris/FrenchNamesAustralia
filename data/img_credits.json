@@ -434,6 +434,11 @@
   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Combat_de_D%C3%A9go._15_Avril_1796,_RP-P-1906-589.jpg"
  },
+ "Comtemole.jpg": {
+  "auteur": "inconnu",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Louis-Mathieu_Mol%C3%A9.jpg"
+ },
  "Cuvier elephant jaw.jpg": {
   "auteur": "Georges Cuvier (1769–1832)",
   "licence": "Public domain",
@@ -971,6 +976,11 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Joseph_Marie_Degerando.jpg"
  },
+ "Joséphine de Beauharnais by Andrea Appiani.png": {
+  "auteur": "Andrea Appiani",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9phine_de_Beauharnais_by_Andrea_Appiani.png"
+ },
  "Julie Clary - enfants.jpg": {
   "auteur": "François Gérard",
   "licence": "Public domain",
@@ -1134,11 +1144,6 @@
   "auteur": "Georg Friedrich Schmidt",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Marquise_de_S%C3%A9vign%C3%A9_Gallica.jpg"
- },
- "Mathieu-Louis Molé.JPG": {
-  "auteur": "Jean-Auguste-Dominique Ingres",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Mathieu-Louis_Mol%C3%A9.JPG"
  },
  "Maximilien-de-Sully.jpg": {
   "auteur": "Peintre non identifié",

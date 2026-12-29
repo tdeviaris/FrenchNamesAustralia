@@ -99,7 +99,7 @@ export function createFrenchNamesMcpServer() {
         'search_route_positions for where a vessel was on a given day, and get_journal_day to read ' +
         'every source for one date at once. search_journals is exhaustive over its twelve journals; ' +
         'search_documents returns only the closest passages of the website pages and of the other documents, ' +
-        'so use both to survey a theme, and never present its results as a complete count. Thirty-two toponyms carry no coordinates: they are flagged ' +
+        'so use both to survey a theme, and never present its results as a complete count. Twenty-four toponyms carry no coordinates: they are flagged ' +
         'located: false and are excluded from geographic filters. Always pass language: "fr" or "en", ' +
         'matching the language of the user\'s question, so that narratives come back in that language only. ' +
         'Lists carry short excerpts; call get_toponym for the full text of a record. ' +
@@ -164,7 +164,7 @@ export function createFrenchNamesMcpServer() {
     {
       title: 'Search the Baudin expedition timeline',
       description:
-        'Search the 125 bilingual chronological events of the Baudin expedition by text, date interval, vessel, and interpolation status. For the three expeditions at once, use list_remarkable_dates.',
+        'Search the 134 bilingual chronological events of the Baudin expedition by text, date interval, vessel, and interpolation status. For the three expeditions at once, use list_remarkable_dates.',
       inputSchema: SearchTimelineSchema,
       annotations: READ_ONLY_ANNOTATIONS,
     },

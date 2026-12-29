@@ -47,7 +47,7 @@
   {
     "id": 400,
     "dateISO": "1800-12-12",
-    "story": "",
+    "story": "The expedition crosses the Equator",
     "histoire": "L'expédition franchit l’équateur",
     "geographe": true,
     "naturaliste": true,
@@ -78,7 +78,7 @@
     "id": 600,
     "dateISO": "1801-03-16",
     "story": "The Géographe and the Naturaliste anchor in Port North-West (now Port Louis) on the Ile de France (Mauritius)",
-    "histoire": "Le Géographe et le Naturaliste jettent l'ancre à Port Nord-Ouest (aujourd'hui Port Louis) sur l'Île de France (ïle Île Maurice).",
+    "histoire": "Le Géographe et le Naturaliste jettent l'ancre à Port Nord-Ouest (aujourd'hui Port Louis) sur l'Île de France (Île Maurice).",
     "geographe": true,
     "naturaliste": true,
     "casuarina": false,
@@ -123,7 +123,7 @@
     "id": 900,
     "dateISO": "1801-05-30",
     "story": "Discovery of Geographe Bay followed next day by first shore party",
-    "histoire": "Découverte de la baie de Geographe, suivie le lendemain par le premier débarquement.",
+    "histoire": "Découverte de la baie du Géographe, suivie le lendemain par le premier débarquement.",
     "geographe": true,
     "naturaliste": true,
     "casuarina": false,
@@ -138,7 +138,7 @@
     "id": 1000,
     "dateISO": "1801-06-04",
     "story": "First encounter with an Australian Aborigine, of the Wardandie tribe, in Geographe Bay",
-    "histoire": "Première rencontre avec un Aborigène australien, de la tribu Wardandie, dans la baie de Geographe",
+    "histoire": "Première rencontre avec un Aborigène australien, de la tribu Wardandie, dans la baie du Géographe",
     "geographe": true,
     "naturaliste": true,
     "casuarina": false,
@@ -153,7 +153,7 @@
     "id": 1100,
     "dateISO": "1801-06-08",
     "story": "Timothée Vasse, assistant-helmsman on the Naturaliste, drowns in the surf at Geographe Bay",
-    "histoire": "Timothée Vasse, second timonier du Naturaliste, se noie dans les vagues de la baie de Géographe",
+    "histoire": "Timothée Vasse, second timonier du Naturaliste, se noie dans les vagues de la baie du Géographe",
     "geographe": true,
     "naturaliste": true,
     "casuarina": false,
@@ -184,8 +184,8 @@
     "dateISO": "1801-06-14",
     "story": "The Naturaliste anchors east-north-east of Rottnest Island (rendezvous point) where it will spend two weeks surveying the Swan River and the various off-shore islands, including Rottnest Island itself",
     "histoire": "Le Naturaliste jette l'ancre à l'est-nord-est de l'île Rottnest (point de rendez-vous) où il passera deux semaines à explorer la rivière Swan et les différentes îles au large, y compris l'île Rottnest elle-même.",
-    "geographe": true,
-    "naturaliste": false,
+    "geographe": false,
+    "naturaliste": true,
     "casuarina": false,
     "flinders": false,
     "latitudeSouthDegrees": "",
@@ -198,7 +198,7 @@
     "id": 1400,
     "dateISO": "1801-06-20",
     "story": "The Géographe leaves Geographe Bay and heads north to Shark Bay, having missed the Naturaliste",
-    "histoire": "Le Géographe quitte la baie de Géographe et se dirige vers le nord, en direction de la baie des Requins, après avoir manqué le Naturaliste.",
+    "histoire": "Le Géographe quitte la baie du Géographe et se dirige vers le nord, en direction de la baie des Requins, après avoir manqué le Naturaliste.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -498,7 +498,7 @@
     "id": 3400,
     "dateISO": "1802-03-06",
     "story": "The Géographe loses contact with a dinghy containing the geographer Boullanger, midshipman Maurouard and six sailors, sent to conduct a closer survey of the coast",
-    "histoire": "Le Géographe perd le contact avec un canot pneumatique transportant le géographe Boullanger, l'aspirant Maurouard et six marins, envoyés pour effectuer une reconnaissance plus approfondie de la côte.",
+    "histoire": "Le Géographe perd le contact avec un canot transportant le géographe Boullanger, l'aspirant Maurouard et six marins, envoyés pour effectuer une reconnaissance plus approfondie de la côte.",
     "geographe": true,
     "naturaliste": true,
     "casuarina": false,
@@ -528,9 +528,9 @@
     "id": 3600,
     "dateISO": "1802-03-09",
     "story": "Boullanger’s boat party picked up by an English brig, the Harrington; the Naturaliste encounters an English schooner, the Endeavour, which is heading for Maria Island",
-    "histoire": "L'équipage de Boullanger est recueilli par un brick anglais, le Harrington ; le Naturaliste croise une goélette anglaise, l'Endeavour, qui se dirige vers l'île Maria.",
+    "histoire": "L'équipage du canot de Boullanger est recueilli par un brick anglais, le Harrington ; le Naturaliste croise une goélette anglaise, l'Endeavour, qui se dirige vers l'île Maria.",
     "geographe": false,
-    "naturaliste": false,
+    "naturaliste": true,
     "casuarina": false,
     "flinders": false,
     "latitudeSouthDegrees": "",
@@ -663,7 +663,7 @@
     "id": 4500,
     "dateISO": "1802-04-03",
     "story": "The Naturaliste regains Waterhouse Island after its unsuccessful search for the Géographe around Maria Island; Hamelin undertakes further survey work (Port Dalrymple)",
-    "histoire": "Le Naturaliste récupère l'île Waterhouse après ses recherches infructueuses du Géographe autour de l'île Maria ; Hamelin entreprend de nouveaux travaux de levés (Port Dalrymple).",
+    "histoire": "Le Naturaliste regagne l'île Waterhouse après ses recherches infructueuses du Géographe autour de l'île Maria ; Hamelin entreprend de nouveaux travaux de levés (Port Dalrymple).",
     "geographe": false,
     "naturaliste": true,
     "casuarina": false,
@@ -693,7 +693,7 @@
     "id": 4700,
     "dateISO": "1802-04-08",
     "story": "The Géographe meets the Investigator, commanded by Matthew Flinders, in Encounter Bay (named by Flinders to commemorate this meeting)",
-    "histoire": "Le Géographe rencontre l'Investigateur, commandé par Matthew Flinders, dans la baie de la Rencontre (nommée ainsi par Flinders pour commémorer cette rencontre).",
+    "histoire": "Le Géographe rencontre l'Investigator, commandé par Matthew Flinders, dans la baie de la Rencontre (nommée ainsi par Flinders pour commémorer cette rencontre).",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -753,7 +753,7 @@
     "id": 5100,
     "dateISO": "1802-04-25",
     "story": "The Géographe leaves the gulf waters of South Australia and heads for the Islands of St Peter and St Francis (Nuyts Archipelago), surveying the western coast of Eyre Peninsula along the way",
-    "histoire": "Le Géographe quitte les eaux du golfe d'Australie-Méridionale et se dirige vers les îles Saint-Pierre et Saint-François (archipel de Nuyts), survolant au passage la côte ouest de la péninsule d'Eyre.",
+    "histoire": "Le Géographe quitte les eaux des golfes d'Australie-Méridionale et se dirige vers les îles Saint-Pierre et Saint-François (archipel de Nuyts), relevant au passage la côte ouest de la péninsule d'Eyre.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -797,8 +797,8 @@
   {
     "id": 5400,
     "dateISO": "1802-05-08",
-    "story": "Baudin breaks off his survey of the south coast, having been unable to round the Islands of St Peter and St Francis due to unfavourable weather; he decides to head for Port Jackson, via D’Entrecasteaux Channel (Tasmania)",
-    "histoire": "Baudin interrompt son exploration de la côte sud, n'ayant pu contourner les îles de Saint-Pierre et de Saint-François en raison de conditions météorologiques défavorables ; il décide de se diriger vers Port Jackson, via le canal d'Entrecasteaux (Tasmanie).",
+    "story": "Baudin interrupted the exploration of the southern coast west of the Saint-François and Saint-Pierre Islands, altering his course in order to reach Port Jackson via the D’Entrecasteaux Channel in Tasmania to replenish its supplies, carry out necessary repairs, and enable the crews to recover before continuing the voyage.",
+    "histoire": "Baudin interrompit l’exploration de la côte méridionale à l’ouest des îles Saint-François et Saint-Pierre,  modifiant sa route afin de gagner Port Jackson, en passant par le canal d’Entrecasteaux en Tasmanie pour se réapprovisionner, procéder aux réparations nécessaires et assurer le rétablissement des équipages avant la poursuite du voyage.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -813,7 +813,7 @@
     "id": 5500,
     "dateISO": "1802-05-09",
     "story": "Matthew Flinders arrives at Port Jackson in the Investigator",
-    "histoire": "Matthew Flinders arrive à Port Jackson à bord de l'Investigateur",
+    "histoire": "Matthew Flinders arrive à Port Jackson à bord de l'Investigator",
     "geographe": false,
     "naturaliste": false,
     "casuarina": false,
@@ -903,7 +903,7 @@
     "id": 6100,
     "dateISO": "1802-06-20",
     "story": "The Géographe arrives in Port Jackson",
-    "histoire": "The Géographe arrives in Port Jackson",
+    "histoire": "Le Géographe arrive à Port Jackson",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -977,8 +977,8 @@
   {
     "id": 6600,
     "dateISO": "1802-11-18",
-    "story": "The Géographe leaves Port Jackson accompanied by the Naturaliste, which is to sail back to France carrying the natural history collection, and the Casuarina, a schooner purchased in Sydney to conduct closer coastal surveys under the command of Louis Freycinet",
-    "histoire": "Le Géographe quitte Port Jackson accompagné du Naturaliste, qui doit retourner en France avec la collection d'histoire naturelle, et du Casuarina, une goélette achetée à Sydney pour effectuer des relevés côtiers plus précis sous le commandement de Louis Freycinet.",
+    "story": "The Géographe departed Port Jackson accompanied by the Naturaliste, which was to return to France carrying the natural history collections and the sick, and by the Casuarina, a schooner purchased in Sydney to undertake close coastal surveys under the command of Louis de Freycinet.",
+    "histoire": "Le Géographe quitta Port Jackson accompagné du Naturaliste, chargé de regagner la France avec les collections d’histoire naturelle et les malades, ainsi que de la Casuarina, goélette acquise à Sydney pour mener des levés côtiers rapprochés sous le commandement de Louis de Freycinet.",
     "geographe": true,
     "naturaliste": true,
     "casuarina": true,
@@ -1023,7 +1023,7 @@
     "id": 6900,
     "dateISO": "1802-12-08",
     "story": "Baudin visits the Naturaliste for a farewell dinner with Hamelin; as the Naturaliste is preparing to leave, she is boarded by Captain Charles Robbins and surveyor Grimes, who have just arrived in the Cumberland, sent by Governor King to forestall any plans the French might have for a settlement in Tasmania; Grimes informs Hamelin that he has been sent to prepare for the establishment of a settlement in D’Entrecasteaux Channel; Hamelin leaves without consulting Baudin on this matter",
-    "histoire": "Baudin rend visite à Hamelin à bord du Naturaliste pour un dîner d'adieu. Alors que le navire s'apprête à partir, le capitaine Charles Robbins et l'arpenteur Grimes, récemment arrivés du Cumberland, montent à bord. Envoyés par le gouverneur King pour contrecarrer tout projet français d'établissement en Tasmanie, ils révèlent à Hamelin qu'il a été chargé de préparer la fondation d'une colonie dans le détroit d'Entrecasteaux. Hamelin part sans consulter Baudin à ce sujet.",
+    "histoire": "Baudin rend visite à Hamelin à bord du Naturaliste pour un dîner d'adieu. Alors que le navire s'apprête à partir, le capitaine Charles Robbins et l'arpenteur Grimes, récemment arrivés sur le Cumberland, montent à bord. Ils sont envoyés par le gouverneur King pour contrecarrer tout projet français d'établissement en Tasmanie. Grimes révèle à Hamelin qu'il a été chargé de préparer la fondation d'une colonie dans le canal d'Entrecasteaux. Hamelin part sans consulter Baudin à ce sujet.",
     "geographe": true,
     "naturaliste": true,
     "casuarina": true,
@@ -1083,7 +1083,7 @@
     "id": 7300,
     "dateISO": "1802-12-15",
     "story": "The Géographe, having been forced during the night to leave its anchorage a second time, loses its longboat which it was towing",
-    "histoire": "Le Géographe, contraint de quitter son mouillage une seconde fois durant la nuit, perd le canot qu'il remorquait.",
+    "histoire": "Le Géographe, contraint de quitter son mouillage une seconde fois durant la nuit, perd la chaloupe qu'il remorquait.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1202,8 +1202,8 @@
   {
     "id": 8100,
     "dateISO": "1803-01-10",
-    "story": "the Casuarina conduct a close survey of St Vincent’s and Spencer Gulfs",
-    "histoire": "Les Casuarina effectuent une étude approfondie des golfes de Saint-Vincent et de Spencer.",
+    "story": "The Casuarina conducts a close survey of St Vincent’s and Spencer Gulfs",
+    "histoire": "Le Casuarina effectue un relevé détaillé des golfes de Saint-Vincent et de Spencer.",
     "geographe": false,
     "naturaliste": false,
     "casuarina": true,
@@ -1217,10 +1217,10 @@
   {
     "id": 8200,
     "dateISO": "1803-01-31",
-    "story": "The Naturaliste calls in at the Ile de France on its journey home",
-    "histoire": "Le Naturaliste fait escale à l'Île de France sur le chemin du retour.",
-    "geographe": true,
-    "naturaliste": false,
+    "story": "The Naturaliste put in at Île de France on the return voyage, allowing the sick members of the crew to be landed. Depuch, too exhausted, died there.",
+    "histoire": "Le Naturaliste fit relâche à l’île de France au cours du voyage de retour, permettant le débarquement des membres d’équipage malades. Depuch, trop épuisé, y décéda.",
+    "geographe": false,
+    "naturaliste": true,
     "casuarina": false,
     "flinders": false,
     "latitudeSouthDegrees": "",
@@ -1233,7 +1233,7 @@
     "id": 8300,
     "dateISO": "1803-02-01",
     "story": "The Géographe weighs anchor and leaves Eastern Cove, heading west; the Casuarina, whose return is overdue, is sighted at two in the afternoon running in an easterly direction but Freycinet does not tack to follow Baudin and the two ships are separated",
-    "histoire": "Le Géographe lève l'ancre et quitte Eastern Cove, cap à l'ouest ; le Casuarina, dont le retour est en retard, est aperçu à 14 h, faisant route vers l'est, mais le Freycinet ne vire pas de bord pour suivre le Baudin et les deux navires se séparent.",
+    "histoire": "Le Géographe lève l'ancre et quitte Eastern Cove, cap à l'ouest ; le Casuarina, dont le retour est en retard, est aperçu à 14 h, faisant route vers l'est, mais Freycinet ne vire pas de bord pour suivre Baudin et les deux navires se séparent.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1247,7 +1247,7 @@
   {
     "id": 8400,
     "dateISO": "1803-02-01",
-    "story": "the Casuarina, whose return is overdue, is sighted at two in the afternoon running in an easterly direction but Freycinet does not tack to follow Baudin and the two ships are separated",
+    "story": "The Casuarina, whose return is overdue, is sighted at two in the afternoon running in an easterly direction but Freycinet does not tack to follow Baudin and the two ships are separated",
     "histoire": "Le Casuarina, dont le retour se fait attendre, est aperçu à deux heures de l'après-midi, cap à l'est, mais Freycinet ne vire pas de bord pour suivre Baudin et les deux navires se séparent.",
     "geographe": false,
     "naturaliste": false,
@@ -1278,7 +1278,7 @@
     "id": 8600,
     "dateISO": "1803-02-06",
     "story": "The Géographe makes landfall near Streaky Bay",
-    "histoire": "Le Géographe accoste près de Streaky Bay",
+    "histoire": "Le Géographe arrive en vue de la côte près de Streaky Bay",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1293,7 +1293,7 @@
     "id": 8700,
     "dateISO": "1803-02-07",
     "story": "The Géographe anchors in Denial Bay; the area is carefully surveyed and more specimens are collected",
-    "histoire": "Le Géographe jette l'ancre dans la baie du Reniement ; la zone est soigneusement étudiée et davantage de spécimens sont collectés.",
+    "histoire": "Le Géographe jette l'ancre dans Denial Bay ; la zone est soigneusement étudiée et davantage de spécimens sont collectés.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1307,8 +1307,8 @@
   {
     "id": 8800,
     "dateISO": "1803-02-10",
-    "story": "The Naturaliste leaves the Ile de France and heads home",
-    "histoire": "Le Naturaliste quitte l'Île-de-France et rentre chez lui",
+    "story": "The Naturaliste weighed anchor at ten o’clock in the morning from Port Louis (Isle de France), with a fair wind astern and under full sail, and headed home.",
+    "histoire": "Le Naturaliste appareille à 10 heures du matin de Port Louis (Isle de France) avec vent arrière et sous toute voile.",
     "geographe": false,
     "naturaliste": true,
     "casuarina": false,
@@ -1322,8 +1322,23 @@
   {
     "id": 8900,
     "dateISO": "1803-02-11",
+    "story": "The Naturaliste passed to the northward of Île Bourbon",
+    "histoire": "Le Naturaliste contourne l'île Bourbon par le nord",
+    "geographe": false,
+    "naturaliste": true,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": null,
+    "lon": null,
+    "interpolation": false
+  },
+  {
+    "id": 9000,
+    "dateISO": "1803-02-11",
     "story": "The Géographe leaves Denial Bay",
-    "histoire": "Le Géographe quitte la baie du Déni",
+    "histoire": "Le Géographe quitte Denial Bay",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1335,10 +1350,10 @@
     "interpolation": false
   },
   {
-    "id": 9000,
+    "id": 9100,
     "dateISO": "1803-02-13",
     "story": "The Casuarina arrives at King George Sound",
-    "histoire": "Le Casuarina arrive au détroit du roi George",
+    "histoire": "Le Casuarina arrive à King George Sound",
     "geographe": false,
     "naturaliste": false,
     "casuarina": true,
@@ -1350,10 +1365,10 @@
     "interpolation": false
   },
   {
-    "id": 9100,
+    "id": 9200,
     "dateISO": "1803-02-17",
     "story": "The Géographe anchors in King George Sound and the two ships are reunited",
-    "histoire": "Le Géographe jette l'ancre dans la baie du Roi George et les deux navires sont réunis.",
+    "histoire": "Le Géographe jette l'ancre dans King George Sound et les deux navires sont réunis.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": true,
@@ -1365,7 +1380,7 @@
     "interpolation": false
   },
   {
-    "id": 9200,
+    "id": 9300,
     "dateISO": "1803-02-20",
     "story": "On a surveying excursion, sub-lieutenant Ransonnet encounters an American sealer, the Union, under the command of Isaac Pendleton, in Two People Bay (so named in commemoration of this meeting)",
     "histoire": "Lors d'une mission de reconnaissance, le sous-lieutenant Ransonnet rencontre un navire de chasse aux phoques américain, l'Union, sous le commandement d'Isaac Pendleton, dans la baie des Deux Gens (ainsi nommée en commémoration de cette rencontre).",
@@ -1380,25 +1395,10 @@
     "interpolation": false
   },
   {
-    "id": 9300,
+    "id": 9400,
     "dateISO": "1803-02-23",
     "story": "Captain Pendleton visits Baudin in King George Sound; he dines with Baudin on the Géographe the next day",
-    "histoire": "Le capitaine Pendleton rend visite à Baudin dans la baie du Roi-George ; il dîne avec Baudin à bord du Géographe le lendemain.",
-    "geographe": true,
-    "naturaliste": false,
-    "casuarina": true,
-    "flinders": false,
-    "latitudeSouthDegrees": "",
-    "longitudeEastParisDegrees": "",
-    "lat": -35.04804,
-    "lon": 117.97675,
-    "interpolation": false
-  },
-  {
-    "id": 9400,
-    "dateISO": "1803-03-01",
-    "story": "The Géographe and the Casuarina leave King George Sound",
-    "histoire": "Le Géographe et le Casuarina quittent le détroit du Roi George",
+    "histoire": "Le capitaine Pendleton rend visite à Baudin dans King George Sound ; il dîne avec Baudin à bord du Géographe le lendemain.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": true,
@@ -1411,6 +1411,21 @@
   },
   {
     "id": 9500,
+    "dateISO": "1803-03-01",
+    "story": "The Géographe and the Casuarina leave King George Sound",
+    "histoire": "Le Géographe et le Casuarina quittent King George Sound",
+    "geographe": true,
+    "naturaliste": false,
+    "casuarina": true,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": -35.04804,
+    "lon": 117.97675,
+    "interpolation": false
+  },
+  {
+    "id": 9600,
     "dateISO": "1803-03-08",
     "story": "Baudin, having lost sight of the Casuarina two days earlier, decides to move on to the rendezvous point of Rottnest Island",
     "histoire": "Baudin, ayant perdu de vue le Casuarina deux jours plus tôt, décide de se rendre au point de rendez-vous de l'île Rottnest.",
@@ -1425,7 +1440,7 @@
     "interpolation": true
   },
   {
-    "id": 9600,
+    "id": 9700,
     "dateISO": "1803-03-09",
     "story": "The Géographe sights Cape Leeuwin and St Allouarn Island",
     "histoire": "Le Géographe repère le Cap Leeuwin et l'Île St Allouarn",
@@ -1440,7 +1455,7 @@
     "interpolation": false
   },
   {
-    "id": 9700,
+    "id": 9800,
     "dateISO": "1803-03-13",
     "story": "Baudin finds the Casuarina anchored at Rottnest Island and the two ships head for Shark Bay",
     "histoire": "Baudin repère le Casuarina ancré à Rottnest Island et les deux navires mettent le cap sur Shark Bay.",
@@ -1455,7 +1470,7 @@
     "interpolation": false
   },
   {
-    "id": 9800,
+    "id": 9900,
     "dateISO": "1803-03-16",
     "story": "The Géographe and the Casuarina anchor in Shark Bay, off the north-western tip of Peron Peninsula",
     "histoire": "Le Géographe et le Casuarina jettent l'ancre dans la baie des Requins, au large de la pointe nord-ouest de la péninsule de Péron.",
@@ -1470,7 +1485,22 @@
     "interpolation": false
   },
   {
-    "id": 9900,
+    "id": 10000,
+    "dateISO": "1803-03-19",
+    "story": "At daybreak, the Naturaliste sighted St Helena, bearing north-east by compass, at a distance of about four leagues.",
+    "histoire": "Au point du jour, le Naturaliste aperçoit Sainte-Hélène, au nord-est du compas, à une distance d’environ quatre lieues.",
+    "geographe": false,
+    "naturaliste": true,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": -16.11,
+    "lon": -5.86,
+    "interpolation": false
+  },
+  {
+    "id": 10100,
     "dateISO": "1803-03-23",
     "story": "The Géographe and the Casuarina leave Shark Bay and begin their survey of the coast from North-West Cape to the Bonaparte Archipelago",
     "histoire": "Le Géographe et le Casuarina quittent Shark Bay et commencent leur relevé de la côte depuis le cap Nord-Ouest jusqu'à l'archipel Bonaparte.",
@@ -1485,7 +1515,7 @@
     "interpolation": false
   },
   {
-    "id": 10000,
+    "id": 10200,
     "dateISO": "1803-03-31",
     "story": "Matthew Flinders in the Investigator anchors in Kupang Bay, Timor, after his survey of the Gulf of Carpentaria",
     "histoire": "Matthew Flinders, à bord de l'Investigator, jette l'ancre dans la baie de Kupang, à Timor, après son exploration du golfe de Carpentarie.",
@@ -1500,7 +1530,7 @@
     "interpolation": false
   },
   {
-    "id": 10100,
+    "id": 10300,
     "dateISO": "1803-04-08",
     "story": "Flinders leaves Timor and heads for Port Jackson",
     "histoire": "Flinders quitte le Timor et se dirige vers Port Jackson.",
@@ -1515,7 +1545,7 @@
     "interpolation": false
   },
   {
-    "id": 10200,
+    "id": 10400,
     "dateISO": "1803-04-25",
     "story": "Near Cassini Island, the French encounter some Malay fishermen on an expedition to fish for trepang (sea cucumbers)",
     "histoire": "Près de l'île Cassini, les Français rencontrent des pêcheurs malais partis pêcher le trépang (concombres de mer).",
@@ -1530,7 +1560,7 @@
     "interpolation": false
   },
   {
-    "id": 10300,
+    "id": 10500,
     "dateISO": "1803-04-29",
     "story": "Baudin breaks off his survey of the north-west coast of New Holland and heads for Timor; his health has seriously deteriorated",
     "histoire": "Baudin interrompt son exploration de la côte nord-ouest de la Nouvelle-Hollande et se dirige vers le Timor ; sa santé s'est gravement détériorée.",
@@ -1545,7 +1575,7 @@
     "interpolation": true
   },
   {
-    "id": 10400,
+    "id": 10600,
     "dateISO": "1803-05-06",
     "story": "The Géographe and the Casuarina arrive at Timor and anchor in Kupang Bay",
     "histoire": "Le Géographe et le Casuarina arrivent à Timor et jettent l'ancre dans la baie de Kupang.",
@@ -1560,7 +1590,37 @@
     "interpolation": false
   },
   {
-    "id": 10500,
+    "id": 10700,
+    "dateISO": "1803-05-28",
+    "story": "The Naturaliste sighted the coast of England and anchored in the roadstead of Spithead.",
+    "histoire": "Le Naturaliste aperçoit les côtes d’Angleterre et mouille dans la rade de Spithead.",
+    "geographe": false,
+    "naturaliste": true,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": 50.75,
+    "lon": -1.12,
+    "interpolation": false
+  },
+  {
+    "id": 10800,
+    "dateISO": "1803-05-29",
+    "story": "The Naturaliste anchored at Portsmouth. The French were required to wait for their passports to be examined by Admiral Gardner.",
+    "histoire": "Le Naturaliste mouille à Portsmouth, où les Français doivent attendre que leurs passeports soient examinés par l’amiral Gardner.",
+    "geographe": false,
+    "naturaliste": true,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": 50.8,
+    "lon": -1.11,
+    "interpolation": false
+  },
+  {
+    "id": 10900,
     "dateISO": "1803-06-03",
     "story": "The Géographe and the Casuarina leave Timor to survey the north coast of New Holland, including the Gulf of Carpentaria",
     "histoire": "Le Géographe et le Casuarina quittent Timor pour explorer la côte nord de la Nouvelle-Hollande, y compris le golfe de Carpentarie.",
@@ -1575,12 +1635,12 @@
     "interpolation": false
   },
   {
-    "id": 10600,
+    "id": 11000,
     "dateISO": "1803-06-05",
     "story": "Bernier died of dysentery in the Timor Sea on the night of 5–6 June 1803, after Le Géographe had left Timor on the 3rd to survey the north coast of Australia towards the Torres Strait. To the general consternation, his body was “committed to the waves.”",
     "histoire": "Bernier mourut de dysenterie dans la mer de Timor dans la nuit du 5 au 6 juin 1803, après que Le Géographe eut quitté Timor le 3 pour explorer la côte nord de l'Australie en direction du détroit de Torres. À la consternation générale, son corps est \"abandonné aux flots.\"",
-    "geographe": false,
-    "naturaliste": true,
+    "geographe": true,
+    "naturaliste": false,
     "casuarina": false,
     "flinders": false,
     "latitudeSouthDegrees": "12° 35'",
@@ -1590,7 +1650,7 @@
     "interpolation": false
   },
   {
-    "id": 10700,
+    "id": 11100,
     "dateISO": "1803-06-07",
     "story": "The Naturaliste completes its return journey, arriving at Le Havre, having been briefly detained by the English in Portsmouth",
     "histoire": "Le Naturaliste achève son voyage de retour et arrive au Havre, après avoir été brièvement retenu par les Anglais à Portsmouth.",
@@ -1605,7 +1665,7 @@
     "interpolation": false
   },
   {
-    "id": 10800,
+    "id": 11200,
     "dateISO": "1803-06-09",
     "story": "Flinders arrives at Port Jackson, thereby completing his circumnavigation of New Holland",
     "histoire": "Flinders arrive à Port Jackson, achevant ainsi son tour de la Nouvelle-Hollande.",
@@ -1620,7 +1680,7 @@
     "interpolation": false
   },
   {
-    "id": 10900,
+    "id": 11300,
     "dateISO": "1803-07-07",
     "story": "Baudin breaks off his survey of the north coast of New Holland at a point just east of Melville Island and decides to head home, via the Ile de France (Mauritius)",
     "histoire": "Baudin interrompt son exploration de la côte nord de la Nouvelle-Hollande à un point situé juste à l'est de l'île Melville et décide de rentrer chez lui, en passant par l'île de France (Île Maurice).",
@@ -1635,7 +1695,7 @@
     "interpolation": false
   },
   {
-    "id": 11000,
+    "id": 11400,
     "dateISO": "1803-07-24",
     "story": "The Géographe and the Casuarina are separated during the night of the 24th-25th in rough seas and stormy weather",
     "histoire": "Le Géographe et le Casuarina se séparent dans la nuit du 24 au 25, en raison d'une mer agitée et de conditions météorologiques orageuses.",
@@ -1650,10 +1710,10 @@
     "interpolation": true
   },
   {
-    "id": 11100,
+    "id": 11500,
     "dateISO": "1803-08-07",
     "story": "The Géographe arrives at the Ile de France (Mauritius)",
-    "histoire": "The Géographe arrives at the Ile de France (Mauritius)",
+    "histoire": "Le Géographe arrive à l'Île de France (Île Maurice)",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1665,7 +1725,7 @@
     "interpolation": false
   },
   {
-    "id": 11200,
+    "id": 11600,
     "dateISO": "1803-08-10",
     "story": "Flinders leaves Port Jackson in the Porpoise, accompanied by the Cato and the Bridgewater, bound for England",
     "histoire": "Flinders quitte Port Jackson à bord du Porpoise, accompagné du Cato et du Bridgewater, à destination de l'Angleterre.",
@@ -1680,7 +1740,7 @@
     "interpolation": false
   },
   {
-    "id": 11300,
+    "id": 11700,
     "dateISO": "1803-08-12",
     "story": "The Casuarina arrives at the Ile de France (Mauritius)",
     "histoire": "Le Casuarina arrive à l'Île de France (Île Maurice)",
@@ -1695,10 +1755,10 @@
     "interpolation": false
   },
   {
-    "id": 11400,
+    "id": 11800,
     "dateISO": "1803-08-17",
     "story": "The Porpoise, carrying Matthew Flinders, and the Cato strike a coral reef north-east of Hervey Bay, now known as Wreck Reef; on the 26th, Flinders leaves for Port Jackson in a cutter to arrange a rescue",
-    "histoire": "Le Porpoise, avec Matthew Flinders à son bord, et le Cato heurtent un récif corallien au nord-est de la baie d'Hervey, aujourd'hui connu sous le nom de Wreck Reef ; le 26, Flinders part pour Port Jackson à bord d'un patrouilleur afin d'organiser un sauvetage.",
+    "histoire": "Le Porpoise, avec Matthew Flinders à son bord, et le Cato heurtent un récif corallien au nord-est de la baie d'Hervey, aujourd'hui connu sous le nom de Wreck Reef ; le 26, Flinders part pour Port Jackson à bord d'un cotre afin d'organiser un sauvetage.",
     "geographe": false,
     "naturaliste": false,
     "casuarina": false,
@@ -1710,7 +1770,7 @@
     "interpolation": false
   },
   {
-    "id": 11500,
+    "id": 11900,
     "dateISO": "1803-09-08",
     "story": "Flinders arrives in Port Jackson",
     "histoire": "Flinders arrive à Port Jackson",
@@ -1725,10 +1785,10 @@
     "interpolation": false
   },
   {
-    "id": 11600,
+    "id": 12000,
     "dateISO": "1803-09-16",
     "story": "Baudin finally succumbs to his illness and is buried next day at the Ile de France (Mauritius); Milius is subsequently given command of the Géographe for the remainder of the homeward journey",
-    "histoire": "Le Géographe et le Naturaliste jettent l'ancre à Port Nord-Ouest (aujourd'hui Port Louis) sur l'Île de France (Île Maurice).",
+    "histoire": "Baudin succombe à sa maladie et est enterré le lendemain à l'Île de France (Île Maurice) ; Milius reçoit ensuite le commandement du Géographe pour le reste du voyage de retour.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
@@ -1740,10 +1800,10 @@
     "interpolation": false
   },
   {
-    "id": 11700,
+    "id": 12100,
     "dateISO": "1803-09-21",
     "story": "Flinders leaves Port Jackson in command of the Cumberland, accompanied by the Rolla and the Francis, to rescue those stranded on Wreck Reef",
-    "histoire": "Flinders quitte Port Jackson à la tête du Cumberland, accompagné du Rolla et du Francis, pour secourir les personnes bloquées sur le récif de l'épave.",
+    "histoire": "Flinders quitte Port Jackson à la tête du Cumberland, accompagné du Rolla et du Francis, pour secourir les personnes bloquées sur Wreck Reef.",
     "geographe": false,
     "naturaliste": false,
     "casuarina": false,
@@ -1755,7 +1815,7 @@
     "interpolation": false
   },
   {
-    "id": 11800,
+    "id": 12200,
     "dateISO": "1803-10-07",
     "story": "Flinders and his rescue party reach Wreck Reef; four days later, the Francis returns to Sydney, the Rolla leaves for Canton and the Cumberland, with Flinders still in command, sets sail for England",
     "histoire": "Flinders et son équipe de secours atteignent Wreck Reef ; quatre jours plus tard, le Francis retourne à Sydney, le Rolla part pour Canton et le Cumberland, toujours sous le commandement de Flinders, met le cap sur l'Angleterre.",
@@ -1770,10 +1830,10 @@
     "interpolation": false
   },
   {
-    "id": 11900,
+    "id": 12300,
     "dateISO": "1803-12-15",
     "story": "Flinders arrives at the Ile de France and anchors in the Baie du Cap",
-    "histoire": "Le Flinders arrive à l'Île de France et jette l'ancre dans la Baie du Cap",
+    "histoire": "Flinders arrive à l'Île de France et jette l'ancre dans la Baie du Cap",
     "geographe": false,
     "naturaliste": false,
     "casuarina": false,
@@ -1785,10 +1845,10 @@
     "interpolation": false
   },
   {
-    "id": 12000,
+    "id": 12400,
     "dateISO": "1803-12-16",
     "story": "The Géographe sets sail from Port Louis (Ile de France), leaving the Casuarina in the colony",
-    "histoire": "Le Géographe appareille de Port Louis (Île-de-France), laissant le Casuarina dans la colonie.",
+    "histoire": "Le Géographe appareille de Port Louis (Île de France), laissant le Casuarina dans la colonie.",
     "geographe": true,
     "naturaliste": false,
     "casuarina": true,
@@ -1800,10 +1860,10 @@
     "interpolation": false
   },
   {
-    "id": 12100,
+    "id": 12500,
     "dateISO": "1803-12-17",
     "story": "Flinders, aboard the Cumberland, was piloted from Baie du Cap to Port Louis for an interview with the Governor of Île de France, General Decaen. As his passport had been issued for the Investigator, and as war had once again been declared between France and England, Flinders was placed under arrest. He remained on the island until June 1810, during which time he worked on the charts and narrative of his voyage. Flinders’s landing at Île de France was not without a strategic dimension: as was customary for naval officers operating within an imperial context, he also sought to acquire information on the island, a territory of considerable strategic interest to British authorities.",
-    "histoire": "Flinders, à bord du Cumberland, fut conduit de Baie du Cap à Port-Louis pour un entretien avec le gouverneur d'Île-de-France, le général Decaen. Son passeport ayant été délivré pour l'Investigator et la guerre ayant été de nouveau déclarée entre la France et l'Angleterre, Flinders fut arrêté. Il demeura sur l'île jusqu'en juin 1810, période durant laquelle il travailla à la cartographie et au récit de son voyage. Le débarquement de Flinders en Île-de-France revêtait une dimension stratégique : comme il était d'usage pour les officiers de marine opérant dans un contexte impérial, il cherchait également à recueillir des informations sur l'île, territoire d'un intérêt stratégique considérable pour les autorités britanniques.",
+    "histoire": "Flinders, à bord du Cumberland, fut conduit de Baie du Cap à Port-Louis pour un entretien avec le gouverneur de l'Île de France, le général Decaen. Son passeport ayant été délivré pour l'Investigator et la guerre ayant été de nouveau déclarée entre la France et l'Angleterre, Flinders fut arrêté. Il demeura sur l'île jusqu'en juin 1810, période durant laquelle il travailla à la cartographie et au récit de son voyage. Le débarquement de Flinders à l'Île de France revêtait une dimension stratégique : comme il était d'usage pour les officiers de marine opérant dans un contexte impérial, il cherchait également à recueillir des informations sur l'île, territoire d'un intérêt stratégique considérable pour les autorités britanniques.",
     "geographe": false,
     "naturaliste": false,
     "casuarina": false,
@@ -1815,7 +1875,7 @@
     "interpolation": false
   },
   {
-    "id": 12200,
+    "id": 12600,
     "dateISO": "1804-01-03",
     "story": "The Géographe anchors in Table Bay at the Cape of Good Hope",
     "histoire": "Le Géographe jette l'ancre dans la baie de la Table, au cap de Bonne-Espérance.",
@@ -1830,7 +1890,7 @@
     "interpolation": false
   },
   {
-    "id": 12300,
+    "id": 12700,
     "dateISO": "1804-01-24",
     "story": "Departure of the Géographe from the Cape of Good Hope",
     "histoire": "Départ du Géographe du Cap de Bonne-Espérance",
@@ -1845,7 +1905,82 @@
     "interpolation": false
   },
   {
-    "id": 12400,
+    "id": 12800,
+    "dateISO": "1804-02-03",
+    "story": "The Géographe passed offshore of St Helena, to the south-east of the island.",
+    "histoire": "Le Géographe passe au large de l'île de Sainte-Hélène par sa partie sud-est",
+    "geographe": true,
+    "naturaliste": false,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": -16.08,
+    "lon": -5.57,
+    "interpolation": false
+  },
+  {
+    "id": 12900,
+    "dateISO": "1804-02-11",
+    "story": "The Géographe crossed the Equator.",
+    "histoire": "Le Géographe passe l'équateur",
+    "geographe": true,
+    "naturaliste": false,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": 0.0,
+    "lon": -15.11,
+    "interpolation": true
+  },
+  {
+    "id": 13000,
+    "dateISO": "1804-03-01",
+    "story": "The Géographe set a course to round the Cape Verde Islands, keeping twenty leagues to the west.",
+    "histoire": "Le Géographe fait route pour doubler les îles du Cap-Vert à vingt lieues dans l'ouest",
+    "geographe": true,
+    "naturaliste": false,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": 15.0,
+    "lon": -24.0,
+    "interpolation": false
+  },
+  {
+    "id": 13100,
+    "dateISO": "1804-03-21",
+    "story": "The French coast is sighted.",
+    "histoire": "Les côtes françaises sont aperçues",
+    "geographe": true,
+    "naturaliste": false,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": 46.85,
+    "lon": -3.15,
+    "interpolation": true
+  },
+  {
+    "id": 13200,
+    "dateISO": "1804-03-22",
+    "story": "As the wind was unfavourable for entering Nantes, Milius headed for Lorient.",
+    "histoire": "Le vent étant contraire pour entrer à Nantes, Milius se porte vers Lorient",
+    "geographe": true,
+    "naturaliste": false,
+    "casuarina": false,
+    "flinders": false,
+    "latitudeSouthDegrees": "",
+    "longitudeEastParisDegrees": "",
+    "lat": 47.35,
+    "lon": -3.25,
+    "interpolation": true
+  },
+  {
+    "id": 13300,
     "dateISO": "1804-03-24",
     "story": "The Géographe drops anchor in front of the Ile de Groix, a few kilometres off the coast of Lorient in Brittany; it anchors next day in the roadstead of Lorient",
     "histoire": "Le Géographe jette l'ancre devant l'île de Groix, à quelques kilomètres au large de Lorient en Bretagne ; il mouille le lendemain dans la rade de Lorient.",
@@ -1855,23 +1990,23 @@
     "flinders": false,
     "latitudeSouthDegrees": "",
     "longitudeEastParisDegrees": "",
-    "lat": 47.6369933,
-    "lon": -3.4597989,
+    "lat": 47.66,
+    "lon": -3.41,
     "interpolation": false
   },
   {
-    "id": 12500,
+    "id": 13400,
     "dateISO": "1804-03-25",
-    "story": "The Géographe anchors next day in the roadstead of Lorient",
-    "histoire": "Le Géographe jette l'ancre le lendemain dans la rade de Lorient.",
+    "story": "The Géographe dropped anchor the following day in the roadstead of Lorient.\nMilius wrote: “I had the good fortune to arrive at Lorient without having lost a single one of my animals. The entire crew enjoyed the best of health; I alone was unwell on board.”",
+    "histoire": "Le Géographe jette l'ancre le lendemain dans la rade de Lorient.\nMilius écrit: \"j'eus le bonheur d'arriver à Lorient sans avoir perdu aucun de mes animaux. Tout l'équipage jouissait de la meilleure santé. J'étais le seul malade à bord\".",
     "geographe": true,
     "naturaliste": false,
     "casuarina": false,
     "flinders": false,
     "latitudeSouthDegrees": "",
     "longitudeEastParisDegrees": "",
-    "lat": 47.7349705,
-    "lon": -3.3201919,
+    "lat": 47.715,
+    "lon": -3.36,
     "interpolation": false
   }
 ]

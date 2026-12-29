@@ -17,7 +17,7 @@ test('dataset integrity invariants are preserved', () => {
   assert.equal(summary.toponyms, TOPONYMS.length);
   assert.ok(summary.toponyms >= 1000, 'the three corpora must all be loaded');
   assert.deepEqual(summary.expeditions, ['Baudin', 'Entrecasteaux', 'Flinders']);
-  assert.equal(summary.timelineEvents, 125);
+  assert.equal(summary.timelineEvents, 134);
   assert.equal(summary.invariants.uniqueCodes, TOPONYMS.length);
   assert.equal(summary.invariants.missingCodes, 0);
   assert.equal(
