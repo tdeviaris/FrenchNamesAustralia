@@ -29,6 +29,7 @@ La base de connaissance de l’assistant est fabriquée par `rag/` (voir `rag/RE
 - `convert_docs_to_html.sh` : convertit les documents de `Source_documents/` en pages HTML dans `details/` (LibreOffice requis) + post-traitement.
 - `postprocess_html.py` : post-traitement des HTML générés (nettoyage, favicon, etc.).
 - `format_html.py` : utilitaire de formatage / normalisation HTML.
+- `catalogue_images.py` : construit `mcp/images_catalogue.json`, le catalogue d'images du serveur MCP (`--credits` relit auteurs et licences sur Wikimedia Commons, `--vignettes` refait les vignettes de l'atlas). Voir `docs/MCP.md`.
 
 ## Navigation / pages
 

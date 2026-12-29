@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Illustrations</title>
+<style>
+  :root { --haut: 0px; --droite: 0px; --bas: 0px; --gauche: 0px; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; cursor: pointer; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid #0056b3; outline-offset: 2px; }
+
+  .etat { margin: 0; padding: 28px 16px; text-align: center; }
+
+  .galerie { padding: 12px; }
+  .galerie ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 12px; margin: 0; padding: 0; list-style: none; }
+  .vignette { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+  .vignette img, .vignette .vide { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; border-radius: 6px; background: rgb(128 128 128 / .18); }
+  .vignette:hover img { opacity: .85; }
+  .vignette strong, .vignette span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .vignette strong { margin-top: 6px; font-weight: 600; line-height: 1.3; }
+  .vignette span { font-size: 12px; opacity: .75; }
+  .vignette[aria-current] :is(img, .vide) { outline: 3px solid #0056b3; outline-offset: 2px; }
+  .loupe { grid-column: 1 / -1; }
+  .suite { margin: 12px 0 0; font-size: 13px; opacity: .8; }
+
+  .planche { display: flex; flex-direction: column; margin: 0; }
+  .loupe .planche { overflow: hidden; border: 1px solid rgb(128 128 128 / .4); border-radius: 8px; }
+  .scene { position: relative; height: 460px; background: #ece8dc; color: #222; }
+  .scene img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 10px; object-fit: contain; }
+  .scene .attente { filter: blur(6px); opacity: .6; }
+  .message { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 5px 14px; border-radius: 14px; background: rgb(255 255 255 / .92); font-size: 13px; text-align: center; }
+  .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: calc(8px + var(--haut)) calc(10px + var(--droite)) 8px calc(10px + var(--gauche)); }
+  .barre button { min-height: 44px; min-width: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: #1f1f1f; color: #fff; font-weight: 600; }
+  .barre button:hover { background: #0056b3; }
+  .barre .rang { margin-right: auto; font-size: 13px; opacity: .8; }
+  figcaption { padding: 10px 14px calc(12px + var(--bas)); font-size: 13px; }
+  figcaption p { margin: 0; overflow-wrap: anywhere; }
+  figcaption .titre { font-size: 15px; font-weight: 600; }
+  figcaption .liens { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; }
+
+  .plein-ecran .planche { position: fixed; inset: 0; z-index: 1; border: 0; border-radius: 0; background: Canvas; }
+  .plein-ecran .scene { flex: 1; height: auto; min-height: 0; }
+  .plein-ecran .galerie { padding: calc(12px + var(--haut)) calc(12px + var(--droite)) calc(12px + var(--bas)) calc(12px + var(--gauche)); }
+  @media (max-width: 480px) {
+    .galerie ul { grid-template-columns: repeat(2, 1fr); }
+    .scene { height: 380px; }
+    .barre { flex-wrap: nowrap; gap: 6px; }
+    .barre button { padding: 8px 11px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<p class="etat" id="etat" role="status"></p>
+
+<section class="galerie" id="galerie" hidden>
+  <ul id="liste"></ul>
+  <p class="suite" id="suite" hidden></p>
+</section>
+
+<figure class="planche" id="planche" hidden>
+  <div class="barre">
+    <button type="button" id="precedente">←</button>
+    <button type="button" id="suivante">→</button>
+    <span class="rang" id="rang"></span>
+    <button type="button" id="agrandir" hidden></button>
+    <button type="button" id="fermer"></button>
+  </div>
+  <div class="scene" id="scene"><p class="message" id="message" role="status" hidden></p></div>
+  <figcaption>
+    <p class="titre" id="titre"></p>
+    <p id="sous-titre"></p>
+    <p id="credit"></p>
+    <p class="liens" id="liens"></p>
+  </figcaption>
+</figure>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const TEXTES = {
+    fr: {
+      attente: 'Recherche des images…', vide: 'Aucune image ne correspond à cette demande.', rien: 'Les images n’ont pas pu être reçues ici.',
+      site: 'Voir la page des illustrations', fermer: 'Fermer', precedente: 'Image précédente', suivante: 'Image suivante',
+      agrandir: 'Agrandir', reduire: 'Réduire', chargement: 'Chargement de l’image…', echec: 'L’image entière n’a pas pu se charger.',
+      atlas: 'Ouvrir dans l’atlas', carte: 'Voir sur la carte', source: 'Source', licence: 'Licence',
+      suite: (vues, total) => `${vues} images sur ${total}. Demandez la suite dans la conversation.`,
+    },
+    en: {
+      attente: 'Looking for images…', vide: 'No image matches this request.', rien: 'The images could not be received here.',
+      site: 'See the illustrations page', fermer: 'Close', precedente: 'Previous image', suivante: 'Next image',
+      agrandir: 'Enlarge', reduire: 'Reduce', chargement: 'Loading the image…', echec: 'The full image could not be loaded.',
+      atlas: 'Open in the atlas', carte: 'See on the map', source: 'Source', licence: 'Licence',
+      suite: (vues, total) => `${vues} images out of ${total}. Ask for more in the conversation.`,
+    },
+  };
+
+  let langue = navigator.language.startsWith('fr') ? 'fr' : 'en';
+  let app = null;
+  let reponse = null;
+  let courante = null;
+  let pleinEcran = false;
+  let peutAgrandir = false;
+  const dit = (cle) => TEXTES[langue][cle];
+
+  const lien = (texte, adresse) => {
+    const a = document.createElement('a');
+    a.textContent = texte;
+    a.href = adresse;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.addEventListener('click', (clic) => {
+      if (!app) return;
+      clic.preventDefault();
+      app.openLink({ url: a.href });
+    });
+    return a;
+  };
+
+  const annonce = (texte, avecLien) => {
+    $('etat').hidden = !texte;
+    $('etat').replaceChildren(texte ?? '');
+    if (avecLien) $('etat').append(' ', lien(dit('site'), '__PAGE_URL__'));
+  };
+
+  const accorde = () => {
+    document.documentElement.lang = langue;
+    document.body.classList.toggle('plein-ecran', pleinEcran);
+    $('agrandir').hidden = !pleinEcran && !peutAgrandir;
+    $('agrandir').textContent = dit(pleinEcran ? 'reduire' : 'agrandir');
+    $('fermer').textContent = dit('fermer');
+    for (const nom of ['precedente', 'suivante']) $(nom).setAttribute('aria-label', dit(nom));
+  };
+
+  const vignette = (image, rang) => {
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'vignette';
+    const img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    // Sans vignette, un cadre gris plutôt que l'icône d'image cassée.
+    img.addEventListener('error', () => {
+      const vide = document.createElement('i');
+      vide.className = 'vide';
+      img.replaceWith(vide);
+    });
+    img.src = image.thumbnailUrl;
+    const titre = document.createElement('strong');
+    titre.textContent = image.title;
+    const sousTitre = document.createElement('span');
+    sousTitre.textContent = image.subtitle;
+    bouton.append(img, titre, sousTitre);
+    bouton.addEventListener('click', () => ouvre(rang));
+    const ligne = document.createElement('li');
+    ligne.append(bouton);
+    return ligne;
+  };
+
+  // La planche entière vient d'Internet Archive en quelques secondes : la
+  // vignette, déjà là, tient la place en attendant.
+  const charge = (image) => {
+    const attente = document.createElement('img');
+    attente.className = 'attente';
+    attente.alt = '';
+    attente.addEventListener('error', () => attente.remove());
+    attente.src = image.thumbnailUrl;
+    const entiere = document.createElement('img');
+    entiere.alt = `${image.title}. ${image.subtitle}`;
+    $('message').textContent = dit('chargement');
+    $('message').hidden = false;
+    entiere.addEventListener('load', () => { attente.remove(); if (entiere.isConnected) $('message').hidden = true; });
+    entiere.addEventListener('error', () => {
+      if (!entiere.isConnected) return;
+      entiere.remove();
+      attente.className = '';
+      attente.alt = entiere.alt;
+      $('message').textContent = dit('echec');
+    });
+    $('scene').querySelectorAll('img').forEach((ancienne) => ancienne.remove());
+    $('scene').prepend(attente, entiere);
+    entiere.src = image.imageUrl;
+  };
+
+  const boutons = () => [...$('liste').querySelectorAll('.vignette')];
+
+  // L'image s'ouvre sous la rangée choisie : la conversation ne saute pas, même
+  // quand la galerie est longue.
+  const loupe = document.createElement('li');
+  loupe.className = 'loupe';
+  let choisie = null;
+  const place = () => {
+    if (!choisie) return;
+    loupe.remove();
+    const rangee = boutons().filter((bouton) => bouton.offsetTop === choisie.offsetTop);
+    rangee.at(-1).parentElement.after(loupe);
+  };
+  let largeur = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === largeur || pleinEcran) return;
+    largeur = innerWidth;
+    place();
+  });
+
+  const ouvre = (rang) => {
+    choisie = boutons()[rang];
+    loupe.append($('planche'));
+    place();
+    montre(rang);
+    $('suivante').focus({ preventScroll: true });
+  };
+
+  const montre = (rang) => {
+    const { items } = reponse;
+    courante = (rang + items.length) % items.length;
+    const image = items[courante];
+    const seule = items.length === 1;
+    $('fermer').hidden = $('precedente').hidden = $('suivante').hidden = seule;
+    $('rang').textContent = seule ? '' : `${courante + 1} / ${items.length}`;
+    $('titre').textContent = image.title;
+    $('sous-titre').textContent = image.subtitle;
+    $('credit').textContent = image.credit;
+    $('liens').replaceChildren(
+      lien(dit(image.collection === 'atlas' ? 'atlas' : 'carte'), image.pageUrl),
+      lien(dit('source'), image.sourceUrl),
+      ...(image.licenceUrl ? [lien(dit('licence'), image.licenceUrl)] : []),
+    );
+    boutons().forEach((bouton, i) => bouton.toggleAttribute('aria-current', !seule && i === courante));
+    charge(image);
+    $('planche').hidden = false;
+  };
+
+  const ferme = () => {
+    const rang = courante;
+    courante = choisie = null;
+    $('planche').hidden = true;
+    document.body.append($('planche'));
+    loupe.remove();
+    if (pleinEcran) changeMode('inline');
+    const vignettes = boutons();
+    vignettes.forEach((bouton) => bouton.removeAttribute('aria-current'));
+    vignettes[rang]?.focus();
+  };
+
+  const changeMode = async (voulu) => {
+    const { mode } = await app.requestDisplayMode({ mode: voulu });
+    pleinEcran = mode === 'fullscreen';
+    accorde();
+  };
+
+  const recoit = (recue) => {
+    reponse = recue;
+    if (TEXTES[recue.language]) langue = recue.language;
+    accorde();
+    const { items, total } = recue;
+    annonce(items.length ? null : dit('vide'), !items.length);
+    document.body.append($('planche'));
+    choisie = null;
+    $('liste').replaceChildren(...items.map(vignette));
+    $('suite').hidden = items.length >= total;
+    $('suite').textContent = dit('suite')(items.length, total);
+    $('planche').hidden = true;
+    $('galerie').hidden = items.length < 2;
+    if (items.length === 1) montre(0);
+  };
+
+  $('fermer').addEventListener('click', ferme);
+  $('precedente').addEventListener('click', () => montre(courante - 1));
+  $('suivante').addEventListener('click', () => montre(courante + 1));
+  document.addEventListener('keydown', ({ key }) => {
+    if (courante === null || reponse.items.length === 1) return;
+    if (key === 'ArrowLeft') montre(courante - 1);
+    if (key === 'ArrowRight') montre(courante + 1);
+    if (key === 'Escape' && !pleinEcran) ferme();
+  });
+
+  accorde();
+  annonce(dit('attente'));
+  // Certains clients affichent la vue sans lui remettre la réponse.
+  const sansReponse = setTimeout(() => annonce(dit('rien'), true), 20000);
+
+  // Le dialogue avec le client : réponse de l'outil, langue, thème, plein écran.
+  const relie = async () => {
+    const { App, applyDocumentTheme } = await import('__CLIENT_URL__');
+    app = new App(
+      { name: 'French Names Australia, images', version: '1.0.0' },
+      { availableDisplayModes: ['inline', 'fullscreen'] },
+    );
+
+    const suitClient = (contexte = {}) => {
+      if (contexte.theme) applyDocumentTheme(contexte.theme);
+      if (contexte.availableDisplayModes) peutAgrandir = contexte.availableDisplayModes.includes('fullscreen');
+      if (contexte.displayMode) pleinEcran = contexte.displayMode === 'fullscreen';
+      const marges = contexte.safeAreaInsets;
+      if (marges) {
+        const racine = document.documentElement.style;
+        racine.setProperty('--haut', `${marges.top}px`);
+        racine.setProperty('--droite', `${marges.right}px`);
+        racine.setProperty('--bas', `${marges.bottom}px`);
+        racine.setProperty('--gauche', `${marges.left}px`);
+      }
+      accorde();
+    };
+
+    app.ontoolresult = ({ content, isError }) => {
+      clearTimeout(sansReponse);
+      const texte = content?.find((bloc) => bloc.type === 'text')?.text;
+      try {
+        if (isError) throw new Error(texte);
+        recoit(JSON.parse(texte));
+      } catch (erreur) {
+        console.error('Réponse illisible :', erreur);
+        annonce(dit('rien'), true);
+      }
+    };
+    app.onhostcontextchanged = suitClient;
+
+    $('agrandir').addEventListener('click', () => changeMode(pleinEcran ? 'inline' : 'fullscreen'));
+
+    await app.connect();
+    const contexte = app.getHostContext();
+    if (!reponse && contexte?.locale) {
+      langue = contexte.locale.startsWith('fr') ? 'fr' : 'en';
+      annonce(dit('attente'));
+    }
+    suitClient(contexte);
+  };
+
+  relie().catch((erreur) => {
+    clearTimeout(sansReponse);
+    console.error('Liaison avec le client MCP impossible :', erreur);
+    annonce(dit('rien'), true);
+  });
+</script>
+</body>
+</html>

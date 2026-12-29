@@ -360,3 +360,33 @@ export const ShowShip3dSchema = {
     .optional()
     .describe("Language of the user's question, 'fr' or 'en': the view and its caption use it. Defaults to 'fr'."),
 };
+
+export const ShowImagesSchema = z
+  .object({
+    query: z
+      .string()
+      .max(200)
+      .optional()
+      .describe(
+        'A few words on the subject, in French or English: an animal, a person, a place, an object, a painter. Every word must match, so keep it short: "ornithorynque", "Sydney", "portrait femme".',
+      ),
+    collection: z
+      .enum(['atlas', 'place_photos', 'place_artworks'])
+      .optional()
+      .describe(
+        '"atlas": the 40 plates by Lesueur and Petit. "place_photos": photographs and satellite views attached to toponym records. "place_artworks": portraits, paintings, engravings and maps attached to them. Omit for all.',
+      ),
+    plates: z
+      .array(z.string().regex(/^[IVXLivxl]{1,7}$/))
+      .max(40)
+      .optional()
+      .describe('Atlas plate numbers in Roman numerals, II to XLI, for example ["XXXIV"].'),
+    codes: z.array(z.string().max(20)).max(40).optional().describe('Toponym codes, for example ["Baudin020"]: the images of those records.'),
+    language: z
+      .enum(['fr', 'en'])
+      .optional()
+      .describe("Language of the user's question, 'fr' or 'en': titles, credits and the gallery use it."),
+    limit: z.number().int().min(1).max(40).default(12),
+    offset: z.number().int().min(0).default(0).describe('Pass nextOffset from the previous answer to see the following images.'),
+  })
+  .strict();

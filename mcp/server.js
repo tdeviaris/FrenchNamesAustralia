@@ -2,6 +2,7 @@ import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mc
 
 import { normalizeText, TOPONYMS } from './data-store.js';
 import { DOCUMENTS_SUMMARY, searchDocuments } from './documents.js';
+import { fallbackPictures, IMAGES_VIEW_MIME_TYPE, IMAGES_VIEW_URI, imagesView, searchImages } from './images.js';
 import { SHIP_PICTURE, SHIP_VIEW_MIME_TYPE, SHIP_VIEW_URI, shipAnswer, shipView } from './navire3d.js';
 import {
   AnalyzeToponymsSchema,
@@ -15,6 +16,7 @@ import {
   SearchRoutePositionsSchema,
   SearchTimelineSchema,
   SearchToponymsSchema,
+  ShowImagesSchema,
   ShowShip3dSchema,
 } from './schemas.js';
 import {
@@ -101,7 +103,8 @@ export function createFrenchNamesMcpServer() {
         'located: false and are excluded from geographic filters. Always pass language: "fr" or "en", ' +
         'matching the language of the user\'s question, so that narratives come back in that language only. ' +
         'Lists carry short excerpts; call get_toponym for the full text of a record. ' +
-        'show_ship_3d displays the 3D model of Le Géographe in the conversation.',
+        'show_images displays the plates of the atlas by Lesueur and Petit, and the images of the toponym records, ' +
+        'as a gallery in the conversation. show_ship_3d displays the 3D model of Le Géographe there.',
     },
   );
 
@@ -284,6 +287,34 @@ export function createFrenchNamesMcpServer() {
       mimeType: SHIP_VIEW_MIME_TYPE,
     },
     async () => ({ contents: [shipView()] }),
+  );
+
+  server.registerTool(
+    'show_images',
+    {
+      title: 'Show illustrations and photographs',
+      description:
+        'Find images and display them as a gallery in the conversation: the 40 plates of the atlas of the Baudin expedition by Lesueur and Petit (animals, portraits of Aboriginal people, views of Sydney and Timor, coastal profiles, objects), and the photographs, portraits and paintings attached to toponym records. Use this whenever the user asks to see an illustration, drawing, engraving, portrait or photograph. Clients that support MCP Apps show the gallery, where the user can enlarge each image; anywhere else, give the user the titles with pageUrl. Always keep the credit of an image you mention. partialMatch: true means that no image matched every word. notFound lists plates or codes without an image whose source is verified. These are not all the works by Lesueur: his drawings kept in Le Havre are not included.',
+      inputSchema: ShowImagesSchema,
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: { ui: { resourceUri: IMAGES_VIEW_URI }, 'ui/resourceUri': IMAGES_VIEW_URI },
+    },
+    async (input) => {
+      const answer = searchImages(withLanguage(input));
+      const { content } = result(answer);
+      return { content: [...content, ...(await fallbackPictures(answer, content[0].text.length))] };
+    },
+  );
+
+  server.registerResource(
+    'images-view',
+    IMAGES_VIEW_URI,
+    {
+      title: 'Illustrations and photographs',
+      description: 'Gallery rendered by show_images in clients that support MCP Apps.',
+      mimeType: IMAGES_VIEW_MIME_TYPE,
+    },
+    async () => ({ contents: [imagesView()] }),
   );
 
   server.registerResource(

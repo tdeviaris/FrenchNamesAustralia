@@ -16,7 +16,8 @@ The server exposes:
 - complete French and English characteristics and history;
 - 343 French translations of Flinders quotations and 143 Hakluyt attributions;
 - structured, exhaustive statistics over the matching corpus;
-- the 3D model of Le Géographe, displayed in the conversation by clients that support MCP Apps.
+- the 40 plates of the atlas by Lesueur and Petit, and 333 images of the toponym records, displayed as a gallery in the conversation by clients that support MCP Apps;
+- the 3D model of Le Géographe, displayed the same way.
 
 The JSON and GeoJSON files in `data/` remain the sources of truth. The MCP server does not call an LLM and does not modify the datasets. One tool, `search_documents`, queries OpenAI's vector store search; every other tool answers from the repository alone.
 
@@ -56,6 +57,7 @@ The endpoint uses stateless Streamable HTTP with JSON responses. Since it is alr
 | `search_timeline` | Search Baudin timeline events by text, date, vessel, and interpolation status. |
 | `list_remarkable_dates` | List the milestone dates of the three expeditions, in French and English. |
 | `get_dataset_summary` | Inspect corpus size, sources, coordinate and date bounds, and integrity invariants. |
+| `show_images` | Find illustrations and photographs, and display them as a gallery; elsewhere, return titles, credits, links, and up to three pictures. |
 | `show_ship_3d` | Display the interactive 3D model of Le Géographe; elsewhere, return a description, links, and a picture. |
 
 Detailed result lists are paginated. Pagination never limits `analyze_toponyms`, `get_route_summary`, or `get_journal_day`: they always use every matching record and return `truncated: false`.
@@ -71,6 +73,20 @@ Detailed result lists are paginated. Pagination never limits `analyze_toponyms`,
 - `lib/ext-apps/app-with-deps.js` is the browser client of `@modelcontextprotocol/ext-apps` 1.7.5, copied unchanged. The 2.x line needs version 2 of the MCP SDK.
 - The browser console reports a blocked WebAssembly module. It is an optional decoder of the viewer, which this model does not use.
 - `FNA_SITE_URL` points the view at another copy of the website, for tests only: `FNA_SITE_URL=http://localhost:3000 npm run mcp:dev`. That copy must send `Access-Control-Allow-Origin`.
+
+### Images
+
+`show_images` works the same way, with the view `mcp/images.html` and the address `IMAGES_VIEW_URI`: raise its number after changing the view in production.
+
+- `mcp/images_catalogue.json` lists the images. `scripts/catalogue_images.py` builds it; run it again after changing the images or the sources of the records.
+- An image is listed only when its source is known and its licence verified. The script names the ones it leaves out. Authors and licences come from Wikimedia Commons and are kept in `data/img_credits.json`; `--credits` reads them again.
+- Whole plates come from the Internet Archive scan that `Viewer.html` also uses, so its address is in the content security policy. They take 1 to 15 seconds; the gallery shows the thumbnail meanwhile, and keeps it if the scan does not answer.
+- Thumbnails of the plates are in `img/atlas/vignettes/`. `--vignettes` rebuilds them from `illustrations/`, which is not in the repository. Plates III to VII have no local copy: their thumbnails come from Internet Archive.
+- Answers stay under 120,000 characters, pictures included; a test checks it. Above about 150,000, Claude no longer passes the answer to the view.
+
+### Clients that display the views
+
+Observed on 29 December 2026 with `show_ship_3d`: Codex displays the view. The ChatGPT chat calls the tool but never asks for the view, and falls back to the links and the picture. Claude has not been tried.
 
 ### Route qualifiers
 
