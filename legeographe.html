@@ -201,7 +201,7 @@
                         <source srcset="img/legeographe_vues_fr.avif" type="image/avif">
                         <img src="img/legeographe_vues_fr.jpg" width="2120" height="2446" alt="Vue de dessus et profil du Géographe, avec ses trois pavillons et trois sabords ouverts par bord" loading="lazy" decoding="async">
                     </picture>
-                    <figcaption><strong>Vue de dessus et profil du <em>Géographe</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette des Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), les dimensions relevées par Baudin et le journal de Gicquel. Les six canons sont dans la batterie, sous le pont supérieur : vus de dessus, seuls dépassent les mantelets rouges de leurs sabords. Pavillons d’après l’aquarelle du journal de Baudin (Archives nationales, MAR/5JJ/35) et, pour les couleurs, la maquette du musée Ernest-Cognacq (Saint-Martin-de-Ré). Arc du haut de la poupe d’après la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX).</figcaption>
+                    <figcaption><strong>Vue de dessus et profil du <em>Géographe</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette des Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), les dimensions relevées par Baudin et le journal de Gicquel. Les six canons sont dans la batterie, sous le pont supérieur : vus de dessus, seuls dépassent les mantelets rouges de leurs sabords. Pavillons d’après l’aquarelle du journal de Baudin (Archives nationales, MAR/5JJ/35) et, pour les couleurs, la maquette du musée Ernest-Cognacq (Saint-Martin-de-Ré). Arc du haut de la poupe d’après la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX). Dans la vue 3D, la corvette est sous voiles : huniers, focs et voile d’étai d’après l’aquarelle de Baudin ; basses voiles, perroquets et brigantine d’après l’aquarelle semblable du <em>Naturaliste</em> ; perruche, clin-foc et autres voiles d’étai restitués d’après la liste des vergues de Baudin et les journaux de bord.</figcaption>
                 </figure>
                 <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Géographe</em> en 3D</span></button>
             </div>
@@ -270,7 +270,7 @@
                         <source srcset="img/legeographe_vues_en.avif" type="image/avif">
                         <img src="img/legeographe_vues_en.jpg" width="2120" height="2446" alt="Top view and side profile of Le Géographe, with her three flags and three open gun ports on each side" loading="lazy" decoding="async">
                     </picture>
-                    <figcaption><strong>Top view and side profile of <em>Le Géographe</em> during the expedition.</strong> 3D reconstruction based on the model made by the Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), the dimensions recorded by Baudin and Gicquel’s journal. The six guns stand on the gun deck, below the upper deck: from above, only the red lids of their ports can be seen projecting. Flags after the watercolour in Baudin’s journal (Archives nationales, MAR/5JJ/35) and, for their colours, the model in the Musée Ernest-Cognacq (Saint-Martin-de-Ré). Arched top of the stern after the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX).</figcaption>
+                    <figcaption><strong>Top view and side profile of <em>Le Géographe</em> during the expedition.</strong> 3D reconstruction based on the model made by the Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), the dimensions recorded by Baudin and Gicquel’s journal. The six guns stand on the gun deck, below the upper deck: from above, only the red lids of their ports can be seen projecting. Flags after the watercolour in Baudin’s journal (Archives nationales, MAR/5JJ/35) and, for their colours, the model in the Musée Ernest-Cognacq (Saint-Martin-de-Ré). Arched top of the stern after the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX). In the 3D view the corvette is under sail: topsails, jibs and staysail after Baudin’s watercolour; courses, topgallants and spanker after the matching watercolour of <em>Le Naturaliste</em>; mizzen topgallant, flying jib and other staysails reconstructed from Baudin’s list of yards and the ships’ journals.</figcaption>
                 </figure>
                 <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Géographe</em> in 3D</span></button>
             </div>
@@ -352,10 +352,10 @@
             }
         })();
 
-        // Vue 3D : la visionneuse et le modèle (environ 6 Mo) ne sont chargés qu'à la première ouverture.
+        // Vue 3D : la visionneuse et le modèle (environ 8 Mo) ne sont chargés qu'à la première ouverture.
         (function () {
             const VISIONNEUSE = 'lib/model-viewer/model-viewer.min.js?v=4.4.0';
-            const MODELE = 'img/legeographe.glb?v=20261228c';
+            const MODELE = 'img/legeographe.glb?v=20261229';
             const fenetre = document.getElementById('vue-3d');
             const scene = document.getElementById('vue-3d-scene');
             const etat = document.getElementById('vue-3d-etat');
@@ -378,7 +378,7 @@
                 echec.hidden = true;
                 vue = document.createElement('model-viewer');
                 const reglages = {
-                    alt: document.documentElement.lang.startsWith('en') ? '3D model of the corvette Le Géographe' : 'Modèle 3D de la corvette Le Géographe',
+                    alt: document.documentElement.lang.startsWith('en') ? '3D model of the corvette Le Géographe under sail' : 'Modèle 3D de la corvette Le Géographe sous voiles',
                     'camera-controls': '',
                     'touch-action': 'none',
                     'interaction-prompt': 'none',
