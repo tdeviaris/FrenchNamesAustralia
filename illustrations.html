@@ -46,17 +46,24 @@
 
         .entry-demi-page .entry-thumb { width: 50%; }
 
-        .entry-grid-two {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-            align-items: start;
-        }
-        .entry-grid-two + .entry { margin-top: 40px; margin-bottom: 0; }
-        .entry-grid-two .entry {
-            margin-top: 0;
-            margin-bottom: 0;
-        }
+        /* L'atlas à la une */
+        .atlas-une { display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); margin-top: 24px; background: #0b0b0b; color: #ddd3ba; border-radius: 10px; overflow: hidden; }
+        .atlas-texte { align-self: center; padding: 28px 30px; line-height: 1.55; }
+        .atlas-texte p { margin: 0 0 22px; }
+        .atlas-texte .atlas-surtitre { margin: 0; color: #b9ae93; font-size: 0.95rem; }
+        .atlas-texte h2 { margin: 10px 0 14px; color: #efe6cf; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(1.8rem, 3.1vw, 2.35rem); line-height: 1.12; text-wrap: balance; }
+        .atlas-feuilleter { padding: 13px 20px; border: none; border-radius: 999px; background: #efe6cf; color: #1b1710; font: 400 1rem 'Lato', sans-serif; cursor: pointer; }
+        .atlas-feuilleter:hover { background: #fff; }
+        .atlas-image { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; overflow: hidden; }
+        .atlas-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s ease; }
+        .atlas-image:hover img { opacity: 0.85; }
+        .atlas-vedette { position: relative; min-height: 348px; }
+        .atlas-vedette img { position: absolute; inset: 0; }
+        .atlas-vignettes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+        .atlas-vignettes .atlas-image { aspect-ratio: 360 / 318; border-radius: 4px; }
+        .atlas-feuilleter:focus-visible,
+        .atlas-image:focus-visible { outline: 3px solid #FFD700; outline-offset: -3px; }
+        .atlas-image:focus-visible img { opacity: 0.85; }
 
         .illustrations-preview {
             margin-top: 18px;
@@ -87,11 +94,17 @@
             cursor: zoom-in;
         }
 
+        @media (max-width: 900px) {
+            .atlas-une { grid-template-columns: minmax(0, 1fr); }
+            .atlas-vedette { order: -1; min-height: 0; aspect-ratio: 1400 / 790; }
+            .atlas-texte { padding: 22px 20px; }
+        }
+
         @media (max-width: 768px) {
-            .entry-grid-two {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
+            /* Trois vignettes, puis quatre : aucune ne reste seule sur sa ligne. */
+            .atlas-vignettes { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .atlas-vignettes .atlas-image { grid-column: span 3; }
+            .atlas-vignettes .atlas-image:nth-child(-n+3) { grid-column: span 4; }
             .entry-thumb {
                 float: none;
                 width: min(320px, 100%);
@@ -169,6 +182,66 @@
         <section class="content-section">
             <h1>Illustrations <a href="resources.html"><img src="img/up-arrow.svg" alt="Back to Resources page"></a></h1>
 
+            <div class="atlas-une">
+                <div class="atlas-texte">
+                    <p class="atlas-surtitre">Baudin expedition, 1800–1804</p>
+                    <h2>Voyage of Discovery to the Southern Lands</h2>
+                    <p>Platypuses, emus, portraits of Aboriginal people, views of Sydney: all 40 plates of the atlas by Lesueur and Petit.</p>
+                    <button type="button" class="atlas-feuilleter js-voyage-link">Browse the 40 plates</button>
+                </div>
+                <button type="button" class="atlas-image atlas-vedette js-voyage-link" data-planche="XXXIV">
+                    <picture>
+                        <source srcset="img/atlas/planche-XXXIV.avif" type="image/avif">
+                        <img src="img/atlas/planche-XXXIV.jpg" alt="Open the atlas at this plate: platypuses" width="1400" height="790" decoding="async">
+                    </picture>
+                </button>
+                <div class="atlas-vignettes">
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XIX">
+                        <picture>
+                            <source srcset="img/atlas/planche-XIX.avif" type="image/avif">
+                            <img src="img/atlas/planche-XIX.jpg" alt="Open the atlas at this plate: Y-erran-gou-la-ga" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXXVI">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXXVI.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXXVI.jpg" alt="Open the atlas at this plate: emus" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXVI">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXVI.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXVI.jpg" alt="Open the atlas at this plate: Canda, a young Malay woman" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XVI">
+                        <picture>
+                            <source srcset="img/atlas/planche-XVI.avif" type="image/avif">
+                            <img src="img/atlas/planche-XVI.jpg" alt="Open the atlas at this plate: tombs on Maria Island" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXXVII">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXXVII.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXXVII.jpg" alt="Open the atlas at this plate: view of Sydney and the entrance to Port Jackson" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXIX">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXIX.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXIX.jpg" alt="Open the atlas at this plate: molluscs and zoophytes" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXVIII">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXVIII.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXVIII.jpg" alt="Open the atlas at this plate: wombats" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                </div>
+            </div>
+            <p class="entry-description"><span lang="fr">Voyage de découvertes aux terres australes : exécuté par ordre de Sa Majesté l'empereur et roi, sur les corvettes le Géographe, le Naturaliste, et la goëlette le Casuarina, pendant les années 1800, 1801, 1802, 1803 et 1804 ; Atlas par MM. Lesueur et Petit.</span><br>Source: <a href="https://gallica.bnf.fr/ark:/12148/btv1b2300134q.item" target="_blank" rel="noopener noreferrer">National Library of France</a>. The three portraits below also come from this work.</p>
+
             <div class="entry">
                 <p><button class="entry-link js-resource-video" type="button" data-video-src="https://by6u9km2u1is6znz.public.blob.vercel-storage.com/illustrations/illustrations.mp4">Examples of illustrations</button></p>
                 <p class="entry-description">Slideshow of selected project illustrations.</p>
@@ -191,31 +264,6 @@
                 </div>
             </div>
 
-            <div class="entry-grid-two">
-                <div class="entry has-thumb">
-                    <p><button class="entry-link js-voyage-link" type="button">Voyage of Discovery to the Southern Lands</button></p>
-                    <div class="entry-thumb">
-                        <button type="button" class="js-voyage-link" aria-label="Open Voyage of Discovery to the Southern Lands">
-                            <img src="img/voyage.jpg" alt="Voyage of Discovery to the Southern Lands (thumbnail)" loading="lazy" decoding="async">
-                        </button>
-                    </div>
-                    <p class="entry-description" style="margin-top: 28px;">Voyage de découvertes aux terres australes : exécuté par ordre de Sa Majesté l'empereur et roi, sur les corvettes le Géographe, le Naturaliste, et la goëlette le Casuarina, pendent les années 1800, 1801, 1802, 1803 et 1804; Atlas par MM.Lesueur et Petit.<br>Source: <a href="https://gallica.bnf.fr/ark:/12148/btv1b2300134q.item" target="_blank" rel="noopener noreferrer">National Library of France</a><br><br>The illustrations presented above come from this work, which can be consulted <button type="button" class="js-voyage-link" style="background:none;border:none;padding:0;color:#0056b3;text-decoration:underline;cursor:pointer;font:inherit;">here</button> in full.</p>
-                </div>
-
-                <div class="entry has-thumb">
-                    <p><button class="entry-link js-resource-video" type="button" data-video-src="img/Topo1.mp4">Example of coastal profile sketches</button></p>
-                    <div class="entry-thumb">
-                        <button type="button" class="js-resource-video" data-video-src="img/Topo1.mp4" aria-label="Play the coastal profile sketches video">
-                            <picture>
-                                <source srcset="img/Croquis_cote.avif" type="image/avif">
-                                <img src="img/Croquis_cote.jpg" alt="Coastal profile sketches (thumbnail)" loading="lazy" decoding="async">
-                            </picture>
-                        </button>
-                    </div>
-                    <p class="entry-description" style="margin-top: 28px;">Views of different parts of Anthony Van Diemen's Land<br>Beautemps-Beaupré, C. F &amp; Collin, E &amp; Beautemps-Beaupré, C. F &amp; France.<br>Ministry of the Navy and Colonies. (1807).<br>Source: <a href="https://nla.gov.au/nla.obj-230811126/view" target="_blank" rel="noopener noreferrer">National Library of Australia</a></p>
-                </div>
-            </div>
-
             <div class="entry has-thumb entry-demi-page">
                 <p><button class="entry-link js-image-plein-ecran" type="button" data-image-src="img/corroboree-port-jackson.jpg">A corroboree at Port Jackson</button></p>
                 <div class="entry-thumb">
@@ -229,12 +277,85 @@
                 <p class="entry-description" style="margin-top: 28px;">Night dance (<em>corroboree</em>) by firelight, in a forest clearing. Six men dance side by side, arms outstretched, while seated onlookers in the foreground beat time with clapsticks. The scene was probably drawn during the Baudin expedition’s stay at Port Jackson (Sydney), from June to November 1802.</p>
                 <p class="entry-description">Charles-Alexandre Lesueur. Charcoal and ink, 14 × 22 cm.<br>Source: <a href="https://museum-lehavre.fr/collections-et-ressources/arts-graphiques-et-lesueur/larrivee-en-australie-nouvelle-hollande-30-mai" target="_blank" rel="noopener noreferrer">Muséum d’histoire naturelle du Havre</a>, inv. 16 008.</p>
             </div>
+
+            <div class="entry has-thumb">
+                <p><button class="entry-link js-resource-video" type="button" data-video-src="img/Topo1.mp4">Example of coastal profile sketches</button></p>
+                <div class="entry-thumb">
+                    <button type="button" class="js-resource-video" data-video-src="img/Topo1.mp4" aria-label="Play the coastal profile sketches video">
+                        <picture>
+                            <source srcset="img/Croquis_cote.avif" type="image/avif">
+                            <img src="img/Croquis_cote.jpg" alt="Coastal profile sketches (thumbnail)" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                </div>
+                <p class="entry-description" style="margin-top: 28px;">Views of different parts of Anthony Van Diemen's Land<br>Beautemps-Beaupré, C. F &amp; Collin, E &amp; Beautemps-Beaupré, C. F &amp; France.<br>Ministry of the Navy and Colonies. (1807).<br>Source: <a href="https://nla.gov.au/nla.obj-230811126/view" target="_blank" rel="noopener noreferrer">National Library of Australia</a></p>
+            </div>
         </section>
         </div>
 
         <div data-lang="fr">
         <section class="content-section">
             <h1>Illustrations <a href="resources.html"><img src="img/up-arrow.svg" alt="Retour à la page Ressources"></a></h1>
+
+            <div class="atlas-une">
+                <div class="atlas-texte">
+                    <p class="atlas-surtitre">Expédition Baudin, 1800-1804</p>
+                    <h2>Voyage de découvertes aux terres australes</h2>
+                    <p>Ornithorynques, émeus, portraits d’Aborigènes, vues de Sydney : les 40 planches de l’atlas de Lesueur et Petit.</p>
+                    <button type="button" class="atlas-feuilleter js-voyage-link">Feuilleter les 40 planches</button>
+                </div>
+                <button type="button" class="atlas-image atlas-vedette js-voyage-link" data-planche="XXXIV">
+                    <picture>
+                        <source srcset="img/atlas/planche-XXXIV.avif" type="image/avif">
+                        <img src="img/atlas/planche-XXXIV.jpg" alt="Ouvrir l’atlas à cette planche : ornithorynques" width="1400" height="790" decoding="async">
+                    </picture>
+                </button>
+                <div class="atlas-vignettes">
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XIX">
+                        <picture>
+                            <source srcset="img/atlas/planche-XIX.avif" type="image/avif">
+                            <img src="img/atlas/planche-XIX.jpg" alt="Ouvrir l’atlas à cette planche : Y-erran-gou-la-ga" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXXVI">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXXVI.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXXVI.jpg" alt="Ouvrir l’atlas à cette planche : émeus" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXVI">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXVI.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXVI.jpg" alt="Ouvrir l’atlas à cette planche : Canda, jeune fille malaise" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XVI">
+                        <picture>
+                            <source srcset="img/atlas/planche-XVI.avif" type="image/avif">
+                            <img src="img/atlas/planche-XVI.jpg" alt="Ouvrir l’atlas à cette planche : tombeaux de l’île Maria" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXXVII">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXXVII.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXXVII.jpg" alt="Ouvrir l’atlas à cette planche : vue de Sydney et de l’entrée du port Jackson" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXIX">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXIX.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXIX.jpg" alt="Ouvrir l’atlas à cette planche : mollusques et zoophytes" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                    <button type="button" class="atlas-image js-voyage-link" data-planche="XXVIII">
+                        <picture>
+                            <source srcset="img/atlas/planche-XXVIII.avif" type="image/avif">
+                            <img src="img/atlas/planche-XXVIII.jpg" alt="Ouvrir l’atlas à cette planche : wombats" width="360" height="318" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                </div>
+            </div>
+            <p class="entry-description"><span>Voyage de découvertes aux terres australes : exécuté par ordre de Sa Majesté l'empereur et roi, sur les corvettes le Géographe, le Naturaliste, et la goëlette le Casuarina, pendant les années 1800, 1801, 1802, 1803 et 1804 ; Atlas par MM. Lesueur et Petit.</span><br>Source : <a href="https://gallica.bnf.fr/ark:/12148/btv1b2300134q.item" target="_blank" rel="noopener noreferrer">Bibliothèque nationale de France</a>. Les trois portraits ci-dessous proviennent aussi de cet ouvrage.</p>
 
             <div class="entry">
                 <p><button class="entry-link js-resource-video" type="button" data-video-src="https://by6u9km2u1is6znz.public.blob.vercel-storage.com/illustrations/illustrations.mp4">Exemples d'illustrations</button></p>
@@ -258,31 +379,6 @@
                 </div>
             </div>
 
-            <div class="entry-grid-two">
-                <div class="entry has-thumb">
-                    <p><button class="entry-link js-voyage-link" type="button">Voyage de découvertes aux terres australes</button></p>
-                    <div class="entry-thumb">
-                        <button type="button" class="js-voyage-link" aria-label="Ouvrir Voyage de découvertes aux terres australes">
-                            <img src="img/voyage.jpg" alt="Voyage de découvertes aux terres australes (miniature)" loading="lazy" decoding="async">
-                        </button>
-                    </div>
-                    <p class="entry-description" style="margin-top: 28px;">Voyage de découvertes aux terres australes : exécuté par ordre de Sa Majesté l'empereur et roi, sur les corvettes le Géographe, le Naturaliste, et la goëlette le Casuarina, pendent les années 1800, 1801, 1802, 1803 et 1804; Atlas par MM.Lesueur et Petit.<br>Source : <a href="https://gallica.bnf.fr/ark:/12148/btv1b2300134q.item" target="_blank" rel="noopener noreferrer">Bibliothèque nationale de France</a><br><br>Les illustrations présentées ci-dessus proviennent de cet ouvrage qui peut être consulté <button type="button" class="js-voyage-link" style="background:none;border:none;padding:0;color:#0056b3;text-decoration:underline;cursor:pointer;font:inherit;">ici</button> en intégralité.</p>
-                </div>
-
-                <div class="entry has-thumb">
-                    <p><button class="entry-link js-resource-video" type="button" data-video-src="img/Topo1.mp4">Exemple de croquis de profils des côtes</button></p>
-                    <div class="entry-thumb">
-                        <button type="button" class="js-resource-video" data-video-src="img/Topo1.mp4" aria-label="Lire la vidéo Exemple de croquis de profils des côtes">
-                            <picture>
-                                <source srcset="img/Croquis_cote.avif" type="image/avif">
-                                <img src="img/Croquis_cote.jpg" alt="Croquis de profils des côtes (miniature)" loading="lazy" decoding="async">
-                            </picture>
-                        </button>
-                    </div>
-                    <p class="entry-description" style="margin-top: 28px;">Vues de différentes parties de la Terre d'Anthony Van Diemen<br>Beautemps-Beaupré, C. F &amp; Collin, E &amp; Beautemps-Beaupré, C. F &amp; France.<br>Ministère de la marine et des colonies. (1807).<br>Source : <a href="https://nla.gov.au/nla.obj-230811126/view" target="_blank" rel="noopener noreferrer">National Library of Australia</a></p>
-                </div>
-            </div>
-
             <div class="entry has-thumb entry-demi-page">
                 <p><button class="entry-link js-image-plein-ecran" type="button" data-image-src="img/corroboree-port-jackson.jpg">Un corroboree à Port Jackson</button></p>
                 <div class="entry-thumb">
@@ -295,6 +391,19 @@
                 </div>
                 <p class="entry-description" style="margin-top: 28px;">Danse nocturne (<em>corroboree</em>) à la lueur d’un feu, dans une clairière. Six hommes dansent côte à côte, les bras tendus, tandis qu’au premier plan des spectateurs assis marquent le rythme avec des bâtons. La scène a probablement été dessinée pendant l’escale de l’expédition Baudin à Port Jackson (Sydney), de juin à novembre 1802.</p>
                 <p class="entry-description">Charles-Alexandre Lesueur. Fusain et encre, 14 × 22 cm.<br>Source : <a href="https://museum-lehavre.fr/collections-et-ressources/arts-graphiques-et-lesueur/larrivee-en-australie-nouvelle-hollande-30-mai" target="_blank" rel="noopener noreferrer">Muséum d’histoire naturelle du Havre</a>, inv. 16 008.</p>
+            </div>
+
+            <div class="entry has-thumb">
+                <p><button class="entry-link js-resource-video" type="button" data-video-src="img/Topo1.mp4">Exemple de croquis de profils des côtes</button></p>
+                <div class="entry-thumb">
+                    <button type="button" class="js-resource-video" data-video-src="img/Topo1.mp4" aria-label="Lire la vidéo Exemple de croquis de profils des côtes">
+                        <picture>
+                            <source srcset="img/Croquis_cote.avif" type="image/avif">
+                            <img src="img/Croquis_cote.jpg" alt="Croquis de profils des côtes (miniature)" loading="lazy" decoding="async">
+                        </picture>
+                    </button>
+                </div>
+                <p class="entry-description" style="margin-top: 28px;">Vues de différentes parties de la Terre d'Anthony Van Diemen<br>Beautemps-Beaupré, C. F &amp; Collin, E &amp; Beautemps-Beaupré, C. F &amp; France.<br>Ministère de la marine et des colonies. (1807).<br>Source : <a href="https://nla.gov.au/nla.obj-230811126/view" target="_blank" rel="noopener noreferrer">National Library of Australia</a></p>
             </div>
         </section>
         </div>
@@ -335,9 +444,11 @@
             const archiveFallbackUrl = 'https://archive.org/details/voyagededcouve03pr/mode/2up';
             let lastFocusedElement = null;
 
-            const openIIIFOverlay = () => {
+            const openIIIFOverlay = ({ currentTarget }) => {
                 if (!iiifOverlay || !iiifViewer) return;
-                iiifViewer.src = viewerUrl;
+                // Une vignette ouvre l'atlas à sa planche ; les autres boutons, au sommaire.
+                const { planche } = currentTarget.dataset;
+                iiifViewer.src = planche ? `${viewerUrl}?planche=${planche}` : viewerUrl;
                 iiifOverlay.classList.add('is-visible');
                 lastFocusedElement = document.activeElement;
                 document.body.style.overflow = 'hidden';

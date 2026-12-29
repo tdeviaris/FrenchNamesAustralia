@@ -169,6 +169,10 @@
     const pageDeLaVue = (canvasId) =>
       pages.get(Number((/\$(\d+)\/canvas$/.exec(canvasId || '') || [])[1]));
 
+    // « Viewer.html?planche=XXXIV » ouvre l'atlas à cette planche ; sinon il s'ouvre au sommaire.
+    const plancheDemandee = new URLSearchParams(window.location.search).get('planche');
+    const [rangDemande] = [...pages].find(([, { numero }]) => numero && numero === plancheDemandee) || [];
+
     // Retirer les vues vierges du manifeste reçu : les boutons « précédente » et « suivante »
     // passent alors d'une page utile à l'autre sans rien charger entre les deux.
     const retirerVuesVierges = (url, action) => {
@@ -264,6 +268,7 @@
       // Fenêtre initiale - manifest avec mode single et maximized
       windows: [{
         manifestId: manifest,
+        canvasId: rangDemande && manifest.replace('/manifest.json', '') + '$' + rangDemande + '/canvas',
         view: 'single',
         maximized: false
       }],
@@ -333,7 +338,7 @@
     boutonSommaire.setAttribute('aria-label', textes.retour);
     boutonSommaire.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>';
     boutonSommaire.addEventListener('click', revenirAuSommaire);
-    afficherSommaire(true);
+    afficherSommaire(!rangDemande);
 
     // Le bouton reprend l'habillage de ses voisins, dont les classes sont générées par Mirador.
     const poserBoutonSommaire = (navBar) => {
