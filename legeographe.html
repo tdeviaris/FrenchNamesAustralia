@@ -99,9 +99,11 @@
         .specs ul { margin: 0; padding-left: 18px; }
         .specs li { margin: 4px 0; }
 
-        /* Sous le tableau, le visuel occupe la hauteur restée libre à côté du texte. L'image est plus haute que nécessaire :
-           seuls du ciel et de la mer sont rognés, jamais le navire. */
-        .fiche {
+        /* En haut de la fiche : les vues cotées et, à côté, le visuel 3D, qui en prend toute la hauteur. L'image est plus haute
+           que nécessaire : seuls du ciel et de la mer sont rognés, jamais le navire. */
+        .visuels { margin-bottom: 28px; }
+        .visuels .figure { margin: 0; }
+        .modele-3d {
             align-self: stretch;
             display: flex;
             flex-direction: column;
@@ -143,7 +145,7 @@
 
         .bouton-3d {
             display: block;
-            margin: 22px auto 0;
+            margin: 0 auto;
             padding: 12px 26px;
             border: 0;
             border-radius: 999px;
@@ -226,6 +228,24 @@
     <main class="container">
     <div data-lang="fr">
         <h1 class="sr-only"><em>Le Géographe</em>, bâtiment principal de l’expédition Baudin (1800–1804)</h1>
+        <div class="columns visuels">
+            <figure class="figure">
+                <picture>
+                    <source srcset="img/legeographe_vues_fr.avif" type="image/avif">
+                    <img src="img/legeographe_vues_fr.jpg" width="2120" height="2446" alt="Vue de dessus et profil du Géographe, avec ses trois pavillons et trois sabords ouverts par bord" loading="lazy" decoding="async">
+                </picture>
+                <figcaption><strong>Vue de dessus et profil du <em>Géographe</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette des Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), les dimensions relevées par Baudin et le journal de Gicquel. Les six canons sont dans la batterie, sous le pont supérieur : vus de dessus, seuls dépassent les mantelets rouges de leurs sabords. Pavillons d’après l’aquarelle du journal de Baudin (Archives nationales, MAR/5JJ/35) et, pour les couleurs, la maquette du musée Ernest-Cognacq (Saint-Martin-de-Ré). Arc du haut de la poupe d’après la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX). Dans la vue 3D, la corvette est sous voiles : huniers, focs et voile d’étai d’après l’aquarelle de Baudin ; basses voiles, perroquets et brigantine d’après l’aquarelle semblable du <em>Naturaliste</em> ; perruche, clin-foc et autres voiles d’étai restitués d’après la liste des vergues de Baudin et les journaux de bord.</figcaption>
+            </figure>
+            <div class="modele-3d">
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Géographe</em> en 3D</span></button>
+                <button type="button" class="visuel-3d" data-ouvre-3d>
+                    <picture>
+                        <source srcset="img/legeographe_visuel_3d.avif" type="image/avif">
+                        <img src="img/legeographe_visuel_3d.jpg" width="1100" height="2530" alt="Ouvrir la vue 3D : Le Géographe sous voiles, vu de trois quarts avant" loading="lazy" decoding="async">
+                    </picture>
+                </button>
+            </div>
+        </div>
         <div class="columns">
             <div class="text">
                 <p><em>Le Géographe</em> était une corvette française et le bâtiment principal de l’expédition Baudin.</p>
@@ -235,16 +255,9 @@
                 <p>Trois de ces derniers, l’astronome Frédéric Bissy, le peintre paysagiste Jacques-Gérard Milbert et le dessinateur-architecte Louis Lebrun, quittèrent l’expédition lors de l’escale à l’île de France (actuelle île Maurice), en avril 1801, avant même que celle-ci n’atteigne les Terres australes et n’y entreprenne ses travaux d’exploration et de recherche scientifique.</p>
                 <p>À cette même escale, le zoologiste Stanislas Levillain fut transféré sur le <em>Naturaliste</em>, tandis que l’astronome Pierre-François Bernier rejoignit le <em>Géographe</em>. Charles-Alexandre Lesueur et Nicolas-Martin Petit, tous deux initialement embarqués à bord du <em>Géographe</em> en qualité d’aides-canonniers de 4ᵉ classe, prirent la relève des artistes ayant quitté l’expédition et assurèrent dès lors les travaux d’illustration scientifique et ethnographique.</p>
                 <p><em>Le Géographe</em> acheva son voyage en arrivant à Lorient en mars 1804, rapportant d’importantes collections d’histoire naturelle ainsi qu’une remarquable documentation cartographique, scientifique et iconographique.</p>
-                <figure class="figure">
-                    <picture>
-                        <source srcset="img/legeographe_vues_fr.avif" type="image/avif">
-                        <img src="img/legeographe_vues_fr.jpg" width="2120" height="2446" alt="Vue de dessus et profil du Géographe, avec ses trois pavillons et trois sabords ouverts par bord" loading="lazy" decoding="async">
-                    </picture>
-                    <figcaption><strong>Vue de dessus et profil du <em>Géographe</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette des Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), les dimensions relevées par Baudin et le journal de Gicquel. Les six canons sont dans la batterie, sous le pont supérieur : vus de dessus, seuls dépassent les mantelets rouges de leurs sabords. Pavillons d’après l’aquarelle du journal de Baudin (Archives nationales, MAR/5JJ/35) et, pour les couleurs, la maquette du musée Ernest-Cognacq (Saint-Martin-de-Ré). Arc du haut de la poupe d’après la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX). Dans la vue 3D, la corvette est sous voiles : huniers, focs et voile d’étai d’après l’aquarelle de Baudin ; basses voiles, perroquets et brigantine d’après l’aquarelle semblable du <em>Naturaliste</em> ; perruche, clin-foc et autres voiles d’étai restitués d’après la liste des vergues de Baudin et les journaux de bord.</figcaption>
-                </figure>
             </div>
 
-            <div class="fiche">
+            <div>
                 <table class="specs" aria-label="Caractéristiques du Géographe">
                     <tbody>
                         <tr><th>Nom</th><td><em>Le Géographe</em></td></tr>
@@ -278,13 +291,6 @@
                         </tr>
                     </tbody>
                 </table>
-                <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Géographe</em> en 3D</span></button>
-                <button type="button" class="visuel-3d" data-ouvre-3d>
-                    <picture>
-                        <source srcset="img/legeographe_visuel_3d.avif" type="image/avif">
-                        <img src="img/legeographe_visuel_3d.jpg" width="1100" height="2530" alt="Ouvrir la vue 3D : Le Géographe sous voiles, vu de trois quarts avant" loading="lazy" decoding="async">
-                    </picture>
-                </button>
             </div>
         </div>
 
@@ -301,6 +307,24 @@
 
     <div data-lang="en">
         <h1 class="sr-only"><em>Le Géographe</em>, principal vessel of the Baudin expedition (1800–1804)</h1>
+        <div class="columns visuels">
+            <figure class="figure">
+                <picture>
+                    <source srcset="img/legeographe_vues_en.avif" type="image/avif">
+                    <img src="img/legeographe_vues_en.jpg" width="2120" height="2446" alt="Top view and side profile of Le Géographe, with her three flags and three open gun ports on each side" loading="lazy" decoding="async">
+                </picture>
+                <figcaption><strong>Top view and side profile of <em>Le Géographe</em> during the expedition.</strong> 3D reconstruction based on the model made by the Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), the dimensions recorded by Baudin and Gicquel’s journal. The six guns stand on the gun deck, below the upper deck: from above, only the red lids of their ports can be seen projecting. Flags after the watercolour in Baudin’s journal (Archives nationales, MAR/5JJ/35) and, for their colours, the model in the Musée Ernest-Cognacq (Saint-Martin-de-Ré). Arched top of the stern after the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX). In the 3D view the corvette is under sail: topsails, jibs and staysail after Baudin’s watercolour; courses, topgallants and spanker after the matching watercolour of <em>Le Naturaliste</em>; mizzen topgallant, flying jib and other staysails reconstructed from Baudin’s list of yards and the ships’ journals.</figcaption>
+            </figure>
+            <div class="modele-3d">
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Géographe</em> in 3D</span></button>
+                <button type="button" class="visuel-3d" data-ouvre-3d>
+                    <picture>
+                        <source srcset="img/legeographe_visuel_3d.avif" type="image/avif">
+                        <img src="img/legeographe_visuel_3d.jpg" width="1100" height="2530" alt="Open the 3D view: Le Géographe under sail, seen from the bow quarter" loading="lazy" decoding="async">
+                    </picture>
+                </button>
+            </div>
+        </div>
         <div class="columns">
             <div class="text">
                 <p><em>Le Géographe</em> was a French corvette and the flagship of the Baudin expedition.</p>
@@ -310,16 +334,9 @@
                 <p>Three of the latter — the astronomer Frédéric Bissy, the landscape painter Jacques-Gérard Milbert and the architectural draughtsman Louis Lebrun — left the expedition during the stopover at the Île de France (present-day Mauritius) in April 1801, before the expedition had even reached the Southern Lands and begun its work of exploration and scientific research.</p>
                 <p>During the same stopover, the zoologist Stanislas Levillain was transferred to <em>Le Naturaliste</em>, while the astronomer Pierre-François Bernier joined <em>Le Géographe</em>. Charles-Alexandre Lesueur and Nicolas-Martin Petit, both originally enlisted aboard <em>Le Géographe</em> as fourth-class assistant gunners (<em>aides-canonniers de 4e classe</em>), took over from the departing artists and were thereafter responsible for the expedition’s scientific and ethnographic illustrations.</p>
                 <p><em>Le Géographe</em> completed her voyage upon reaching Lorient in March 1804, bringing back extensive natural history collections, together with a remarkable body of cartographic, scientific and pictorial documentation.</p>
-                <figure class="figure">
-                    <picture>
-                        <source srcset="img/legeographe_vues_en.avif" type="image/avif">
-                        <img src="img/legeographe_vues_en.jpg" width="2120" height="2446" alt="Top view and side profile of Le Géographe, with her three flags and three open gun ports on each side" loading="lazy" decoding="async">
-                    </picture>
-                    <figcaption><strong>Top view and side profile of <em>Le Géographe</em> during the expedition.</strong> 3D reconstruction based on the model made by the Ateliers de la Ville du Havre (Muséum d’histoire naturelle du Havre, PEOc7), the dimensions recorded by Baudin and Gicquel’s journal. The six guns stand on the gun deck, below the upper deck: from above, only the red lids of their ports can be seen projecting. Flags after the watercolour in Baudin’s journal (Archives nationales, MAR/5JJ/35) and, for their colours, the model in the Musée Ernest-Cognacq (Saint-Martin-de-Ré). Arched top of the stern after the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX). In the 3D view the corvette is under sail: topsails, jibs and staysail after Baudin’s watercolour; courses, topgallants and spanker after the matching watercolour of <em>Le Naturaliste</em>; mizzen topgallant, flying jib and other staysails reconstructed from Baudin’s list of yards and the ships’ journals.</figcaption>
-                </figure>
             </div>
 
-            <div class="fiche">
+            <div>
                 <table class="specs" aria-label="Le Géographe specifications">
                     <tbody>
                         <tr><th>Name</th><td><em>Le Géographe</em></td></tr>
@@ -353,13 +370,6 @@
                         </tr>
                     </tbody>
                 </table>
-                <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Géographe</em> in 3D</span></button>
-                <button type="button" class="visuel-3d" data-ouvre-3d>
-                    <picture>
-                        <source srcset="img/legeographe_visuel_3d.avif" type="image/avif">
-                        <img src="img/legeographe_visuel_3d.jpg" width="1100" height="2530" alt="Open the 3D view: Le Géographe under sail, seen from the bow quarter" loading="lazy" decoding="async">
-                    </picture>
-                </button>
             </div>
         </div>
 
@@ -458,12 +468,13 @@
                 }
             };
 
-            document.querySelectorAll('[data-ouvre-3d]').forEach((bouton) => {
-                bouton.addEventListener('click', () => {
-                    fenetre.showModal();
-                    prepare();
-                });
-            });
+            const ouvre = () => {
+                fenetre.showModal();
+                prepare();
+            };
+            document.querySelectorAll('[data-ouvre-3d]').forEach((bouton) => bouton.addEventListener('click', ouvre));
+            // legeographe.html#3d (liens « Maquette 3D ») ouvre directement la vue 3D ; la fermer découvre la fiche.
+            if (window.location.hash === '#3d') ouvre();
             document.getElementById('vue-3d-fermer').addEventListener('click', () => fenetre.close());
         })();
     </script>

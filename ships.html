@@ -122,6 +122,22 @@
             line-height: 1.55;
             color: #333;
         }
+        .ship-rubric-desc + .maquette-3d { margin-top: 14px; }
+        .maquette-3d {
+            display: inline-block;
+            padding: 6px 14px;
+            border: 2px solid #0056b3;
+            border-radius: 999px;
+            color: #0056b3;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+            hyphens: none;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .maquette-3d:hover { background-color: #0056b3; color: #fff; }
+        .maquette-3d:focus-visible { outline: 3px solid #FFD700; outline-offset: 3px; }
         @media (min-width: 769px) {
             .ship-rubric-body .ship-rubric-desc {
                 text-align: justify;
@@ -250,7 +266,10 @@
                                     <img class="ship-rubric-thumb" src="img/legeographe_mini.jpg" alt="" loading="lazy" decoding="async">
                                 </picture>
                             </a>
-                            <p class="ship-rubric-desc">Baudin expedition:<br>corvette from the 1793 revolutionary program</p>
+                            <div>
+                                <p class="ship-rubric-desc">Baudin expedition:<br>corvette from the 1793 revolutionary program</p>
+                                <a class="maquette-3d" href="legeographe.html#3d" data-ship-modal="legeographe.html#3d" data-ship-title="Le G&eacute;ographe, principal vessel of the Baudin expedition (1800–1804)">3D model of <em>Le Géographe</em></a>
+                            </div>
                         </div>
                     </div>
 
@@ -325,7 +344,10 @@
                                     <img class="ship-rubric-thumb" src="img/legeographe_mini.jpg" alt="" loading="lazy" decoding="async">
                                 </picture>
                             </a>
-                            <p class="ship-rubric-desc">Expédition Baudin :<br>corvette du programme révolutionnaire de 1793</p>
+                            <div>
+                                <p class="ship-rubric-desc">Expédition Baudin :<br>corvette du programme révolutionnaire de 1793</p>
+                                <a class="maquette-3d" href="legeographe.html#3d" data-ship-modal="legeographe.html#3d" data-ship-title="Le G&eacute;ographe, b&acirc;timent principal de l&rsquo;exp&eacute;dition Baudin (1800–1804)">Maquette 3D du <em>Géographe</em></a>
+                            </div>
                         </div>
                     </div>
 
@@ -467,6 +489,14 @@
                 if (event.key === 'Escape' && modal && modal.classList.contains('open')) {
                     closeShipModal();
                 }
+            });
+
+            // ships.html#3d-legeographe (lien de la page Ressources) ouvre directement la maquette 3D de ce navire.
+            window.addEventListener('load', () => {
+                const navire = /^#3d-([a-z-]+)$/.exec(window.location.hash);
+                if (!navire) return;
+                const langue = document.documentElement.lang.startsWith('en') ? 'en' : 'fr';
+                document.querySelector(`[data-lang="${langue}"] [data-ship-modal="${navire[1]}.html#3d"]`)?.click();
             });
         })();
     </script>
