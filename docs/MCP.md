@@ -15,7 +15,8 @@ The server exposes:
 - latitude and longitude for every located toponym;
 - complete French and English characteristics and history;
 - 343 French translations of Flinders quotations and 143 Hakluyt attributions;
-- structured, exhaustive statistics over the matching corpus.
+- structured, exhaustive statistics over the matching corpus;
+- the 3D model of Le Géographe, displayed in the conversation by clients that support MCP Apps.
 
 The JSON and GeoJSON files in `data/` remain the sources of truth. The MCP server does not call an LLM and does not modify the datasets. One tool, `search_documents`, queries OpenAI's vector store search; every other tool answers from the repository alone.
 
@@ -55,8 +56,21 @@ The endpoint uses stateless Streamable HTTP with JSON responses. Since it is alr
 | `search_timeline` | Search Baudin timeline events by text, date, vessel, and interpolation status. |
 | `list_remarkable_dates` | List the milestone dates of the three expeditions, in French and English. |
 | `get_dataset_summary` | Inspect corpus size, sources, coordinate and date bounds, and integrity invariants. |
+| `show_ship_3d` | Display the interactive 3D model of Le Géographe; elsewhere, return a description, links, and a picture. |
 
 Detailed result lists are paginated. Pagination never limits `analyze_toponyms`, `get_route_summary`, or `get_journal_day`: they always use every matching record and return `truncated: false`.
+
+`detailsLink` and `detailsLink_en` are full addresses. The datasets store bare file names, some of them in `.rtf`; `mcp/site.js` repairs them as `map.html` does.
+
+### 3D view
+
+`show_ship_3d` follows the [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) standard, so one view serves Claude, ChatGPT, and the other hosts that implement it. The tool names a `ui://` resource, `mcp/navire-3d.html`, which the host renders in a sandboxed frame. The frame loads the viewer, the model, and the MCP Apps client from the website, the only origin its content security policy allows.
+
+- `mcp/navire3d.js` holds the addresses and the texts. The model address must match the one in `legeographe.html`; a test checks it.
+- Hosts cache the view by its address. After changing `mcp/navire-3d.html` in production, raise the number in `SHIP_VIEW_URI`.
+- `lib/ext-apps/app-with-deps.js` is the browser client of `@modelcontextprotocol/ext-apps` 1.7.5, copied unchanged. The 2.x line needs version 2 of the MCP SDK.
+- The browser console reports a blocked WebAssembly module. It is an optional decoder of the viewer, which this model does not use.
+- `FNA_SITE_URL` points the view at another copy of the website, for tests only: `FNA_SITE_URL=http://localhost:3000 npm run mcp:dev`. That copy must send `Access-Control-Allow-Origin`.
 
 ### Route qualifiers
 
@@ -126,6 +140,7 @@ fna://dataset/summary
 fna://toponyms/{code}/{language}
 fna://routes/{expedition}
 fna://journals/{date}
+ui://frenchplacenames/navire-3d-v1.html
 ```
 
 Examples:
@@ -144,7 +159,7 @@ Four npm scripts. None of them needs Vercel, a network, or an API key (`mcp:smok
 
 ```bash
 npm install
-npm test            # 38 tests over the datasets, the queries, and the MCP transport
+npm test            # tests over the datasets, the queries, and the MCP transport
 npm run mcp:smoke   # calls every tool and resource once, and reports
 npm run mcp:dev     # HTTP endpoint on http://localhost:3333/api/mcp
 npm run mcp:stdio   # stdio endpoint, for local MCP clients

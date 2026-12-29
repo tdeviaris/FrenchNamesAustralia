@@ -353,3 +353,10 @@ export const SearchDocumentsSchema = z
     cursor: z.string().max(500).optional().describe('For the list of documents only.'),
   })
   .strict();
+
+export const ShowShip3dSchema = {
+  language: z
+    .enum(['fr', 'en'])
+    .optional()
+    .describe("Language of the user's question, 'fr' or 'en': the view and its caption use it. Defaults to 'fr'."),
+};

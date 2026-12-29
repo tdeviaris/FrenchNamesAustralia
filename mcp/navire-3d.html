@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Le Géographe, 3D</title>
+<style>
+  :root { --haut: 0px; --droite: 0px; --bas: 0px; --gauche: 0px; }
+  * { box-sizing: border-box; }
+  [hidden], html[lang="fr"] [data-lang="en"], html[lang="en"] [data-lang="fr"] { display: none !important; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .scene { position: relative; height: 460px; overflow: hidden; background: linear-gradient(#f7f9fc, #dfe6ee); color: #222; }
+  model-viewer { display: block; width: 100%; height: 100%; background: transparent; --progress-bar-color: #0056b3; }
+  .etat, .aide { position: absolute; margin: 0; text-align: center; pointer-events: none; }
+  .etat { top: 45%; left: 0; right: 0; padding: 0 16px; }
+  /* Sur la mer, un texte nu ne se lit pas. */
+  .aide { bottom: calc(10px + var(--bas)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); padding: 5px 14px; border-radius: 14px; background: rgb(255 255 255 / .88); font-size: 13px; }
+  .echec { position: absolute; inset: 0; margin: 0; display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 8px; padding: 12px; text-align: center; }
+  .echec img { min-height: 0; height: 100%; max-width: 100%; object-fit: contain; }
+  .agrandir { position: absolute; top: calc(10px + var(--haut)); right: calc(10px + var(--droite)); min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #1f1f1f; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .agrandir:hover { background: #0056b3; }
+  .legende { margin: 0; padding: 10px 14px 12px; font-size: 13px; }
+  .legende a { color: LinkText; }
+  :focus-visible { outline: 3px solid #0056b3; outline-offset: 2px; }
+  .plein-ecran .scene { height: 100vh; height: 100dvh; }
+  .plein-ecran .legende { display: none; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <p class="etat" id="etat" role="status">
+    <span data-lang="fr">Chargement du modèle (8 Mo)…</span>
+    <span data-lang="en">Loading the model (8 MB)…</span>
+  </p>
+  <div class="echec" id="echec" role="alert" hidden>
+    <img id="image" alt="Le Géographe">
+    <span data-lang="fr">Le modèle 3D n’a pas pu s’afficher ici. Il est visible sur la page du site.</span>
+    <span data-lang="en">The 3D model could not be displayed here. You can see it on the website page.</span>
+  </div>
+  <p class="aide" id="aide" hidden>
+    <span data-lang="fr">Glissez pour tourner, cliquez sur un détail pour le centrer. <span id="zoom-fr"></span></span>
+    <span data-lang="en">Drag to rotate, click or tap a detail to centre it. <span id="zoom-en"></span></span>
+  </p>
+  <button type="button" class="agrandir" id="agrandir" hidden></button>
+</div>
+<p class="legende">
+  <span data-lang="fr"><strong><em>Le Géographe</em> sous voiles.</strong> __SOURCES_FR__ <a href="__PAGE_URL__" target="_blank" rel="noopener">Page du navire</a></span>
+  <span data-lang="en"><strong><em>Le Géographe</em> under sail.</strong> __SOURCES_EN__ <a href="__PAGE_URL__" target="_blank" rel="noopener">Page about the ship</a></span>
+</p>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const racine = document.documentElement;
+  let vue = null;
+  let pleinEcran = false;
+  let peutAgrandir = false;
+
+  // La molette fait défiler la conversation : dans le fil, le zoom ne s'active
+  // qu'une fois la vue agrandie, si le client sait l'agrandir.
+  const accorde = () => {
+    document.body.classList.toggle('plein-ecran', pleinEcran);
+    const zoom = pleinEcran || !peutAgrandir;
+    vue?.toggleAttribute('disable-zoom', !zoom);
+    vue?.setAttribute('touch-action', pleinEcran ? 'none' : 'pan-y');
+    $('zoom-fr').textContent = zoom ? 'Zoomez avec la molette ou en pinçant.' : 'Agrandissez la vue pour zoomer.';
+    $('zoom-en').textContent = zoom ? 'Scroll or pinch to zoom.' : 'Enlarge the view to zoom.';
+    $('agrandir').hidden = !pleinEcran && !(peutAgrandir && vue);
+    const anglais = racine.lang === 'en';
+    $('agrandir').textContent = pleinEcran ? (anglais ? 'Reduce' : 'Réduire') : (anglais ? 'Enlarge' : 'Agrandir');
+    vue?.setAttribute('alt', anglais ? '3D model of the corvette Le Géographe under sail' : 'Modèle 3D de la corvette Le Géographe sous voiles');
+  };
+
+  const choisitLangue = (langue) => {
+    if (langue !== 'fr' && langue !== 'en') return;
+    racine.lang = langue;
+    accorde();
+  };
+
+  const signaleEchec = () => {
+    vue?.remove();
+    vue = null;
+    $('etat').hidden = true;
+    $('aide').hidden = true;
+    $('image').src = '__PICTURE_URL__';
+    $('echec').hidden = false;
+    accorde();
+  };
+
+  const pose = (reglages) => Object.entries(reglages).forEach(([nom, valeur]) => vue.setAttribute(nom, valeur));
+
+  // Mêmes réglages que la vue 3D de legeographe.html.
+  const cadrage = () => ({
+    'camera-orbit': `142deg 76deg ${$('scene').clientWidth < $('scene').clientHeight ? 138 : 104}m`,
+    'camera-target': '3.5m 17m 0m',
+    'field-of-view': '32deg',
+  });
+
+  // Revenu dans le fil, on ne peut plus dézoomer : la vue reprend le navire
+  // entier. La visionneuse ignore un réglage inchangé, d'où l'étape par la
+  // position courante.
+  const recadre = async () => {
+    if (!vue?.loaded) return;
+    pose({
+      'camera-orbit': vue.getCameraOrbit().toString(),
+      'camera-target': vue.getCameraTarget().toString(),
+      'field-of-view': `${vue.getFieldOfView()}deg`,
+    });
+    await vue.updateComplete;
+    vue.resetTurntableRotation();
+    pose(cadrage());
+  };
+
+  // La visionneuse garde le zoom quand le cadre change de taille : recadrer
+  // avant fausserait la focale. On attend donc que la taille se stabilise.
+  let recadrage = null;
+  const recadreBientot = () => {
+    clearTimeout(recadrage);
+    recadrage = setTimeout(() => { recadrage = null; recadre(); }, 250);
+  };
+  new ResizeObserver(() => { if (recadrage) recadreBientot(); }).observe($('scene'));
+
+  const montre = async () => {
+    vue = document.createElement('model-viewer');
+    pose({
+      ...cadrage(),
+      'camera-controls': '',
+      'interaction-prompt': 'none',
+      'min-camera-orbit': 'auto auto 3m',
+      'max-camera-orbit': 'auto 170deg 160m',
+      'min-field-of-view': '12deg',
+      'max-field-of-view': '45deg',
+      'shadow-intensity': '0',
+      'tone-mapping': 'neutral',
+      'rotation-per-second': '9deg',
+    });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vue.setAttribute('auto-rotate', '');
+    vue.addEventListener('load', () => { $('etat').hidden = true; $('aide').hidden = false; });
+    vue.addEventListener('error', signaleEchec);
+    vue.setAttribute('src', '__MODEL_URL__');
+    $('scene').prepend(vue);
+    accorde();
+    await import('__VIEWER_URL__');
+  };
+
+  // Le dialogue avec le client : langue, thème, plein écran, ouverture des liens.
+  const relie = async () => {
+    const { App, applyDocumentTheme } = await import('__CLIENT_URL__');
+    const app = new App(
+      { name: 'French Names Australia, navire 3D', version: '1.0.0' },
+      { availableDisplayModes: ['inline', 'fullscreen'] },
+    );
+
+    const suitClient = (contexte = {}) => {
+      if (contexte.theme) applyDocumentTheme(contexte.theme);
+      if (contexte.availableDisplayModes) peutAgrandir = contexte.availableDisplayModes.includes('fullscreen');
+      if (contexte.displayMode) {
+        const reduit = pleinEcran && contexte.displayMode !== 'fullscreen';
+        pleinEcran = contexte.displayMode === 'fullscreen';
+        if (reduit) recadreBientot();
+      }
+      const marges = contexte.safeAreaInsets;
+      if (marges) {
+        racine.style.setProperty('--haut', `${marges.top}px`);
+        racine.style.setProperty('--droite', `${marges.right}px`);
+        racine.style.setProperty('--bas', `${marges.bottom}px`);
+        racine.style.setProperty('--gauche', `${marges.left}px`);
+      }
+      accorde();
+    };
+
+    // La langue de la demande prime sur celle du client.
+    let langueDite = false;
+    const suitDemande = (langue) => {
+      if (!langue) return;
+      langueDite = true;
+      choisitLangue(langue);
+    };
+    app.ontoolinput = ({ arguments: demande }) => suitDemande(demande?.language);
+    app.ontoolresult = ({ content }) => {
+      const texte = content?.find((bloc) => bloc.type === 'text')?.text;
+      try { suitDemande(JSON.parse(texte).language); } catch { /* la langue reste celle du client */ }
+    };
+    app.onhostcontextchanged = suitClient;
+
+    $('agrandir').addEventListener('click', async () => {
+      const { mode } = await app.requestDisplayMode({ mode: pleinEcran ? 'inline' : 'fullscreen' });
+      suitClient({ displayMode: mode });
+    });
+    document.querySelectorAll('a').forEach((lien) => lien.addEventListener('click', (clic) => {
+      clic.preventDefault();
+      app.openLink({ url: lien.href });
+    }));
+
+    await app.connect();
+    const contexte = app.getHostContext();
+    if (!langueDite && contexte?.locale) choisitLangue(contexte.locale.startsWith('fr') ? 'fr' : 'en');
+    suitClient(contexte);
+  };
+
+  montre().catch(signaleEchec);
+  relie().catch((erreur) => console.error('Liaison avec le client MCP impossible :', erreur));
+</script>
+</body>
+</html>

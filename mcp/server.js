@@ -2,6 +2,7 @@ import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mc
 
 import { normalizeText, TOPONYMS } from './data-store.js';
 import { DOCUMENTS_SUMMARY, searchDocuments } from './documents.js';
+import { SHIP_PICTURE, SHIP_VIEW_MIME_TYPE, SHIP_VIEW_URI, shipAnswer, shipView } from './navire3d.js';
 import {
   AnalyzeToponymsSchema,
   GetJournalDaySchema,
@@ -14,6 +15,7 @@ import {
   SearchRoutePositionsSchema,
   SearchTimelineSchema,
   SearchToponymsSchema,
+  ShowShip3dSchema,
 } from './schemas.js';
 import {
   analyzeToponyms,
@@ -98,7 +100,8 @@ export function createFrenchNamesMcpServer() {
         'so use both to survey a theme, and never present its results as a complete count. Thirty-two toponyms carry no coordinates: they are flagged ' +
         'located: false and are excluded from geographic filters. Always pass language: "fr" or "en", ' +
         'matching the language of the user\'s question, so that narratives come back in that language only. ' +
-        'Lists carry short excerpts; call get_toponym for the full text of a record.',
+        'Lists carry short excerpts; call get_toponym for the full text of a record. ' +
+        'show_ship_3d displays the 3D model of Le Géographe in the conversation.',
     },
   );
 
@@ -254,6 +257,33 @@ export function createFrenchNamesMcpServer() {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (input) => result(searchRemarkableDates(withLanguage(input))),
+  );
+
+  server.registerTool(
+    'show_ship_3d',
+    {
+      title: 'Show Le Géographe in 3D',
+      description:
+        'Display the interactive 3D model of the corvette Le Géographe, flagship of the Baudin expedition, under sail. Use this when the user asks to see the ship, its hull, sails or rigging, or a 3D model. Clients that support MCP Apps show the model in the conversation, where the user can rotate it and zoom in; anywhere else, give the user pageUrl, where a button opens the same model. No other ship is available in 3D.',
+      inputSchema: ShowShip3dSchema,
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: { ui: { resourceUri: SHIP_VIEW_URI }, 'ui/resourceUri': SHIP_VIEW_URI },
+    },
+    async ({ language = 'fr' }) => {
+      const answer = result(shipAnswer(language));
+      return { content: [...answer.content, SHIP_PICTURE] };
+    },
+  );
+
+  server.registerResource(
+    'ship-3d-view',
+    SHIP_VIEW_URI,
+    {
+      title: 'Le Géographe in 3D',
+      description: 'Interactive view rendered by show_ship_3d in clients that support MCP Apps.',
+      mimeType: SHIP_VIEW_MIME_TYPE,
+    },
+    async () => ({ contents: [shipView()] }),
   );
 
   server.registerResource(

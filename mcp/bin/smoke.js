@@ -9,6 +9,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
+import { SHIP_VIEW_URI } from '../navire3d.js';
 import { createFrenchNamesMcpServer } from '../server.js';
 
 const urlIndex = process.argv.indexOf('--url');
@@ -27,6 +28,7 @@ const CALLS = [
   ['get_journal_day', { date: '1802-04-08' }, (r) => `${r.entries.length} sources, ${r.routePositions.length} positions`],
   ['search_timeline', { language: 'fr', limit: 3 }, (r) => `${r.total} évènements`],
   ['list_remarkable_dates', { expedition: 'Flinders' }, (r) => `${r.total} jalons`],
+  ['show_ship_3d', { language: 'fr' }, (r) => `${r.ship}, ${r.modelUrl}`],
 ];
 
 const RESOURCES = [
@@ -34,6 +36,7 @@ const RESOURCES = [
   'fna://toponyms/Baudin001/both',
   'fna://routes/Entrecasteaux',
   'fna://journals/1802-04-08',
+  SHIP_VIEW_URI,
 ];
 
 function ko(text) {
