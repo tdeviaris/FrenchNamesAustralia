@@ -39,6 +39,8 @@ try:
 except ImportError:
     sys.exit("Erreur : module 'Pillow' manquant. Installez-le avec : pip install Pillow")
 
+from liste_avif import ecrit_liste
+
 Image.MAX_IMAGE_PIXELS = None  # images légitimes très grandes
 
 SCRIPT_DIR = Path(__file__).parent
@@ -366,6 +368,8 @@ def main() -> None:
     with open(MANIFEST_FILE, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(source_manifest.items())), f, indent=2, ensure_ascii=False)
         f.write("\n")
+
+    print(f"{ecrit_liste(ROOT_DIR)} aperçus AVIF listés dans data/img_avif.json")
 
     with open(LOG_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(log_parts) + "\n")
