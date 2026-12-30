@@ -3,7 +3,7 @@ import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mc
 import { normalizeText, TOPONYMS } from './data-store.js';
 import { DOCUMENTS_SUMMARY, searchDocuments } from './documents.js';
 import { fallbackPictures, IMAGES_VIEW_MIME_TYPE, IMAGES_VIEW_URI, imagesView, searchImages } from './images.js';
-import { SHIP_PICTURE, SHIP_VIEW_MIME_TYPE, SHIP_VIEW_URI, shipAnswer, shipView } from './navire3d.js';
+import { SHIP_VIEW_MIME_TYPE, SHIP_VIEW_URI, shipAnswer, shipPicture, shipView } from './navire3d.js';
 import {
   AnalyzeToponymsSchema,
   GetJournalDaySchema,
@@ -104,7 +104,7 @@ export function createFrenchNamesMcpServer() {
         'matching the language of the user\'s question, so that narratives come back in that language only. ' +
         'Lists carry short excerpts; call get_toponym for the full text of a record. ' +
         'show_images displays the plates of the atlas by Lesueur and Petit, and the images of the toponym records, ' +
-        'as a gallery in the conversation. show_ship_3d displays the 3D model of Le Géographe there.',
+        'as a gallery in the conversation. show_ship_3d displays the 3D models of Le Géographe and Le Naturaliste there.',
     },
   );
 
@@ -265,16 +265,16 @@ export function createFrenchNamesMcpServer() {
   server.registerTool(
     'show_ship_3d',
     {
-      title: 'Show Le Géographe in 3D',
+      title: 'Show Le Géographe or Le Naturaliste in 3D',
       description:
-        'Display the interactive 3D model of the corvette Le Géographe, flagship of the Baudin expedition, under sail. Use this when the user asks to see the ship, its hull, sails or rigging, or a 3D model. Clients that support MCP Apps show the model in the conversation, where the user can rotate it and zoom in; anywhere else, give the user pageUrl, where a button opens the same model. No other ship is available in 3D.',
+        'Display the interactive 3D model of one of the two ships that left Le Havre with the Baudin expedition, under sail: the corvette Le Géographe, commanded by Baudin, or the storeship Le Naturaliste, commanded by Hamelin. Use this when the user asks to see either ship, its hull, sails or rigging, or a 3D model; call it once per ship to show both. Clients that support MCP Apps show the model in the conversation, where the user can rotate it and zoom in; anywhere else, give the user pageUrl, where a button opens the same model. No other ship is available in 3D.',
       inputSchema: ShowShip3dSchema,
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: { ui: { resourceUri: SHIP_VIEW_URI }, 'ui/resourceUri': SHIP_VIEW_URI },
     },
-    async ({ language = 'fr' }) => {
-      const answer = result(shipAnswer(language));
-      return { content: [...answer.content, SHIP_PICTURE] };
+    async ({ ship = 'geographe', language = 'fr' }) => {
+      const answer = result(shipAnswer(ship, language));
+      return { content: [...answer.content, shipPicture(ship)] };
     },
   );
 
@@ -282,7 +282,7 @@ export function createFrenchNamesMcpServer() {
     'ship-3d-view',
     SHIP_VIEW_URI,
     {
-      title: 'Le Géographe in 3D',
+      title: 'Le Géographe and Le Naturaliste in 3D',
       description: 'Interactive view rendered by show_ship_3d in clients that support MCP Apps.',
       mimeType: SHIP_VIEW_MIME_TYPE,
     },

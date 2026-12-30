@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Le Géographe, 3D</title>
+<title>Navire en 3D</title>
 <style>
   :root { --haut: 0px; --droite: 0px; --bas: 0px; --gauche: 0px; }
   * { box-sizing: border-box; }
@@ -30,11 +30,11 @@
 <body>
 <div class="scene" id="scene">
   <p class="etat" id="etat" role="status">
-    <span data-lang="fr">Chargement du modèle (8 Mo)…</span>
-    <span data-lang="en">Loading the model (8 MB)…</span>
+    <span data-lang="fr">Chargement du modèle (7 Mo)…</span>
+    <span data-lang="en">Loading the model (7 MB)…</span>
   </p>
   <div class="echec" id="echec" role="alert" hidden>
-    <img id="image" alt="Le Géographe">
+    <img id="image" alt="">
     <span data-lang="fr">Le modèle 3D n’a pas pu s’afficher ici. Il est visible sur la page du site.</span>
     <span data-lang="en">The 3D model could not be displayed here. You can see it on the website page.</span>
   </div>
@@ -44,14 +44,16 @@
   </p>
   <button type="button" class="agrandir" id="agrandir" hidden></button>
 </div>
-<p class="legende">
-  <span data-lang="fr"><strong><em>Le Géographe</em> sous voiles.</strong> __SOURCES_FR__ <a href="__PAGE_URL__" target="_blank" rel="noopener">Page du navire</a></span>
-  <span data-lang="en"><strong><em>Le Géographe</em> under sail.</strong> __SOURCES_EN__ <a href="__PAGE_URL__" target="_blank" rel="noopener">Page about the ship</a></span>
+<p class="legende" id="legende" hidden>
+  <span data-lang="fr"><strong><em data-nom></em> sous voiles.</strong> <span data-sources="fr"></span> <a data-page target="_blank" rel="noopener">Page du navire</a></span>
+  <span data-lang="en"><strong><em data-nom></em> under sail.</strong> <span data-sources="en"></span> <a data-page target="_blank" rel="noopener">Page about the ship</a></span>
 </p>
 
 <script type="module">
   const $ = (id) => document.getElementById(id);
   const racine = document.documentElement;
+  const NAVIRES = __SHIPS__;
+  let navire = null;
   let vue = null;
   let pleinEcran = false;
   let peutAgrandir = false;
@@ -68,7 +70,7 @@
     $('agrandir').hidden = !pleinEcran && !(peutAgrandir && vue);
     const anglais = racine.lang === 'en';
     $('agrandir').textContent = pleinEcran ? (anglais ? 'Reduce' : 'Réduire') : (anglais ? 'Enlarge' : 'Agrandir');
-    vue?.setAttribute('alt', anglais ? '3D model of the corvette Le Géographe under sail' : 'Modèle 3D de la corvette Le Géographe sous voiles');
+    if (navire) vue?.setAttribute('alt', navire.alt[anglais ? 'en' : 'fr']);
   };
 
   const choisitLangue = (langue) => {
@@ -82,14 +84,15 @@
     vue = null;
     $('etat').hidden = true;
     $('aide').hidden = true;
-    $('image').src = '__PICTURE_URL__';
+    $('image').src = navire.image;
+    $('image').alt = navire.nom;
     $('echec').hidden = false;
     accorde();
   };
 
   const pose = (reglages) => Object.entries(reglages).forEach(([nom, valeur]) => vue.setAttribute(nom, valeur));
 
-  // Mêmes réglages que la vue 3D de legeographe.html.
+  // Mêmes réglages que la vue 3D des pages des navires.
   const cadrage = () => ({
     'camera-orbit': `142deg 76deg ${$('scene').clientWidth < $('scene').clientHeight ? 138 : 104}m`,
     'camera-target': '3.5m 17m 0m',
@@ -120,7 +123,22 @@
   };
   new ResizeObserver(() => { if (recadrage) recadreBientot(); }).observe($('scene'));
 
-  const montre = async () => {
+  const presente = () => {
+    document.title = `${navire.nom}, 3D`;
+    document.querySelectorAll('[data-nom]').forEach((nom) => { nom.textContent = navire.nom; });
+    document.querySelectorAll('[data-sources]').forEach((sources) => { sources.textContent = navire.sources[sources.dataset.sources]; });
+    document.querySelectorAll('[data-page]').forEach((lien) => { lien.href = navire.page; });
+    $('legende').hidden = false;
+  };
+
+  const montre = async (choisi) => {
+    if (navire === choisi) return;
+    navire = choisi;
+    presente();
+    vue?.remove();
+    $('etat').hidden = false;
+    $('aide').hidden = true;
+    $('echec').hidden = true;
     vue = document.createElement('model-viewer');
     pose({
       ...cadrage(),
@@ -135,15 +153,19 @@
       'rotation-per-second': '9deg',
     });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vue.setAttribute('auto-rotate', '');
-    vue.addEventListener('load', () => { $('etat').hidden = true; $('aide').hidden = false; });
-    vue.addEventListener('error', signaleEchec);
-    vue.setAttribute('src', '__MODEL_URL__');
+    // Un modèle remplacé entre-temps peut encore finir ou échouer : on l'ignore.
+    const lancee = vue;
+    vue.addEventListener('load', () => { if (vue === lancee) { $('etat').hidden = true; $('aide').hidden = false; } });
+    vue.addEventListener('error', () => { if (vue === lancee) signaleEchec(); });
+    vue.setAttribute('src', navire.modele);
     $('scene').prepend(vue);
     accorde();
     await import('__VIEWER_URL__');
   };
 
-  // Le dialogue avec le client : langue, thème, plein écran, ouverture des liens.
+  const montreNavire = (choisi) => { montre(choisi).catch(signaleEchec); };
+
+  // Le dialogue avec le client : navire, langue, thème, plein écran, ouverture des liens.
   const relie = async () => {
     const { App, applyDocumentTheme } = await import('__CLIENT_URL__');
     const app = new App(
@@ -176,10 +198,18 @@
       langueDite = true;
       choisitLangue(langue);
     };
-    app.ontoolinput = ({ arguments: demande }) => suitDemande(demande?.language);
+    app.ontoolinput = ({ arguments: demande }) => {
+      suitDemande(demande?.language);
+      montreNavire(NAVIRES[demande?.ship] ?? NAVIRES.geographe);
+    };
     app.ontoolresult = ({ content }) => {
       const texte = content?.find((bloc) => bloc.type === 'text')?.text;
-      try { suitDemande(JSON.parse(texte).language); } catch { /* la langue reste celle du client */ }
+      try {
+        const reponse = JSON.parse(texte);
+        suitDemande(reponse.language);
+        const repondu = Object.values(NAVIRES).find(({ nom }) => nom === reponse.ship);
+        if (repondu) montreNavire(repondu);
+      } catch { /* la langue reste celle du client, le navire celui de la demande */ }
     };
     app.onhostcontextchanged = suitClient;
 
@@ -198,8 +228,13 @@
     suitClient(contexte);
   };
 
-  montre().catch(signaleEchec);
-  relie().catch((erreur) => console.error('Liaison avec le client MCP impossible :', erreur));
+  // Le client dit quel navire montrer. S'il se tait, Le Géographe paraît quand même.
+  const parDefaut = () => { if (!navire) montreNavire(NAVIRES.geographe); };
+  setTimeout(parDefaut, 4000);
+  relie().catch((erreur) => {
+    console.error('Liaison avec le client MCP impossible :', erreur);
+    parDefaut();
+  });
 </script>
 </body>
 </html>

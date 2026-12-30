@@ -10,6 +10,11 @@ import { createFrenchNamesMcpServer } from '../../mcp/server.js';
 const SITE = 'https://www.frenchplacenames.au';
 const ROOT = new URL('../../', import.meta.url);
 
+const SHIPS = [
+  { ship: 'geographe', name: 'Le Géographe', file: 'legeographe' },
+  { ship: 'naturaliste', name: 'Le Naturaliste', file: 'lenaturaliste' },
+];
+
 async function withClient(callback) {
   const server = createFrenchNamesMcpServer();
   const client = new Client({ name: 'fna-test-client', version: '1.0.0' });
@@ -56,27 +61,63 @@ test('the view may load from the website, and from nowhere else', async () => {
   });
 });
 
-test('every website file the view and the answer name is in the repository', async () => {
+test('the 3D tool offers Le Géographe and Le Naturaliste, and no other ship', async () => {
+  await withClient(async (client) => {
+    const { tools } = await client.listTools();
+    const { inputSchema } = tools.find((tool) => tool.name === 'show_ship_3d');
+    assert.deepEqual(inputSchema.properties.ship?.enum, SHIPS.map(({ ship }) => ship));
+    assert.equal(inputSchema.required?.includes('ship') ?? false, false);
+
+    const other = await client.callTool({ name: 'show_ship_3d', arguments: { ship: 'casuarina' } });
+    assert.equal(other.isError, true);
+  });
+});
+
+test('every website file the view and the answers name is in the repository', async () => {
   await withClient(async (client) => {
     const view = await readView(client);
-    const answer = await client.callTool({ name: 'show_ship_3d', arguments: { language: 'fr' } });
-    const files = [...`${view.text}\n${answer.content[0].text}`.matchAll(/https:\/\/www\.frenchplacenames\.au\/([^"'`\s?#]+)/g)]
+    const answers = await Promise.all(
+      SHIPS.map(({ ship }) => client.callTool({ name: 'show_ship_3d', arguments: { ship, language: 'fr' } })),
+    );
+    const texts = [view.text, ...answers.map((answer) => answer.content[0].text)];
+    const files = [...texts.join('\n').matchAll(/https:\/\/www\.frenchplacenames\.au\/([^"'`\s?#]+)/g)]
       .map(([, file]) => file);
-    assert.ok(files.some((file) => file.endsWith('.glb')));
+    for (const { file: ship } of SHIPS) assert.ok(files.includes(`img/${ship}.glb`), ship);
     assert.ok(files.some((file) => file.endsWith('model-viewer.min.js')));
     assert.deepEqual(files.filter((file) => !existsSync(new URL(file, ROOT))), []);
   });
 });
 
-test('the view shows the same edition of the model as the website page', async () => {
-  const page = readFileSync(new URL('legeographe.html', ROOT), 'utf8');
-  const published = page.match(/img\/legeographe\.glb\?v=\d+/)[0];
+test('the view shows the same edition of each model as its website page', async () => {
   await withClient(async (client) => {
-    assert.ok((await readView(client)).text.includes(published));
+    const view = await readView(client);
+    for (const { file } of SHIPS) {
+      const page = readFileSync(new URL(`${file}.html`, ROOT), 'utf8');
+      const published = page.match(new RegExp(`img/${file}\\.glb\\?v=\\d+`))[0];
+      assert.ok(view.text.includes(published), published);
+    }
   });
 });
 
-test('a client without 3D still gets a description, links and a picture', async () => {
+test('a client without 3D gets the description, links and picture of the ship asked for', async () => {
+  await withClient(async (client) => {
+    const response = await client.callTool({ name: 'show_ship_3d', arguments: { ship: 'naturaliste', language: 'fr' } });
+    assert.equal(response.isError, undefined);
+
+    const data = JSON.parse(response.content[0].text);
+    assert.equal(data.ship, 'Le Naturaliste');
+    assert.equal(data.pageUrl, `${SITE}/lenaturaliste.html`);
+    assert.match(data.modelUrl, /lenaturaliste\.glb/);
+    assert.match(data.description, /gabare/);
+    assert.match(data.sources, /Jacky Athimon/);
+    assert.match(data.sources, /journal d’Hamelin/);
+
+    const picture = response.content.find((block) => block.type === 'image');
+    assert.deepEqual(Buffer.from(picture.data, 'base64'), readFileSync(new URL('img/lenaturaliste_3d_vignette.jpg', ROOT)));
+  });
+});
+
+test('without a ship name, the answer is about Le Géographe', async () => {
   await withClient(async (client) => {
     const response = await client.callTool({ name: 'show_ship_3d', arguments: { language: 'fr' } });
     assert.equal(response.isError, undefined);
@@ -104,14 +145,17 @@ test('the 3D answer follows the language asked, French by default', async () => 
     assert.equal(english.language, 'en');
     assert.match(english.sources, /Gicquel’s journal/);
     assert.equal((await read({})).language, 'fr');
+    assert.match((await read({ ship: 'naturaliste', language: 'en' })).sources, /Hamelin’s journal/);
   });
 });
 
 test('the 3D answer stays under the size above which Claude no longer feeds the view', async () => {
   await withClient(async (client) => {
-    const response = await client.callTool({ name: 'show_ship_3d', arguments: {} });
-    assert.equal(response.isError, undefined);
-    // Seuil documenté : environ 150 000 caractères.
-    assert.ok(JSON.stringify(response).length < 120_000);
+    for (const { ship } of SHIPS) {
+      const response = await client.callTool({ name: 'show_ship_3d', arguments: { ship } });
+      assert.equal(response.isError, undefined);
+      // Seuil documenté : environ 150 000 caractères.
+      assert.ok(JSON.stringify(response).length < 120_000, ship);
+    }
   });
 });

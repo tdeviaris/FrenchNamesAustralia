@@ -17,7 +17,7 @@ The server exposes:
 - 343 French translations of Flinders quotations and 143 Hakluyt attributions;
 - structured, exhaustive statistics over the matching corpus;
 - the 40 plates of the atlas by Lesueur and Petit, and 333 images of the toponym records, displayed as a gallery in the conversation by clients that support MCP Apps;
-- the 3D model of Le Géographe, displayed the same way.
+- the 3D models of Le Géographe and Le Naturaliste, displayed the same way.
 
 The JSON and GeoJSON files in `data/` remain the sources of truth. The MCP server does not call an LLM and does not modify the datasets. One tool, `search_documents`, queries OpenAI's vector store search; every other tool answers from the repository alone.
 
@@ -58,7 +58,7 @@ The endpoint uses stateless Streamable HTTP with JSON responses. Since it is alr
 | `list_remarkable_dates` | List the milestone dates of the three expeditions, in French and English. |
 | `get_dataset_summary` | Inspect corpus size, sources, coordinate and date bounds, and integrity invariants. |
 | `show_images` | Find illustrations and photographs, and display them as a gallery; elsewhere, return titles, credits, links, and up to three pictures. |
-| `show_ship_3d` | Display the interactive 3D model of Le Géographe; elsewhere, return a description, links, and a picture. |
+| `show_ship_3d` | Display the interactive 3D model of Le Géographe or Le Naturaliste (`ship`); elsewhere, return a description, links, and a picture. |
 
 Detailed result lists are paginated. Pagination never limits `analyze_toponyms`, `get_route_summary`, or `get_journal_day`: they always use every matching record and return `truncated: false`.
 
@@ -68,7 +68,9 @@ Detailed result lists are paginated. Pagination never limits `analyze_toponyms`,
 
 `show_ship_3d` follows the [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) standard, so one view serves Claude, ChatGPT, and the other hosts that implement it. The tool names a `ui://` resource, `mcp/navire-3d.html`, which the host renders in a sandboxed frame. The frame loads the viewer, the model, and the MCP Apps client from the website, the only origin its content security policy allows.
 
-- `mcp/navire3d.js` holds the addresses and the texts. The model address must match the one in `legeographe.html`; a test checks it.
+- `mcp/navire3d.js` holds the addresses and the texts of each ship. A model address must match the one in the page of its ship, `legeographe.html` or `lenaturaliste.html`; a test checks it.
+- One view serves both ships. It learns which one to show from the call (`ship`, `geographe` by default) or from the answer, and falls back to Le Géographe if the host sends neither within four seconds.
+- The pictures are read from literal paths: Vercel bundles only the files it can find that way, so a computed path would work locally and break the deployed server.
 - Hosts cache the view by its address. After changing `mcp/navire-3d.html` in production, raise the number in `SHIP_VIEW_URI`.
 - `lib/ext-apps/app-with-deps.js` is the browser client of `@modelcontextprotocol/ext-apps` 1.7.5, copied unchanged. The 2.x line needs version 2 of the MCP SDK.
 - The browser console reports a blocked WebAssembly module. It is an optional decoder of the viewer, which this model does not use.
@@ -156,7 +158,7 @@ fna://dataset/summary
 fna://toponyms/{code}/{language}
 fna://routes/{expedition}
 fna://journals/{date}
-ui://frenchplacenames/navire-3d-v1.html
+ui://frenchplacenames/navire-3d-v2.html
 ```
 
 Examples:

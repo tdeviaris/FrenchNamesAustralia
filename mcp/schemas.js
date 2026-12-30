@@ -355,6 +355,10 @@ export const SearchDocumentsSchema = z
   .strict();
 
 export const ShowShip3dSchema = {
+  ship: z
+    .enum(['geographe', 'naturaliste'])
+    .optional()
+    .describe("'geographe' for Le Géographe, Baudin's corvette, or 'naturaliste' for Le Naturaliste, Hamelin's storeship. Defaults to 'geographe'."),
   language: z
     .enum(['fr', 'en'])
     .optional()

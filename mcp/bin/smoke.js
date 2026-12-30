@@ -31,6 +31,7 @@ const CALLS = [
   ['list_remarkable_dates', { expedition: 'Flinders' }, (r) => `${r.total} jalons`],
   ['show_images', { query: 'ornithorynque', language: 'fr' }, (r) => `${r.items[0]?.title}, ${r.items[0]?.subtitle}`],
   ['show_ship_3d', { language: 'fr' }, (r) => `${r.ship}, ${r.modelUrl}`],
+  ['show_ship_3d', { ship: 'naturaliste', language: 'fr' }, (r) => `${r.ship}, ${r.modelUrl}`],
 ];
 
 const RESOURCES = [
