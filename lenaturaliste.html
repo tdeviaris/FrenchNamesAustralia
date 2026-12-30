@@ -100,10 +100,118 @@
         .specs ul { margin: 0; padding-left: 18px; }
         .specs li { margin: 4px 0; }
 
+        /* En haut de la fiche : les vues cotées et, à côté, le visuel 3D, qui en prend toute la hauteur. L'image est plus haute
+           que nécessaire : seuls du ciel et de la mer sont rognés, jamais le navire. */
+        .visuels { margin-bottom: 28px; }
+        .visuels .figure { margin: 0; }
+        .modele-3d {
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+        }
+        .visuel-3d {
+            position: relative;
+            flex: 1 1 0;
+            min-height: 480px;
+            width: 100%;
+            margin: 16px 0 0;
+            padding: 0;
+            border: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(#f7f9fc, #dfe6ee);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+            cursor: pointer;
+        }
+        .visuel-3d img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .visuel-3d:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
         @media (max-width: 860px) {
             .columns { grid-template-columns: 1fr; }
             .text { text-align: left; }
+            .visuel-3d {
+                flex: none;
+                align-self: center;
+                width: min(100%, 520px);
+                min-height: 0;
+                aspect-ratio: 5 / 7;
+            }
         }
+
+        .bouton-3d {
+            display: block;
+            margin: 0 auto;
+            padding: 12px 26px;
+            border: 0;
+            border-radius: 999px;
+            background: #0056b3;
+            color: #fff;
+            font: 700 1rem/1.3 'Lato', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .bouton-3d em { margin-right: 0.1em; }
+        .bouton-3d:hover { background: #003f82; }
+        .bouton-3d:focus-visible,
+        .visuel-3d:focus-visible,
+        .vue-3d-fermer:focus-visible { outline: 3px solid #4c9be8; outline-offset: 2px; }
+
+        html:has(.vue-3d[open]) { overflow: hidden; }
+        .vue-3d {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            overflow: hidden;
+            background: linear-gradient(#f7f9fc, #dfe6ee);
+            color: #222;
+        }
+        .vue-3d-scene,
+        .vue-3d model-viewer { width: 100%; height: 100%; }
+        .vue-3d model-viewer { background: transparent; --progress-bar-color: #0056b3; }
+        .vue-3d-fermer {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            min-height: 44px;
+            padding: 8px 20px;
+            border: 0;
+            border-radius: 999px;
+            background: #1f1f1f;
+            color: #fff;
+            font: 700 1rem/1.3 'Lato', sans-serif;
+            cursor: pointer;
+        }
+        .vue-3d-fermer:hover { background: #0056b3; }
+        .vue-3d-aide,
+        .vue-3d-etat {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 0 16px;
+            text-align: center;
+            pointer-events: none;
+        }
+        .vue-3d-aide { bottom: 14px; font-size: 0.9rem; line-height: 1.4; }
+        .vue-3d-aide > span {
+            width: fit-content;
+            margin: 0 auto;
+            padding: 6px 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .vue-3d-etat { top: 46%; font-size: 1.05rem; }
+        .vue-3d-etat[hidden] { display: none; }
 
         [data-lang] { display: none; }
         html[lang^="en"] [data-lang="en"],
@@ -122,6 +230,24 @@
     <main class="container">
     <div data-lang="fr">
         <h1 class="sr-only">Le Naturaliste</h1>
+        <div class="columns visuels">
+            <figure class="figure">
+                <picture>
+                    <source srcset="img/lenaturaliste_vues_fr.avif" type="image/avif">
+                    <img src="img/lenaturaliste_vues_fr.jpg" width="2120" height="2486" alt="Vue de dessus et profil du Naturaliste, avec ses trois pavillons et trois sabords ouverts par bord" loading="lazy" decoding="async">
+                </picture>
+                <figcaption><strong>Vue de dessus et profil du <em>Naturaliste</em> pendant l’expédition.</strong> Reconstitution 3D d’après la maquette de Jacky Athimon (2025, à l’initiative de Serge Plat), les dimensions de la coque, des mâts et des vergues données dans le journal de Baudin (Archives nationales, MAR/5JJ/35), et le journal d’Hamelin. Les six canons, trois par bord, suivent cette maquette et deux images d’époque : l’aquarelle du journal de Baudin et la vue de la rade de Coupang (atlas de Lesueur et Petit, pl. XXXIX). Selon Hamelin, la chaloupe est sur la grande écoutille, le grand canot dedans, et le petit canot sur la poupe. Pavillons du 24 avril 1802, à l’arrivée devant Port Jackson (Sydney), d’après son journal : pavillon blanc de parlementaire au mât de misaine, flamme nationale au grand mât, pavillon national à la poupe. Dans la vue 3D, la gabare est sous voiles ; la forme des fonds, la hauteur des vergues, la coupe des voiles et les aménagements intérieurs sont restitués.</figcaption>
+            </figure>
+            <div class="modele-3d">
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>Voir <em>Le Naturaliste</em> en 3D</span></button>
+                <button type="button" class="visuel-3d" data-ouvre-3d>
+                    <picture>
+                        <source srcset="img/lenaturaliste_visuel_3d.avif" type="image/avif">
+                        <img src="img/lenaturaliste_visuel_3d.jpg" width="1100" height="2530" alt="Ouvrir la vue 3D : Le Naturaliste sous voiles, vu de trois quarts avant" loading="lazy" decoding="async">
+                    </picture>
+                </button>
+            </div>
+        </div>
         <div class="columns">
             <div class="text">
                 <p>Le <em>Naturaliste</em> était une gabare française de la classe Salamandre, lancée en 1795 sous le nom de <em>La Menaçante</em>. Renommé <em>Le Naturaliste</em> en 1800, le bâtiment fut placé sous le commandement d’Emmanuel Hamelin, alors capitaine de frégate.</p>
@@ -183,6 +309,24 @@
 
     <div data-lang="en">
         <h1 class="sr-only">Le Naturaliste</h1>
+        <div class="columns visuels">
+            <figure class="figure">
+                <picture>
+                    <source srcset="img/lenaturaliste_vues_en.avif" type="image/avif">
+                    <img src="img/lenaturaliste_vues_en.jpg" width="2120" height="2486" alt="Top view and side profile of Le Naturaliste, with her three flags and three open gun ports on each side" loading="lazy" decoding="async">
+                </picture>
+                <figcaption><strong>Top view and side profile of <em>Le Naturaliste</em> during the expedition.</strong> 3D reconstruction based on the model made by Jacky Athimon (2025, on the initiative of Serge Plat), the dimensions of the hull, masts and yards given in Baudin’s journal (Archives nationales, MAR/5JJ/35), and Hamelin’s journal. The six guns, three on each side, follow that model and two period images: the watercolour in Baudin’s journal and the view of the Kupang roadstead (atlas by Lesueur and Petit, pl. XXXIX). According to Hamelin, the longboat sits on the main hatch with the large boat inside it, and the small boat hangs at the stern. Flags of 24 April 1802, on arrival off Port Jackson (Sydney), after his journal: white flag of truce at the foremast, national pennant at the mainmast, national flag at the stern. In the 3D view the <em>gabare</em> is under sail; the shape of the bottom, the height of the yards, the cut of the sails and the interior arrangements are conjectural.</figcaption>
+            </figure>
+            <div class="modele-3d">
+                <button type="button" class="bouton-3d" data-ouvre-3d><span>View <em>Le Naturaliste</em> in 3D</span></button>
+                <button type="button" class="visuel-3d" data-ouvre-3d>
+                    <picture>
+                        <source srcset="img/lenaturaliste_visuel_3d.avif" type="image/avif">
+                        <img src="img/lenaturaliste_visuel_3d.jpg" width="1100" height="2530" alt="Open the 3D view: Le Naturaliste under sail, seen from the bow quarter" loading="lazy" decoding="async">
+                    </picture>
+                </button>
+            </div>
+        </div>
         <div class="columns">
             <div class="text">
                 <p><em>Le Naturaliste</em> was a French Salamandre-class <em>gabare</em> (naval storeship) launched in 1795 under the name <em>La Menaçante</em>. She was renamed <em>Le Naturaliste</em> in 1800 and placed under the command of Emmanuel Hamelin, then a frigate captain (<em>capitaine de frégate</em>).</p>
@@ -243,12 +387,97 @@
     </div>
     </main>
 
+    <dialog class="vue-3d" id="vue-3d" aria-label="Le Naturaliste, 3D">
+        <div class="vue-3d-scene" id="vue-3d-scene"></div>
+        <p class="vue-3d-etat" id="vue-3d-etat" role="status">
+            <span data-lang="fr">Chargement du modèle…</span>
+            <span data-lang="en">Loading the model…</span>
+        </p>
+        <p class="vue-3d-etat" id="vue-3d-echec" role="alert" hidden>
+            <span data-lang="fr">Le modèle 3D n’a pas pu s’afficher. Vérifiez la connexion, puis rouvrez cette vue.</span>
+            <span data-lang="en">The 3D model could not be displayed. Check your connection, then reopen this view.</span>
+        </p>
+        <p class="vue-3d-aide">
+            <span data-lang="fr">Glissez pour tourner, zoomez avec la molette ou en pinçant, cliquez sur un détail pour le centrer.</span>
+            <span data-lang="en">Drag to rotate, scroll or pinch to zoom, click or tap a detail to centre it.</span>
+        </p>
+        <button type="button" class="vue-3d-fermer" id="vue-3d-fermer" autofocus>
+            <span data-lang="fr">Fermer</span>
+            <span data-lang="en">Close</span>
+        </button>
+    </dialog>
+
     <script>
         (function () {
             const savedLang = localStorage.getItem('language');
             if (savedLang === 'fr' || savedLang === 'en') {
                 document.documentElement.lang = savedLang;
             }
+        })();
+
+        // Vue 3D : la visionneuse et le modèle (environ 7 Mo) ne sont chargés qu'à la première ouverture.
+        (function () {
+            const VISIONNEUSE = 'lib/model-viewer/model-viewer.min.js?v=4.4.0';
+            const MODELE = 'img/lenaturaliste.glb?v=20261230';
+            const fenetre = document.getElementById('vue-3d');
+            const scene = document.getElementById('vue-3d-scene');
+            const etat = document.getElementById('vue-3d-etat');
+            const echec = document.getElementById('vue-3d-echec');
+            const sansMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let vue = null;
+            let echecs = 0;
+
+            const signaleEchec = () => {
+                etat.hidden = true;
+                echec.hidden = false;
+                vue?.remove();
+                vue = null;
+                echecs += 1;
+            };
+
+            const prepare = async () => {
+                if (vue) return;
+                etat.hidden = false;
+                echec.hidden = true;
+                vue = document.createElement('model-viewer');
+                const reglages = {
+                    alt: document.documentElement.lang.startsWith('en') ? '3D model of the storeship Le Naturaliste under sail' : 'Modèle 3D de la gabare Le Naturaliste sous voiles',
+                    'camera-controls': '',
+                    'touch-action': 'none',
+                    'interaction-prompt': 'none',
+                    'camera-orbit': `142deg 76deg ${window.innerWidth < window.innerHeight ? 138 : 104}m`,
+                    'camera-target': '3.5m 17m 0m',
+                    'min-camera-orbit': 'auto auto 3m',
+                    'max-camera-orbit': 'auto 170deg 160m',
+                    'field-of-view': '32deg',
+                    'min-field-of-view': '12deg',
+                    'max-field-of-view': '45deg',
+                    'shadow-intensity': '0',
+                    'tone-mapping': 'neutral',
+                    'rotation-per-second': '9deg'
+                };
+                Object.entries(reglages).forEach(([nom, valeur]) => vue.setAttribute(nom, valeur));
+                if (!sansMouvement) vue.setAttribute('auto-rotate', '');
+                vue.addEventListener('load', () => { etat.hidden = true; });
+                vue.addEventListener('error', signaleEchec);
+                // La visionneuse mémorise les échecs par adresse : un nouvel essai demande une adresse nouvelle.
+                vue.setAttribute('src', echecs ? `${MODELE}&essai=${echecs}` : MODELE);
+                scene.append(vue);
+                try {
+                    await import(new URL(VISIONNEUSE, document.baseURI).href);
+                } catch (erreur) {
+                    signaleEchec();
+                }
+            };
+
+            const ouvre = () => {
+                fenetre.showModal();
+                prepare();
+            };
+            document.querySelectorAll('[data-ouvre-3d]').forEach((bouton) => bouton.addEventListener('click', ouvre));
+            // lenaturaliste.html#3d (liens « Maquette 3D ») ouvre directement la vue 3D ; la fermer découvre la fiche.
+            if (window.location.hash === '#3d') ouvre();
+            document.getElementById('vue-3d-fermer').addEventListener('click', () => fenetre.close());
         })();
     </script>
 </body>
