@@ -68,6 +68,22 @@
             color: #555;
         }
         .source-credit a { color: #0056b3; }
+
+        .approfondir { margin-top: 28px; padding-top: 22px; border-top: 1px solid #ddd; }
+        .approfondir h2 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.3; }
+        .approfondir h3 { margin: 0 0 8px; font-size: 1rem; }
+        .approfondir .figure:first-child { margin-top: 0; }
+        .approfondir .figure + .figure { margin-top: 24px; }
+        .approfondir .figure img, .approfondir .agrandir { max-width: 540px; margin: 0 auto; }
+        .approfondir .figure figcaption { font-size: 0.85rem; }
+        .approfondir a { color: #0056b3; }
+        .references ul { margin: 0; padding-left: 18px; font-size: 0.85rem; line-height: 1.5; color: #555; }
+        .references li { margin: 4px 0; }
+        /* Sur grand écran, les références se placent sous le texte, à côté des images. */
+        @media (min-width: 861px) {
+            .approfondir .columns { grid-template-rows: auto 1fr; }
+            .approfondir .documents { grid-column: 2; grid-row: 1 / span 2; }
+        }
         .specs {
             width: 100%;
             border-collapse: separate;
@@ -136,7 +152,7 @@
                             <tr><th>Sort</th><td>Désarmé à l’île de France le 29 août 1803</td></tr>
                             <tr>
                                 <th>Citation de Baudin (lettre adressée à Jussieu)</th>
-                                <td><em>« En remplacement du Naturaliste, je me suis décidé à faire l’achat d’un petit bâtiment de trente tonneaux, que j’ai nommé le Casuarina, parce qu’il est construit en grande partie du bois qui porte ce nom. Cette petite embarcation va désormais m’accompagner, et me sera de la plus grande utilité. Si je l’avois eue plus tôt, quelques lieux où je n’ai pu pénétrer ne seroient pas restés sans examen. Son peu de tirant d’eau me mettra à même d’aborder par-tout. »</em></td>
+                                <td><em>« En remplacement du Naturaliste, je me suis décidé à faire l’achat d’un petit bâtiment de trente tonneaux, que j’ai nommé le Casuarina, parce qu’il est construit en grande partie du bois qui porte ce nom. Cette petite embarcation va désormais m’accompagner, et me sera de la plus grande utilité. Si je l’avois eue plus tôt, quelques lieux où je n’ai pu pénétrer ne seroient pas restés sans examen. Son peu de tirant d’eau me mettant à même d’aller partout à terre, je pourrai désormais tout examiner […] »</em></td>
                             </tr>
                         </tbody>
                     </table>
@@ -146,11 +162,39 @@
             <figure class="figure full-width">
                 <picture>
                     <source srcset="img/Casuarina_freycinet.avif" type="image/avif">
-                    <img src="img/Casuarina_freycinet.jpg" alt="Le Casuarina" loading="lazy" decoding="async">
+                    <img src="img/Casuarina_freycinet.jpg" width="1552" height="688" alt="Le Casuarina" loading="lazy" decoding="async">
                 </picture>
                 <figcaption><em>Le Casuarina</em> accompagne <em>Le Géographe</em> et <em>Le Naturaliste</em>, détail du cartouche de la carte de Freycinet.</figcaption>
             </figure>
-            <p class="source-credit">Pour approfondir : <a href="details/Baudin592F.html" target="_blank" rel="noopener noreferrer">Le Casuarina</a></p>
+            <!-- Passages et images repris de details/Baudin592F.html, que la carte ouvre pour les lieux nommés d’après le navire :
+                 toute correction est à reporter dans les deux pages. -->
+            <section class="approfondir" aria-labelledby="approfondir-fr">
+                <h2 id="approfondir-fr">Pour approfondir</h2>
+                <div class="columns">
+                    <div class="text">
+                        <p>Dans une lettre rédigée à Port Jackson le 11 novembre 1802, soit le 20 brumaire an XI, et adressée au « citoyen Jussieu », professeur au Muséum national d’Histoire naturelle à Paris, Baudin explique son choix :</p>
+                        <p>« En remplacement du <em>Naturaliste</em>, je me suis décidé à faire l’achat d’un petit bâtiment de trente tonneaux que j’ai nommé le <em>Casuarina</em>, parce qu’il est construit en grande partie du bois qui porte ce nom. Cette petite embarcation va désormais m’accompagner et il me sera de la plus grande utilité. Si je l’avais eu plus tôt quelques lieux ou je n’ai pas pu pénétrer ne seraient pas restés sans examen. Son peu de tirant d’eau me mettant à même d’aller partout à terre, je pourrai désormais tout examiner et ne rien laisser à faire à ceux qui nous succèderont dans un semblable travail ».</p>
+                        <p>Baudin confia le commandement du <em>Casuarina</em> à son jeune officier Louis de Freycinet. Celui-ci accepta la charge, mais nota dans son journal qu’à sa première visite à bord, il constata que le bâtiment faisait « cinq pouces d’eau par jour » et qu’il ne doutait pas que le <em>Casuarina</em> aurait de « mauvaises qualités à la mer », rendant sa navigation à la fois difficile et peu commode. Autorisé par Baudin à modifier le bâtiment, Freycinet fit notamment ajouter du poids à l’arrière et replacer le mât en position verticale, afin d’en améliorer autant que possible la tenue.</p>
+                        <p>Baudin précisa également les conditions du commandement confié à Freycinet :</p>
+                        <p>« Vous n'aurez pour officier sur ce petit Bâtiment que le Cen Brevedent aspirant de la marine. Il aura votre table, mais il couchera en avant dans la cabane qui a été faite pour lui. Votre équipage sera de 14 hommes tout compris ; on vous les donnera aussi bons qu'il sera possible ».</p>
+                    </div>
+                    <div class="documents">
+                        <figure class="figure">
+                            <img src="details/Baudin592F_html_image001.jpg" width="801" height="504" alt="Extrait du brouillon d'une lettre de Baudin à Jussieu" loading="lazy" decoding="async">
+                            <figcaption><strong>Extrait du brouillon d’une lettre de Baudin à Jussieu</strong>, dans laquelle il explique les raisons qui l’ont conduit à acheter le <em>Casuarina</em>.<br>Manuscrit 2082, pièce 5, 20 brumaire an XI [11 novembre 1802].<br>Source : Muséum national d’Histoire naturelle, Paris.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="references">
+                        <h3>Références</h3>
+                        <ul>
+                            <li>« Voyage de découverte aux Terres Australes (1800–1804), à bord des vaisseaux <em>Le Géographe</em> et <em>Le Naturaliste</em> », <em>Catalogue général des manuscrits des bibliothèques publiques de France</em>, Muséum national d’Histoire naturelle, Ms 2082, item 5.</li>
+                            <li>Louis de Freycinet, journal de mer, Archives nationales de France, MAR/5JJ/49–50.</li>
+                            <li>Louis de Freycinet, journal de mer, édition disponible sur le site <em>The Baudin Legacy Project</em>, p. 70.</li>
+                            <li>Freycinet, L. (1815), <em>Voyage de découvertes aux terres australes. Navigation et Géographie</em>, p. 80.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <div data-lang="en">
@@ -186,11 +230,39 @@
             <figure class="figure full-width">
                 <picture>
                     <source srcset="img/Casuarina_freycinet.avif" type="image/avif">
-                    <img src="img/Casuarina_freycinet.jpg" alt="Le Casuarina" loading="lazy" decoding="async">
+                    <img src="img/Casuarina_freycinet.jpg" width="1552" height="688" alt="Le Casuarina" loading="lazy" decoding="async">
                 </picture>
                 <figcaption><em>Le Casuarina</em> accompanies <em>Le Géographe</em> and <em>Le Naturaliste</em>, detail from the cartouche of Freycinet’s map.</figcaption>
             </figure>
-            <p class="source-credit">Read more: <a href="details/Baudin592E.html" target="_blank" rel="noopener noreferrer">Le Casuarina</a></p>
+            <!-- Passages et images repris de details/Baudin592E.html, que la carte ouvre pour les lieux nommés d’après le navire :
+                 toute correction est à reporter dans les deux pages. -->
+            <section class="approfondir" aria-labelledby="approfondir-en">
+                <h2 id="approfondir-en">More about the ship</h2>
+                <div class="columns">
+                    <div class="text">
+                        <p>In a letter written at Port Jackson on 11 November 1802, or 20 Brumaire Year XI, and addressed to “Citizen Jussieu”, professor at the Muséum national d’Histoire naturelle in Paris, Baudin explained his decision:</p>
+                        <p>“In replacement of the <em>Naturaliste</em>, I decided to purchase a small vessel of thirty tons, which I have named the <em>Casuarina</em>, because it is built largely from the wood that bears that name. This small craft will henceforth accompany me and will be of the greatest use. Had I had it earlier, several places into which I was unable to penetrate would not have remained unexamined. Its shallow draught will enable me to go close inshore almost everywhere; I shall now be able to examine everything and leave nothing for those who may follow us in such work.”</p>
+                        <p>Baudin placed the <em>Casuarina</em> under the command of his young officer Louis de Freycinet. Freycinet accepted the post, but recorded in his journal that, on his first visit aboard, he noticed that the vessel was taking in “five inches of water a day”. He also judged that the <em>Casuarina</em> would undoubtedly have “poor qualities at sea”, making navigation both difficult and uncomfortable. Since Baudin had authorised him to make alterations, Freycinet modified the vessel by adding weight to the stern and setting the mast in a vertical position, in an effort to improve her handling.</p>
+                        <p>Baudin also set out the conditions of Freycinet’s command:</p>
+                        <p>“Citizen Brevedent, midshipman, will be the only officer serving with you on this small vessel. He will dine at your table, but will sleep forward in the cabin that has been made for him. Your crew will consist of fourteen men in all; they will be chosen as well as possible.”</p>
+                    </div>
+                    <div class="documents">
+                        <figure class="figure">
+                            <img src="details/Baudin592F_html_image001.jpg" width="801" height="504" alt="Extract from draft letter from Baudin to Jussieu" loading="lazy" decoding="async">
+                            <figcaption><strong>Extract from the draft of a letter from Baudin to Jussieu</strong>, in which Baudin explains why he decided to purchase the <em>Casuarina</em>.<br>Manuscript 2082, item 5, 20 Brumaire Year XI [11 November 1802].<br>Source: Muséum national d’Histoire naturelle, Paris.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="references">
+                        <h3>References</h3>
+                        <ul>
+                            <li>“Voyage de découverte aux Terres Australes (1800–1804), à bord des vaisseaux <em>Le Géographe</em> et <em>Le Naturaliste</em>,” <em>Catalogue général des manuscrits des bibliothèques publiques de France</em>, Muséum national d’Histoire naturelle, Ms 2082, item 5.</li>
+                            <li>Louis de Freycinet, sea journal, Archives nationales de France, MAR/5JJ/49–50.</li>
+                            <li>Louis de Freycinet, sea journal, available through <em>The Baudin Legacy Project</em>, p. 70.</li>
+                            <li>Freycinet, L. (1815), <em>Voyage de découvertes aux terres australes. Navigation et Géographie</em>, p. 80.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -202,5 +274,6 @@
             }
         })();
     </script>
+    <script src="js/agrandir-illustrations.js?v=20261230b"></script>
 </body>
 </html>

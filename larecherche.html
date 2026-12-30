@@ -66,6 +66,23 @@
         }
         .source-credit a { color: #0056b3; }
 
+        .approfondir { margin-top: 28px; padding-top: 22px; border-top: 1px solid #ddd; }
+        .approfondir h2 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.3; }
+        .approfondir h3 { margin: 0 0 8px; font-size: 1rem; }
+        .approfondir .figure:first-child { margin-top: 0; }
+        .approfondir .figure + .figure { margin-top: 24px; }
+        .approfondir .figure img, .approfondir .agrandir { max-width: 540px; margin: 0 auto; }
+        .approfondir .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+        .approfondir .figure figcaption { font-size: 0.85rem; }
+        .approfondir a { color: #0056b3; }
+        .references ul { margin: 0; padding-left: 18px; font-size: 0.85rem; line-height: 1.5; color: #555; }
+        .references li { margin: 4px 0; }
+        /* Sur grand écran, les références se placent sous le texte, à côté des images. */
+        @media (min-width: 861px) {
+            .approfondir .columns { grid-template-rows: auto 1fr; }
+            .approfondir .documents { grid-column: 2; grid-row: 1 / span 2; }
+        }
+
         .specs {
             width: 100%;
             border-collapse: separate;
@@ -132,7 +149,7 @@
                 <figure class="figure">
                     <picture>
                         <source srcset="img/recherche_and_esperance.avif" type="image/avif">
-                        <img src="img/recherche_and_esperance.jpg" alt="La Recherche et L’Espérance" loading="lazy" decoding="async">
+                        <img src="img/recherche_and_esperance.jpg" width="3611" height="2279" alt="La Recherche et L’Espérance" loading="lazy" decoding="async">
                     </picture>
                     <figcaption><em>La Recherche</em> et <em>L’Espérance</em>, peinture de François Joseph Frédéric Roux. Dans <em>Album de famille : vie maritime et militaire de M. le comte Philibert Willaumez</em>, planche 17.<br>Source et crédits photographiques : © Musée national de la Marine / P. Dantec</figcaption>
                 </figure>
@@ -171,11 +188,44 @@
         <figure class="figure full-width">
             <picture>
                 <source srcset="img/larecherche1.avif" type="image/avif">
-                <img src="img/larecherche1.jpg" alt="Illustration de La Recherche" loading="lazy" decoding="async">
+                <img src="img/larecherche1.jpg" width="2624" height="1632" alt="Illustration de La Recherche" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>La Recherche (1791)</strong> — Évocation historique numérique du navire de Bruny d’Entrecasteaux.</figcaption>
         </figure>
-        <p class="source-credit">Pour approfondir : <a href="details/Entre03F.html" target="_blank" rel="noopener noreferrer">La Recherche</a></p>
+        <!-- Passages et images repris de details/Entre03F.html, que la carte ouvre pour les lieux nommés d’après le navire :
+             toute correction est à reporter dans les deux pages. -->
+        <section class="approfondir" aria-labelledby="approfondir-fr">
+            <h2 id="approfondir-fr">Pour approfondir</h2>
+            <div class="columns">
+                <div class="text">
+                    <p>Le bâtiment <em>la Recherche</em>, anciennement <em>la Truite</em>, construit en 1787 et initialement destiné au transport de bois pour la construction, mesurait environ 36 mètres de longueur pour 9,10 mètres de largeur. Les plans d’arrimage de <em>La Recherche</em>, dessinés par d’Auribeau en septembre 1791, indiquent que le bâtiment, une fois mâté mais encore à l’état lège, avait un tirant d’eau de 2,54 m à l’avant et de 2,79 m à l’arrière. Après la mise en place du lest de fer, disposé autant que possible vers l’arrière, ces valeurs atteignaient respectivement 2,71 m et 3,30 m. Le chargement des vivres, de l’eau et du matériel nécessaire à l’expédition devait encore augmenter sensiblement son tirant d’eau.</p>
+                    <p>Les transformations opérées lors de son armement comprenaient notamment l'aménagement d'un faux-pont (orlop deck), le dégagement partiel de la batterie pour l'installation de canons, l'ajout d'une dunette destinée au commandant sur l'arrière, ainsi que le doublage et le cloutage de la coque. L'innovation principale concernait les cuisines, construites en fer plutôt qu'en brique et conçues pour brûler du charbon plutôt que du bois.</p>
+                </div>
+                <div class="documents">
+                    <figure class="figure">
+                        <div class="plans">
+                            <picture>
+                                <source srcset="img/larecherche_arrimage_1.avif" type="image/avif">
+                                <img src="details/Entre03_plan-arrimage-1.jpg" data-grand="details/Entre03_plan-arrimage-1.jpg" width="3046" height="4263" alt="Plan de la dunette et des aménagements de La Recherche, avec annotations manuscrites" loading="lazy" decoding="async">
+                            </picture>
+                            <picture>
+                                <source srcset="img/larecherche_arrimage_2.avif" type="image/avif">
+                                <img src="details/Entre03_plan-arrimage-2.jpg" data-grand="details/Entre03_plan-arrimage-2.jpg" width="3191" height="4320" alt="Plan des soutes de La Recherche, avec annotations manuscrites" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <figcaption>Deux des plans d’arrimage dessinés par d’Auribeau en septembre 1791 montrant la disposition du lest de fer, des barriques, des provisions, du matériel et des différentes soutes (à bois, à sel, à pain, à légumes, à biscuit, soute pour les objets d’échange, soute au chirurgien, au général, etc.) de <em>La Recherche</em>.<br>Archives nationales, Marine 5 JJ 13C, p. 36-42. Illustrations reproduites dans l’ouvrage d’Hélène Richard.</figcaption>
+                    </figure>
+                </div>
+                <div class="references">
+                    <h3>Références</h3>
+                    <ul>
+                        <li>D’Auribeau, <em>Plans d’arrimage de la Recherche</em>, septembre 1791, Archives nationales, Marine 5 JJ 13C, p. 36-42.</li>
+                        <li>La Billardière, <em>Relation du voyage à la recherche de La Pérouse</em>, 1799, tome I (mesures retrouvées dans l’édition anglaise de 1800, p. 3).</li>
+                        <li>Richard, H. (1986), <em>Le voyage d'Entrecasteaux à la recherche de Lapérouse</em>, Éditions du CTHS, Paris, pp. 74-80.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
 
     <div data-lang="en">
@@ -191,7 +241,7 @@
                 <figure class="figure">
                     <picture>
                         <source srcset="img/recherche_and_esperance.avif" type="image/avif">
-                        <img src="img/recherche_and_esperance.jpg" alt="La Recherche and L'Espérance" loading="lazy" decoding="async">
+                        <img src="img/recherche_and_esperance.jpg" width="3611" height="2279" alt="La Recherche and L'Espérance" loading="lazy" decoding="async">
                     </picture>
                     <figcaption><em>La Recherche</em> and <em>L’Espérance</em>, painting by François Joseph Frédéric Roux. In <em lang="fr">Album de famille : vie maritime et militaire de M. le comte Philibert Willaumez</em>, plate 17.<br>Source and photo credit: © Musée national de la Marine / P. Dantec</figcaption>
                 </figure>
@@ -230,11 +280,44 @@
         <figure class="figure full-width">
             <picture>
                 <source srcset="img/larecherche1.avif" type="image/avif">
-                <img src="img/larecherche1.jpg" alt="La Recherche" loading="lazy" decoding="async">
+                <img src="img/larecherche1.jpg" width="2624" height="1632" alt="La Recherche" loading="lazy" decoding="async">
             </picture>
             <figcaption><strong>La Recherche (1791)</strong> — Digital historical depiction of Bruny d’Entrecasteaux’s ship.</figcaption>
         </figure>
-        <p class="source-credit">Read more: <a href="details/Entre03E.html" target="_blank" rel="noopener noreferrer">La Recherche</a></p>
+        <!-- Passages et images repris de details/Entre03E.html, que la carte ouvre pour les lieux nommés d’après le navire :
+             toute correction est à reporter dans les deux pages. -->
+        <section class="approfondir" aria-labelledby="approfondir-en">
+            <h2 id="approfondir-en">More about the ship</h2>
+            <div class="columns">
+                <div class="text">
+                    <p><em>La Recherche</em>, formerly <em>La Truite</em>, was built in 1787 and originally intended for the transport of construction timber. She measured approximately 36 metres in length and 9.10 metres in breadth. The stowage plans of <em>La Recherche</em>, drawn by d’Auribeau in September 1791, indicate that, with her masts fitted but still in an unloaded condition, the vessel had a draught of 2.54 metres forward and 2.79 metres aft. Once the iron ballast had been put in place, positioned as far aft as possible, these figures increased to 2.71 and 3.30 metres respectively. The loading of provisions, water and equipment required for the expedition would further increase her draught considerably.</p>
+                    <p>The alterations made during the ship's fitting-out included the construction of an orlop deck, the clearing of part of the gundeck for cannons, the addition of a poop cabin for the captain's use on the after quarterdeck, and the doubling and nailing of the hull. The main innovation was in the galleys, which were built of iron instead of brick and designed to burn coal rather than wood.</p>
+                </div>
+                <div class="documents">
+                    <figure class="figure">
+                        <div class="plans">
+                            <picture>
+                                <source srcset="img/larecherche_arrimage_1.avif" type="image/avif">
+                                <img src="details/Entre03_plan-arrimage-1.jpg" data-grand="details/Entre03_plan-arrimage-1.jpg" width="3046" height="4263" alt="Plan of the poop deck and fittings of La Recherche, with handwritten annotations" loading="lazy" decoding="async">
+                            </picture>
+                            <picture>
+                                <source srcset="img/larecherche_arrimage_2.avif" type="image/avif">
+                                <img src="details/Entre03_plan-arrimage-2.jpg" data-grand="details/Entre03_plan-arrimage-2.jpg" width="3191" height="4320" alt="Plan of the storerooms of La Recherche, with handwritten annotations" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <figcaption>Two of the stowage plans of <em>La Recherche</em>, drawn by d’Auribeau in September 1791, showing the arrangement of the iron ballast, casks, provisions, equipment and various storerooms (for wood, salt, bread, vegetables, ship’s biscuit, goods for barter, as well as storerooms reserved for the surgeon, the commander of the expedition, etc.).<br>Archives nationales, Marine 5 JJ 13C, pp. 36–42. Illustrations reproduced in Hélène Richard’s book.</figcaption>
+                    </figure>
+                </div>
+                <div class="references">
+                    <h3>References</h3>
+                    <ul>
+                        <li>D’Auribeau, <em>Plans d’arrimage de la Recherche</em>, September 1791, Archives nationales, Marine 5 JJ 13C, pp. 36-42.</li>
+                        <li>La Billardière, <em>Relation du voyage à la recherche de La Pérouse</em>, 1799, vol. I (measurements found in the 1800 English edition, p. 3).</li>
+                        <li>Richard, H. (1986), <em>Le voyage d'Entrecasteaux à la recherche de Lapérouse</em>, Éditions du CTHS, Paris, pp. 74-80.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
     </main>
 
@@ -246,5 +329,6 @@
             }
         })();
     </script>
+    <script src="js/agrandir-illustrations.js?v=20261230b"></script>
 </body>
 </html>
