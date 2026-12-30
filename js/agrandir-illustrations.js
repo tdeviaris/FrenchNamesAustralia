@@ -11,7 +11,6 @@
     const STYLE_FICHE = `
         .agrandir {
             display: block;
-            position: relative;
             width: 100%;
             padding: 0;
             border: 0;
@@ -19,17 +18,10 @@
             background: none;
             cursor: zoom-in;
         }
-        .agrandir::after {
-            content: '';
-            position: absolute;
-            right: 10px;
-            bottom: 10px;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(31, 31, 31, 0.75) center / 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M12.8 12.8 17.5 17.5M8.5 6v5M6 8.5h5'/%3E%3C/svg%3E");
+        .agrandir img { transition: opacity 0.2s ease; }
+        @media (hover: hover) {
+            .agrandir:hover img { opacity: 0.85; }
         }
-        .agrandir:hover::after { background-color: #0056b3; }
         .agrandir:focus-visible { outline: 3px solid #4c9be8; outline-offset: 3px; }
     `;
 
