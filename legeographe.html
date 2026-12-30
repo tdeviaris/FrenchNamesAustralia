@@ -118,8 +118,12 @@
 
         /* En haut de la fiche : les vues cotées et, à côté, le visuel 3D, qui en prend toute la hauteur. L'image est plus haute
            que nécessaire : seuls du ciel et de la mer sont rognés, jamais le navire. */
-        .visuels { margin-bottom: 28px; }
+        .visuels { margin-bottom: 26px; padding-bottom: 28px; border-bottom: 1px solid #ddd; }
         .visuels .figure { margin: 0; }
+        .visuels .figure figcaption { text-align: left; }
+        @media (min-width: 861px) {
+            .visuels .figure figcaption { text-align: justify; hyphens: auto; }
+        }
         .modele-3d {
             align-self: stretch;
             display: flex;
@@ -292,7 +296,7 @@
                         <tr><th>Tonnage</th><td>350 tonneaux</td></tr>
                         <tr><th>Longueur</th><td>40,3 m (124 pieds)</td></tr>
                         <tr><th>Largeur</th><td>9,7 m (30 pieds)</td></tr>
-                        <tr><th>Tirant d’eau</th><td>3,9 m (12 pieds)</td></tr>
+                        <tr><th>Tirant d’eau</th><td>4,66 m (14 pieds 4 pouces)</td></tr>
                         <tr><th>Propulsion</th><td>Voiles</td></tr>
                         <tr>
                             <th>Armement</th>
@@ -423,7 +427,7 @@
                         <tr><th>Tons burthen</th><td>350 tons</td></tr>
                         <tr><th>Length</th><td>40.3 m</td></tr>
                         <tr><th>Beam</th><td>9.7 m</td></tr>
-                        <tr><th>Draught</th><td>3.9 m</td></tr>
+                        <tr><th>Draught</th><td>4.66 m</td></tr>
                         <tr><th>Propulsion</th><td>Sail</td></tr>
                         <tr>
                             <th>Armament</th>
