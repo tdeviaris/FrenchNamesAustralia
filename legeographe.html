@@ -66,6 +66,23 @@
         }
         .source-credit a { color: #0056b3; }
 
+        .approfondir { margin-top: 28px; padding-top: 22px; border-top: 1px solid #ddd; }
+        .approfondir h2 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.3; }
+        .approfondir h3 { margin: 0 0 8px; font-size: 1rem; }
+        .approfondir .figure:first-child { margin-top: 0; }
+        .approfondir .figure + .figure { margin-top: 24px; }
+        .approfondir .figure img { max-width: 540px; margin: 0 auto; }
+        .approfondir .figure-haute img { max-width: 360px; }
+        .approfondir .figure figcaption { font-size: 0.85rem; }
+        .approfondir a { color: #0056b3; }
+        .references ul { margin: 0; padding-left: 18px; font-size: 0.85rem; line-height: 1.5; color: #555; }
+        .references li { margin: 4px 0; }
+        /* Sur grand écran, les références se placent sous le texte, à côté des images. */
+        @media (min-width: 861px) {
+            .approfondir .columns { grid-template-rows: auto 1fr; }
+            .approfondir .documents { grid-column: 2; grid-row: 1 / span 2; }
+        }
+
         .specs {
             width: 100%;
             border-collapse: separate;
@@ -301,8 +318,60 @@
             </picture>
             <figcaption><strong>Le Géographe (1800)</strong> — Évocation historique numérique du navire de Nicolas Baudin.</figcaption>
         </figure>
-        <p class="source-credit">Pour approfondir : <a href="details/Baudin409F.html" target="_blank" rel="noopener noreferrer">Le Géographe</a></p>
         <p class="source-credit">Sources de l’armement : pour l’expédition, journal de Pierre-Guillaume Gicquel (Archives nationales, Marine, 5JJ55) ; pour les autres dates, Winfield et Roberts (2015), p. 173, cités par <a href="https://en.wikipedia.org/wiki/French_corvette_G%C3%A9ographe" target="_blank" rel="noopener noreferrer">Wikipédia</a>.</p>
+
+        <!-- Texte et images repris de details/Baudin409F.html, que la carte ouvre pour les lieux nommés d’après le navire :
+             toute correction est à reporter dans les deux pages. -->
+        <section class="approfondir" aria-labelledby="approfondir-fr">
+            <h2 id="approfondir-fr">Pour approfondir</h2>
+            <div class="columns">
+                <div class="text">
+                    <p>Sur le plan nautique, le bâtiment fut adapté aux conditions de la navigation océanique. Son bordage de bois, vulnérable au taret commun — petit mollusque bivalve capable d’attaquer les coques — fut enlevé et remplacé par un doublage de cuivre, destiné à mieux protéger la carène pendant les longues traversées. Ses dimensions limitaient cependant sa capacité à s’approcher des côtes basses, mal connues ou dangereuses. Les reconnaissances détaillées du littoral furent donc souvent effectuées par les embarcations du bord — canots, chaloupes ou autres petites unités envoyées depuis le navire — puis, après l’escale de Port Jackson, par <em>Le Casuarina</em>, bâtiment plus petit, spécialement acquis pour faciliter l’exploration des eaux côtières.</p>
+                    <p>Le bâtiment avait également été aménagé en fonction des préoccupations sanitaires propres aux longues traversées. Une cuisine d’un nouveau type, inspirée du modèle dit « à la Kersaint », était dotée d’un système d’aérage destiné à « remédier à la corruption perpétuelle de l’air dans l’intérieur des vaisseaux ». Des filtres spéciaux devaient aussi permettre de purifier l’eau altérée par le séjour prolongé en mer. Ces dispositifs, toutefois, ne répondirent pas pleinement aux espérances placées en eux. Dès la première escale du voyage, à Ténériffe, l’officier Ronsard observa qu’« en rade de Ténériffe on avoit été obligé de faire quelques changements à la cuisine. L’usage à la mer pendant la traversée n’avoit pas répondu à ce qu’on devoit attendre ».</p>
+                    <p>D’autres aménagements firent également l’objet de réserves dès la préparation du voyage. Après avoir décrit le <em>Géographe</em> comme « une fort belle corvette », le lieutenant de vaisseau Gicquel en souligna néanmoins plusieurs limites pratiques. Ses réserves portaient notamment sur l’insuffisance du lest, l’absence de certaines cloisons dans la cale et l’entrepont, le manque d’aération et de lumière dans plusieurs espaces, ainsi que la petitesse de la teugue destinée à Baudin. La mâture lui paraissait en outre trop haute et insuffisamment soutenue ; il recommanda de renforcer les haubans et les galhaubans, tout en constatant que ses observations, bien que reconnues comme fondées, ne semblaient pas devoir entraîner de modifications immédiates. Ces réserves contribuèrent vraisemblablement à sa décision de quitter l’expédition lors de l’escale à l’île de France, en mars-avril 1801.</p>
+                    <p>À bord du <em>Géographe</em>, la vie quotidienne associait navigation hauturière, reconnaissance côtière, travail scientifique et vie collective. Pour les officiers et les savants, le navire constituait un espace de traitement, de mise en ordre et de conservation des résultats de l’expédition. Les levés y étaient repris, compilés et mis au propre sous forme de cartes manuscrites mises au net. Les rapports de mission y étaient rédigés ; les dessins scientifiques étaient exécutés à partir des collections rapportées ; et les spécimens étaient préparés, classés et conservés.</p>
+                    <p>Le <em>Géographe</em> fonctionnait ainsi comme un véritable <em>laboratoire flottant</em>, c’est-à-dire comme un espace matériel où se jouait la survie scientifique des collections. Les naturalistes devaient y transformer les spécimens rapportés des reconnaissances en objets conservables, transportables et exploitables à leur retour en Europe. La cale, les caisses, les parchemins, les liqueurs alcooliques et les conditions atmosphériques du bord faisaient partie intégrante de cette chaîne de conservation. Péron insiste notamment sur les effets conjugués de la chaleur et de l’humidité, qui faisaient moisir les contenants et menaçaient directement l’intégrité des collections zoologiques. La conservation des animaux exigeait donc des choix techniques constants, en particulier dans l’usage des liqueurs alcooliques destinées à prévenir la corruption des spécimens.</p>
+                    <p>La vie à bord dépendait enfin d’une organisation matérielle stricte, rendue plus difficile par les problèmes de ravitaillement. À l’île de France, Baudin obtint avec peine des vivres en quantité limitée et souvent de mauvaise qualité. Il dut en conséquence régler avec le commis aux vivres une distribution quotidienne destinée à ménager les ressources les plus rares : deux rations d’arak par jour et une ration de bière à midi ; les jours de viande, un repas de riz ; les jours de légumes, un repas de pois à midi et un repas de riz le soir ; du café deux fois par décade, les 5 et 10 ; du pain frais une fois par décade, pour l’état-major comme pour l’équipage ; enfin, quelques bouteilles de vin de caisse réservées à l’état-major les 5 et 10 de chaque décade.</p>
+                    <p>Ainsi, <em>Le Géographe</em> doit être compris non seulement comme le principal bâtiment de l’expédition Baudin, mais aussi comme un véritable lieu de travail maritime : navire de commandement, base mobile pour les reconnaissances côtières, atelier cartographique, espace de conservation scientifique et microcosme organisé autour des contraintes sanitaires, alimentaires et matérielles de la navigation au long cours.</p>
+                    <p>Au départ du Havre, <em>Le Géographe</em> comptait 118 hommes à bord. Il s’agissait pour l’essentiel des membres de l’équipage, auxquels s’ajoutaient quelques passagers et personnes embarquées sans autorisation. Les effectifs évoluèrent ensuite tout au long du voyage, sous l’effet des maladies, des décès, des désertions, des débarquements et des transferts entre les navires de l’expédition.</p>
+                </div>
+                <div class="documents">
+                    <figure class="figure">
+                        <picture>
+                            <source srcset="img/legeographe_maquette.avif" type="image/avif">
+                            <img src="details/Baudin409E_html_image001.jpg" width="3129" height="2354" alt="Maquette du Géographe" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption>Modèle du <em>Géographe</em> réalisé par les Ateliers de la Ville du Havre.<br>Bois, cordage, métal. Longueur : 115 cm ; largeur : 35 cm ; hauteur : 80 cm.<br>Source : Muséum d’histoire naturelle du Havre, n° PEOc7.<br>© Muséum d’histoire naturelle, Le Havre.</figcaption>
+                    </figure>
+                    <figure class="figure figure-haute">
+                        <picture>
+                            <source srcset="img/legeographe_entete.avif" type="image/avif">
+                            <img src="details/Baudin409E_html_image002.jpg" width="1161" height="1326" alt="Le Géographe, figure extraite du papier à en-tête officiel du voyage de découvertes de Baudin" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption><em>Le Géographe</em>, figure extraite du papier à en-tête officiel du voyage de découvertes de Baudin, représentant les deux corvettes sous la bannière de « Bonaparte, Premier Consul ».<br>Auteur inconnu.<br>Impression sur papier, 10,5 × 20,2 cm.<br>Le Havre, France, Muséum d’histoire naturelle, MHNH inv. 13039-2.<br>© Muséum d’histoire naturelle, Le Havre.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="details/baudin409-geographe-vue-74.jpg" width="1050" height="555" alt="Manuscrit des proportions principales et du tirant d’eau du Géographe à la sortie du Havre" loading="lazy" decoding="async">
+                        <figcaption>« Proportions principales de la corvette <em>Le Géographe</em> », page 383 du volume I, chapitre IV, du journal historique et de la navigation du commandant Baudin.<br>Source : Archives nationales de France, ANF/MAR/5JJ/35, <a href="https://www.siv.archives-nationales.culture.gouv.fr/mm/media/download/FRAN_0044_00114_L-medium.jpg" target="_blank" rel="noopener noreferrer">vue n° 74</a>.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="details/baudin409-geographe-vue-75.jpg" width="1093" height="930" alt="Tableau manuscrit des dimensions de la mâture et des vergues du Géographe" loading="lazy" decoding="async">
+                        <figcaption>Dimensions de la mâture et des vergues du <em>Géographe</em>, dans le journal historique et de la navigation du commandant Baudin.<br>Source : Archives nationales de France, ANF/MAR/5JJ/35, <a href="https://www.siv.archives-nationales.culture.gouv.fr/mm/media/download/FRAN_0044_00115_L-medium.jpg" target="_blank" rel="noopener noreferrer">vue n° 75</a>.</figcaption>
+                    </figure>
+                </div>
+                <div class="references">
+                    <h3>Références</h3>
+                    <ul>
+                        <li>Freycinet, L. (1815), <em>Voyage de découvertes aux terres australes</em>, navigation et géographie, op. cit., pp. 108, 157–167.</li>
+                        <li>Péron, F. (2011), <em>Voyage de découvertes aux Terres australes</em>, tome 1, pp. 61, 68–101.</li>
+                        <li>Péron, F., continué par Freycinet, L. (2011), <em>Voyage de découvertes aux Terres australes</em>, tome 2, op. cit., pp. 374, 380.</li>
+                        <li>Baudin, N. (1974), <em>The Journal of Post Captain Nicolas Baudin</em>, traduction de Christine Cornell, p. 197.</li>
+                        <li>Baudin, N. (2001), <em>Mon voyage aux terres australes</em>, dans <em>Mon voyage aux terres australes. Journal personnel du commandant Baudin illustré par Lesueur et Petit</em>, Imprimerie nationale, Le Havre, pp. 112–113, 63, 96.</li>
+                        <li>Jangoux, M. (2013), <em>Le Voyage aux Terres australes du commandant Nicolas Baudin : Genèse et préambule (1798-1800)</em>, Presses de l’Université Paris-Sorbonne, pp. 37–38.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
 
     <div data-lang="en">
@@ -380,8 +449,60 @@
             </picture>
             <figcaption><strong>Le Géographe (1800)</strong> — Digital historical depiction of Nicolas Baudin’s ship.</figcaption>
         </figure>
-        <p class="source-credit">Read more: <a href="details/Baudin409E.html" target="_blank" rel="noopener noreferrer">Le Géographe</a></p>
         <p class="source-credit">Sources for the armament: for the expedition, the journal of Pierre-Guillaume Gicquel (Archives nationales, Marine, 5JJ55); for the other dates, Winfield and Roberts (2015), p. 173, cited by <a href="https://en.wikipedia.org/wiki/French_corvette_G%C3%A9ographe" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
+
+        <!-- Texte et images repris de details/Baudin409E.html, que la carte ouvre pour les lieux nommés d’après le navire :
+             toute correction est à reporter dans les deux pages. -->
+        <section class="approfondir" aria-labelledby="approfondir-en">
+            <h2 id="approfondir-en">More about the ship</h2>
+            <div class="columns">
+                <div class="text">
+                    <p>Refitted for a long-distance voyage of exploration, <em>Le Géographe</em> was adapted to the practical, scientific, and nautical demands of the expedition. Her original wooden planking, vulnerable to the common shipworm — a small bivalve mollusc capable of boring into and weakening hulls — was removed and replaced with copper sheathing, intended to protect the vessel’s bottom during prolonged crossings. Yet the very dimensions that made her suitable for oceanic navigation also limited her ability to approach low-lying, poorly charted, or hazardous shores. Detailed coastal reconnaissance therefore had to be carried out from the ship’s boats — canoes, longboats, and other small craft sent out from the vessel — and, after the expedition’s stopover at Port Jackson, by <em>Le Casuarina</em>, a smaller vessel specially acquired to facilitate the exploration of shallow coastal waters.</p>
+                    <p>The ship had also been fitted out with the sanitary challenges of long voyages in mind. A new type of galley, inspired by the so-called “Kersaint” model, was equipped with a ventilation system intended to “remedy the perpetual corruption of the air inside ships”. Special filters were also installed to purify water that had deteriorated through prolonged storage at sea. These innovations, however, did not fully live up to expectations. As early as the first stopover of the voyage, at Tenerife, the officer Ronsard observed that “in the roadstead of Tenerife, it had been necessary to make some changes to the galley. Its use at sea during the crossing had not answered what had been expected of it.”</p>
+                    <p>Other aspects of the vessel’s arrangement were questioned even before the expedition was fully under way. Lieutenant Gicquel described the <em>Géographe</em> as “a very fine corvette”, but nevertheless drew attention to several practical shortcomings. He noted, in particular, the insufficiency of the ballast, the absence of certain partitions in the hold and between-decks, the lack of air and light in several compartments, and the small size of the forecastle intended for Baudin. The masting, in his view, was too high and insufficiently supported; he recommended strengthening the shrouds and backstays, while also observing that, although his remarks were acknowledged as well founded, they did not appear likely to produce any immediate changes. These reservations probably contributed to his decision to leave the expedition during the stopover at Île de France in March–April 1801.</p>
+                    <p>Life on board the <em>Géographe</em> brought together oceanic navigation, coastal reconnaissance, scientific labour, and the routines of a tightly ordered collective existence. For the officers and scientists, the ship was not merely a means of transport, but a working space in which the results of the expedition were processed, organized, and preserved. Surveys were checked, compiled, and copied out as finished manuscript charts. Mission reports were drafted; scientific drawings were made from the collections brought back on board; and specimens were prepared, classified, and conserved.</p>
+                    <p>In this sense, the <em>Géographe</em> functioned as a true <em>floating laboratory</em>: a material space in which the scientific survival of the expedition’s collections was constantly at stake. The naturalists had to transform the specimens gathered during coastal excursions into objects capable of surviving transport, storage, and later study in Europe. The hold, the crates, the parchment, the alcoholic preservatives, and the atmospheric conditions on board all formed part of this fragile chain of conservation. Péron repeatedly emphasized the combined effects of heat and humidity, which caused containers to mould and directly threatened the integrity of the zoological collections. Preserving animals therefore required continual technical decisions, especially concerning the use of alcoholic liquids intended to prevent the corruption and decay of specimens.</p>
+                    <p>The organization of daily life also depended on strict material discipline, made all the more difficult by problems of supply. At Île de France, Baudin obtained provisions only with difficulty, in limited quantities and often of poor quality. He was therefore obliged to agree with the purser on a daily distribution designed to husband the scarcest resources: two rations of arrack per day and one ration of beer at noon; on meat days, one meal of rice; on vegetable days, one meal of peas at noon and one of rice in the evening; coffee twice per <em>décade</em>, on the fifth and tenth days; fresh bread once per <em>décade</em>, for both officers and crew; and, finally, a few bottles of case wine reserved for the officers on the fifth and tenth days of each <em>décade</em>.</p>
+                    <p><em>Le Géographe</em> should therefore be understood not simply as the principal vessel of the Baudin expedition, but as one of its central sites of work and knowledge. She was at once a command ship, a mobile base for coastal reconnaissance, a cartographic workshop, a space of scientific preservation, and a social microcosm shaped by the sanitary, dietary, spatial, and material constraints of long-distance navigation.</p>
+                    <p>When she left Le Havre, <em>Le Géographe</em> carried 118 men on board. Most were members of the crew, joined by a small number of passengers and persons embarked without authorization. The ship’s complement changed throughout the voyage, affected by illness, death, desertion, disembarkation, and transfers between the vessels of the expedition.</p>
+                </div>
+                <div class="documents">
+                    <figure class="figure">
+                        <picture>
+                            <source srcset="img/legeographe_maquette.avif" type="image/avif">
+                            <img src="details/Baudin409E_html_image001.jpg" width="3129" height="2354" alt="Model of Le Géographe" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption>Model of the <em>Géographe</em> made by the Ateliers de la Ville du Havre.<br>Wood, cordage, metal. Length: 115 cm; width: 35 cm; height: 80 cm.<br>Source: Muséum d’histoire naturelle du Havre, no. PEOc7.<br>© Muséum d’histoire naturelle, Le Havre.</figcaption>
+                    </figure>
+                    <figure class="figure figure-haute">
+                        <picture>
+                            <source srcset="img/legeographe_entete.avif" type="image/avif">
+                            <img src="details/Baudin409E_html_image002.jpg" width="1161" height="1326" alt="Le Géographe, figure taken from the official letterhead for Baudin’s voyage of discovery" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption><em>Le Géographe</em>, figure taken from the official letterhead for Baudin’s voyage of discovery, showing the two corvettes under the banner of “Bonaparte, First Consul”.<br>Author unknown.<br>Print on paper, 10.5 × 20.2 cm.<br>Le Havre, France, Muséum d’histoire naturelle, MHNH inv. 13039-2.<br>© Muséum d’histoire naturelle, Le Havre.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="details/baudin409-geographe-vue-74.jpg" width="1050" height="555" alt="Manuscript showing the principal dimensions and draught of Le Géographe on leaving Le Havre" loading="lazy" decoding="async">
+                        <figcaption>“Proportions principales de la corvette <em>Le Géographe</em>”, page 383 of volume I, chapter IV, of Commander Baudin’s historical and navigational journal.<br>Source: Archives nationales de France, ANF/MAR/5JJ/35, <a href="https://www.siv.archives-nationales.culture.gouv.fr/mm/media/download/FRAN_0044_00114_L-medium.jpg" target="_blank" rel="noopener noreferrer">image no. 74</a>.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="details/baudin409-geographe-vue-75.jpg" width="1093" height="930" alt="Manuscript table listing the dimensions of the masts and yards of Le Géographe" loading="lazy" decoding="async">
+                        <figcaption>Dimensions of the <em>Géographe</em>’s masts and yards, from Commander Baudin’s historical and navigational journal.<br>Source: Archives nationales de France, ANF/MAR/5JJ/35, <a href="https://www.siv.archives-nationales.culture.gouv.fr/mm/media/download/FRAN_0044_00115_L-medium.jpg" target="_blank" rel="noopener noreferrer">image no. 75</a>.</figcaption>
+                    </figure>
+                </div>
+                <div class="references">
+                    <h3>References</h3>
+                    <ul>
+                        <li>Freycinet, L. (1815), <em>Voyage de découvertes aux terres australes</em>, Navigation et Géographie, op. cit., pp. 108, 157–167.</li>
+                        <li>Péron, F. (2011), <em>Voyage de découvertes aux Terres Australes</em>, vol. 1, pp. 61, 68–101.</li>
+                        <li>Péron, F., continued by Freycinet, L. (2011), <em>Voyage de découvertes aux Terres Australes</em>, vol. 2, op. cit., pp. 374, 380.</li>
+                        <li>Baudin, N. (1974), <em>The Journal of Post Captain Nicolas Baudin</em>, translated by Christine Cornell, p. 197.</li>
+                        <li>Baudin, N. (2001), <em>Mon voyage aux terres australes</em>, in <em>Mon voyage aux terres australes. Journal personnel du commandant Baudin illustré par Lesueur et Petit</em>, text translated by Jacqueline Bonnemains, with the collaboration of Jean-Marc Argentin and Martine Marin, Imprimerie nationale, Le Havre, pp. 112–113, 63, 96.</li>
+                        <li>Jangoux, M. (2013), <em>Le Voyage aux Terres australes du commandant Nicolas Baudin : Genèse et préambule (1798–1800)</em>, Presses de l’Université Paris-Sorbonne, pp. 37–38.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
     </main>
 
