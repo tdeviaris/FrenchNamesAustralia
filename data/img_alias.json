@@ -12,7 +12,6 @@
  "Baudin028_Img.jpg": "Baudin022_Img.jpg",
  "Baudin034_Carte.avif": "Baudin021_Carte.avif",
  "Baudin034_Carte.jpg": "Baudin023_Carte.jpg",
- "Baudin040_Carte.avif": "Baudin032_Carte.avif",
  "Baudin048_Img.jpg": "Baudin047_Img.jpg",
  "Baudin057_Carte.avif": "Baudin056_Carte.avif",
  "Baudin057_Carte.jpg": "Baudin056_Carte.jpg",
@@ -847,5 +846,9 @@
  "Entre53_Carte.jpg": "Entre51_Carte.jpg",
  "Entre54_Carte.jpg": "Entre51_Carte.jpg",
  "Entre55_Carte.jpg": "Entre51_Carte.jpg",
- "Entre66_Carte.jpg": "Entre65_Carte.jpg"
+ "Entre66_Carte.jpg": "Entre65_Carte.jpg",
+ "Baudin032_Carte.jpg": "Baudin017_Carte.jpg",
+ "Baudin032_Carte.avif": "Baudin017_Carte.avif",
+ "Baudin040_Carte.jpg": "Baudin056_Carte.jpg",
+ "Baudin040_Carte.avif": "Baudin056_Carte.avif"
 }
