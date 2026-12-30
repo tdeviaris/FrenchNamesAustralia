@@ -13,23 +13,14 @@ const copie = (code, suffixe) => {
 const origines = lit('data/img_sources.json');
 const lieux = ['baudin', 'entrecasteaux'].flatMap((nom) => lit(`data/${nom}.json`));
 
-// Ces illustrations attendent encore leur copie : leur site refuse les
-// téléchargements automatiques. Retirer un code d'ici dès sa copie en place.
-const EN_ATTENTE = new Set([
-  'Baudin333',
-]);
-
 test('chaque carte originale a sa copie locale', () => {
   const manquantes = lieux.filter((l) => l.mapUrl?.trim() && !existsSync(copie(l.code, 'Carte')));
   assert.deepEqual(manquantes.map((l) => l.code), []);
 });
 
-test('chaque illustration a sa copie locale, sauf celles qui attendent', () => {
-  const manquantes = lieux
-    .filter((l) => l.imgUrl?.trim() && !existsSync(copie(l.code, 'Img')))
-    .map((l) => l.code)
-    .filter((code) => !EN_ATTENTE.has(code));
-  assert.deepEqual(manquantes, []);
+test('chaque illustration a sa copie locale', () => {
+  const manquantes = lieux.filter((l) => l.imgUrl?.trim() && !existsSync(copie(l.code, 'Img')));
+  assert.deepEqual(manquantes.map((l) => l.code), []);
 });
 
 test('aucune copie ne date d\'une adresse remplacée depuis', () => {
