@@ -497,7 +497,7 @@
                 }
             });
 
-            // ships.html#3d-legeographe (lien de la page Ressources) ouvre directement la maquette 3D de ce navire.
+            // ships.html#3d-legeographe ouvre directement la maquette 3D de ce navire.
             window.addEventListener('load', () => {
                 const navire = /^#3d-([a-z-]+)$/.exec(window.location.hash);
                 if (!navire) return;
