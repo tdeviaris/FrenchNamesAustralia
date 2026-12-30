@@ -134,8 +134,9 @@ test('words about images in general do not narrow the search', async () => {
   // en tête, sans écarter le reste.
   const photos = await search({ query: 'photos de lieux', language: 'fr', limit: 30 });
   assert.ok(photos.items.every((item) => item.collection === 'place_photos'));
+  // Les 40 planches de l'atlas, et les émeus de Lesueur sur la fiche de la Ravine des Casoars.
   for (const query of ['dessins de Lesueur', 'photos de Lesueur']) {
-    assert.equal((await search({ query, language: 'fr', limit: 1 })).total, 40, query);
+    assert.equal((await search({ query, language: 'fr', limit: 1 })).total, 41, query);
   }
 });
 

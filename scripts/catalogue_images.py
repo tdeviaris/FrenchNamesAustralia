@@ -79,7 +79,7 @@ PLANCHES = {
 PHOTOS = {
     f'{code}_Img.jpg'
     for code in (
-        'Baudin020 Baudin027 Baudin062 Baudin216 Baudin225 Baudin311 Baudin342 Baudin357 Baudin365 Baudin383 '
+        'Baudin020 Baudin027 Baudin062 Baudin207 Baudin216 Baudin225 Baudin311 Baudin342 Baudin357 Baudin365 Baudin383 '
         'Baudin385 Baudin390 Entre04 Entre49 Entre65 Flinders009 Flinders011 Flinders044 Flinders071 Flinders082 '
         'Flinders086 Flinders094 Flinders104 Flinders109 Flinders133 Flinders147 Flinders162 Flinders196 '
         'Flinders201 Flinders219 Flinders224 Flinders276'
