@@ -16,7 +16,7 @@ const lieux = ['baudin', 'entrecasteaux'].flatMap((nom) => lit(`data/${nom}.json
 // Ces illustrations attendent encore leur copie : leur site refuse les
 // téléchargements automatiques. Retirer un code d'ici dès sa copie en place.
 const EN_ATTENTE = new Set([
-  'Baudin324', 'Baudin329', 'Baudin330', 'Baudin333', 'Baudin341', 'Baudin358', 'Entre01',
+  'Baudin333',
 ]);
 
 test('chaque carte originale a sa copie locale', () => {
