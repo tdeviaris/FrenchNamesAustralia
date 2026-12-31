@@ -68,11 +68,6 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 6px; }
         .card { border: 1px solid #e3e7ed; border-radius: 10px; padding: 18px; background: #fafbfd; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
         .card h4 { margin: 0 0 10px; color: #1f2a44; font-size: 1.1rem; }
-        .collaboration { margin-top: 24px; padding: 18px clamp(18px, 2.5vw, 28px); }
-        .collaboration h3 { margin: 0; font-size: 1.2rem; color: #1f2a44; }
-        .collaboration p { margin: 8px 0 0; }
-        .collaboration a { text-decoration: underline; text-underline-offset: 3px; }
-        .collaboration a:hover { color: #1f2a44; }
         .card ul { margin: 0; padding-left: 18px; color: #3c3c3c; }
         .card li { margin: 6px 0; line-height: 1.5; }
 
@@ -130,6 +125,7 @@
                     <p data-i18n-html="about-author-bio">Née en France et formée à Paris, elle a enseigné l'histoire-géographie pendant 11 ans au sein de l'Éducation nationale française avant de soutenir un doctorat à Flinders University en 2003. Elle bénéficie actuellement d’un statut académique d’Adjunct Lecturer au College of Human Sciences and Culture de la Flinders University. Spécialisée dans la géographie historique, elle travaille sur les récits et la nomenclature des grandes expéditions françaises en Australie.</p>
                     <p data-i18n-html="about-author-publications">Auteure de publications dans des revues de référence telles que le <em>Journal of Historical Geography</em>, <em>The Great Circle</em> ou <em>Cybergeo</em>, elle fait autorité sur la question des toponymes français le long des côtes australiennes.</p>
                     <p data-i18n-html="about-author-scope">Ses recherches s'étendent aujourd'hui à la comparaison des nomenclatures françaises et britanniques issues des grandes expéditions, ainsi qu'aux méthodes cartographiques coloniales françaises en Indochine.</p>
+                    <p id="collaboration-title" data-i18n-html="about-author-collaboration">Dany Bréelle a collaboré avec Wolf Mayer, géologue émérite de l’Australian National University à Canberra, dont les travaux ont notamment porté sur les <a class="inline-link" href="https://openresearch-repository.anu.edu.au/bitstreams/4e4a589a-4779-4645-a66f-348ae6f000cc/download" target="_blank" rel="noopener noreferrer">recherches géologiques</a> de l’expédition Baudin en Australie (1801–1803). Leurs recherches communes ont porté sur les savants de l’expédition et sur la nomenclature géographique qui en est issue. Croisant leurs regards de géographe et de géologue, ils envisagent aujourd’hui une publication commune consacrée aux voyages français de découverte et à leurs contributions à la connaissance de l’Australie.</p>
                     <p style="margin-top: 14px; color: var(--muted); font-size: 0.95rem;" data-i18n-html="about-author-position"></p>
                 </div>
                 <div class="portrait">
@@ -157,13 +153,7 @@
                 </div>
             </div>
 
-            <section class="card collaboration" aria-labelledby="collaboration-title">
-                <h3 id="collaboration-title" data-i18n="collaboration-title">Collaboration scientifique</h3>
-                <p data-i18n-html="collaboration-mayer"><strong>Wolf Mayer</strong>, géologue émérite de l’Australian National University (ANU), à Canberra, a consacré d’importants travaux aux <a class="inline-link" href="https://openresearch-repository.anu.edu.au/bitstreams/4e4a589a-4779-4645-a66f-348ae6f000cc/download" target="_blank" rel="noopener noreferrer">recherches géologiques</a> menées en Australie par les membres de l’expédition Baudin (1801–1803).</p>
-                <p data-i18n="collaboration-project">Dany Bréelle et Wolf Mayer ont collaboré à des recherches sur la toponymie française de l’époque napoléonienne en Australie. Réunissant leurs perspectives respectives de géographe et de géologue, ils poursuivent aujourd’hui leur réflexion autour d’un projet commun de publication consacré aux voyages français de découverte et à leurs contributions à la connaissance de l’Australie.</p>
-            </section>
-
-            <div class="grid" style="margin-top: 18px;">
+            <div class="grid" style="margin-top: 26px;">
                 <div class="card">
                     <h4 data-i18n="about-author-expertise-title">Domaines d'expertise</h4>
                     <ul>
@@ -202,7 +192,7 @@
     <div data-include-footer></div>
 
     <script src="commun/js/traductions-communes.js?v=20261003"></script>
-    <script src="js/translations.js?v=20261227"></script>
+    <script src="js/translations.js?v=mayer-bio"></script>
     <script src="commun/js/main.js?v=20260309"></script>
 </body>
 </html>
