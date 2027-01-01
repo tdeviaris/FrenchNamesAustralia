@@ -9,19 +9,21 @@ import { SITE_URL, siteUrl } from './site.js';
 
 // Les clients gardent la vue en mémoire d'après cette adresse : changer le
 // numéro quand navire-3d.html change.
-export const SHIP_VIEW_URI = 'ui://frenchplacenames/navire-3d-v2.html';
+export const SHIP_VIEW_URI = 'ui://frenchplacenames/navire-3d-v3.html';
 export const SHIP_VIEW_MIME_TYPE = 'text/html;profile=mcp-app';
 
-const VIEWER_URL = siteUrl('lib/model-viewer/model-viewer.min.js?v=4.4.0');
+const VIEWER_URL = siteUrl('lib/navire-3d/navire-3d.min.js?v=20270101');
 const CLIENT_URL = siteUrl('lib/ext-apps/app-with-deps.js?v=1.7.5');
 const VIEW_TEMPLATE = readFileSync(new URL('./navire-3d.html', import.meta.url), 'utf8');
 
-// Même édition des modèles que les pages des navires : un test le vérifie.
+// Mêmes modèles et mêmes réglages que les pages des navires : un test le vérifie.
+// `octets` : taille du modèle, pour le pourcentage chargé ; `bordage` : voir lib/navire-3d.
 const SHIPS = {
   geographe: {
     name: 'Le Géographe',
     page: 'legeographe.html',
     model: 'img/legeographe.glb?v=20261229',
+    bytes: 7183804,
     picture: 'img/legeographe_3d_vignette.jpg',
     alt: {
       fr: 'Modèle 3D de la corvette Le Géographe sous voiles',
@@ -48,6 +50,8 @@ const SHIPS = {
     name: 'Le Naturaliste',
     page: 'lenaturaliste.html',
     model: 'img/lenaturaliste.glb?v=20261230',
+    bytes: 6310996,
+    planking: [-0.034, 0.0019],
     picture: 'img/lenaturaliste_3d_vignette.jpg',
     alt: {
       fr: 'Modèle 3D de la gabare Le Naturaliste sous voiles',
@@ -83,12 +87,14 @@ const PICTURES = {
 
 // Ce que la vue doit savoir de chaque navire. Le client lui dit ensuite lequel montrer.
 const VIEW_SHIPS = Object.fromEntries(
-  Object.entries(SHIPS).map(([ship, { name, page, model, picture, alt, fr, en }]) => [
+  Object.entries(SHIPS).map(([ship, { name, page, model, bytes, planking, picture, alt, fr, en }]) => [
     ship,
     {
       nom: name,
       page: siteUrl(page),
       modele: siteUrl(model),
+      octets: bytes,
+      bordage: planking,
       image: siteUrl(picture),
       alt,
       sources: { fr: fr.sources, en: en.sources },

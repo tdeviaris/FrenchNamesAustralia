@@ -18,7 +18,8 @@ npm install three@0.180.0 esbuild@0.28.2
 NODE_PATH=$PWD/node_modules npx esbuild <site>/lib/navire-3d/navire-3d.js --bundle --minify --format=esm --target=es2021 --legal-comments=eof --outfile=<site>/lib/navire-3d/navire-3d.min.js
 ```
 
-Changer ensuite le `?v=` de `VISIONNEUSE` dans `legeographe.html` et `lenaturaliste.html`, puis recopier le paquet dans
+Changer ensuite le `?v=` de `VISIONNEUSE` dans `legeographe.html` et `lenaturaliste.html`, et celui de `VIEWER_URL`
+dans `mcp/navire3d.js` (vue 3D du serveur MCP), puis recopier le paquet dans
 `lib/navire-3d/` du site Flinders (page `investigator.html`) et y changer le même numéro.
 
 ## Ajouter un navire

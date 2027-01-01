@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -83,7 +83,7 @@ test('every website file the view and the answers name is in the repository', as
     const files = [...texts.join('\n').matchAll(/https:\/\/www\.frenchplacenames\.au\/([^"'`\s?#]+)/g)]
       .map(([, file]) => file);
     for (const { file: ship } of SHIPS) assert.ok(files.includes(`img/${ship}.glb`), ship);
-    assert.ok(files.some((file) => file.endsWith('model-viewer.min.js')));
+    assert.ok(files.some((file) => file.endsWith('navire-3d.min.js')));
     assert.deepEqual(files.filter((file) => !existsSync(new URL(file, ROOT))), []);
   });
 });
@@ -95,6 +95,25 @@ test('the view shows the same edition of each model as its website page', async 
       const page = readFileSync(new URL(`${file}.html`, ROOT), 'utf8');
       const published = page.match(new RegExp(`img/${file}\\.glb\\?v=\\d+`))[0];
       assert.ok(view.text.includes(published), published);
+    }
+  });
+});
+
+test('the view uses the viewer and the settings of the website pages', async () => {
+  await withClient(async (client) => {
+    const view = await readView(client);
+    const ships = JSON.parse(view.text.match(/const NAVIRES = (\{.*\});/)[1]);
+    for (const { ship, file } of SHIPS) {
+      const page = readFileSync(new URL(`${file}.html`, ROOT), 'utf8');
+      const [viewer] = page.match(/lib\/navire-3d\/navire-3d\.min\.js\?v=[\w-]+/);
+      assert.ok(view.text.includes(`${SITE}/${viewer}'`), viewer);
+
+      const { size } = statSync(new URL(`img/${file}.glb`, ROOT));
+      assert.equal(ships[ship].octets, size);
+      assert.equal(Number(page.match(/const OCTETS = (\d+);/)[1]), size);
+
+      const planking = page.match(/bordage: (\[[^\]]+\])/);
+      assert.deepEqual(ships[ship].bordage, planking ? JSON.parse(planking[1]) : undefined);
     }
   });
 });

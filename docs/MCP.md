@@ -68,12 +68,12 @@ Detailed result lists are paginated. Pagination never limits `analyze_toponyms`,
 
 `show_ship_3d` follows the [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) standard, so one view serves Claude, ChatGPT, and the other hosts that implement it. The tool names a `ui://` resource, `mcp/navire-3d.html`, which the host renders in a sandboxed frame. The frame loads the viewer, the model, and the MCP Apps client from the website, the only origin its content security policy allows.
 
-- `mcp/navire3d.js` holds the addresses and the texts of each ship. A model address must match the one in the page of its ship, `legeographe.html` or `lenaturaliste.html`; a test checks it.
+- `mcp/navire3d.js` holds the addresses and the texts of each ship. The viewer, the model address, and its settings must match those in the page of its ship, `legeographe.html` or `lenaturaliste.html`; a test checks it.
+- The viewer is `lib/navire-3d/navire-3d.min.js`, the same as on the ship pages (see its `LISEZMOI.md`).
 - One view serves both ships. It learns which one to show from the call (`ship`, `geographe` by default) or from the answer, and falls back to Le Géographe if the host sends neither within four seconds.
 - The pictures are read from literal paths: Vercel bundles only the files it can find that way, so a computed path would work locally and break the deployed server.
 - Hosts cache the view by its address. After changing `mcp/navire-3d.html` in production, raise the number in `SHIP_VIEW_URI`.
 - `lib/ext-apps/app-with-deps.js` is the browser client of `@modelcontextprotocol/ext-apps` 1.7.5, copied unchanged. The 2.x line needs version 2 of the MCP SDK.
-- The browser console reports a blocked WebAssembly module. It is an optional decoder of the viewer, which this model does not use.
 - `FNA_SITE_URL` points the view at another copy of the website, for tests only: `FNA_SITE_URL=http://localhost:3000 npm run mcp:dev`. That copy must send `Access-Control-Allow-Origin`.
 
 ### Images
@@ -158,7 +158,7 @@ fna://dataset/summary
 fna://toponyms/{code}/{language}
 fna://routes/{expedition}
 fna://journals/{date}
-ui://frenchplacenames/navire-3d-v2.html
+ui://frenchplacenames/navire-3d-v3.html
 ```
 
 Examples:
