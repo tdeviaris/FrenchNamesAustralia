@@ -195,9 +195,7 @@
             background: linear-gradient(#f7f9fc, #dfe6ee);
             color: #222;
         }
-        .vue-3d-scene,
-        .vue-3d model-viewer { width: 100%; height: 100%; }
-        .vue-3d model-viewer { background: transparent; --progress-bar-color: #0056b3; }
+        .vue-3d-scene { width: 100%; height: 100%; }
         .vue-3d-fermer {
             position: absolute;
             top: 14px;
@@ -515,8 +513,8 @@
     <dialog class="vue-3d" id="vue-3d" aria-label="Le Géographe, 3D">
         <div class="vue-3d-scene" id="vue-3d-scene"></div>
         <p class="vue-3d-etat" id="vue-3d-etat" role="status">
-            <span data-lang="fr">Chargement du modèle…</span>
-            <span data-lang="en">Loading the model…</span>
+            <span data-lang="fr">Chargement du modèle…<span data-avance-3d></span></span>
+            <span data-lang="en">Loading the model…<span data-avance-3d></span></span>
         </p>
         <p class="vue-3d-etat" id="vue-3d-echec" role="alert" hidden>
             <span data-lang="fr">Le modèle 3D n’a pas pu s’afficher. Vérifiez la connexion, puis rouvrez cette vue.</span>
@@ -540,59 +538,58 @@
             }
         })();
 
-        // Vue 3D : la visionneuse et le modèle (environ 8 Mo) ne sont chargés qu'à la première ouverture.
+        // Vue 3D : la visionneuse et le modèle (environ 3 Mo transférés) ne sont chargés qu'à la première ouverture.
+        // Mer, ciel, ombres et matières sont calculés par lib/navire-3d : le modèle ne contient que les formes.
         (function () {
-            const VISIONNEUSE = 'lib/model-viewer/model-viewer.min.js?v=4.4.0';
+            const VISIONNEUSE = 'lib/navire-3d/navire-3d.min.js?v=20270101';
             const MODELE = 'img/legeographe.glb?v=20261229';
+            const OCTETS = 7183804;
             const fenetre = document.getElementById('vue-3d');
             const scene = document.getElementById('vue-3d-scene');
             const etat = document.getElementById('vue-3d-etat');
             const echec = document.getElementById('vue-3d-echec');
+            const avance = document.querySelectorAll('[data-avance-3d]');
             const sansMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let vue = null;
             let echecs = 0;
+            let pertes = 0;
 
-            const signaleEchec = () => {
-                etat.hidden = true;
-                echec.hidden = false;
-                vue?.remove();
-                vue = null;
-                echecs += 1;
-            };
+            const affichePart = (part) => avance.forEach((e) => { e.textContent = part > 0 ? ` ${Math.round(part * 100)} %` : ''; });
 
             const prepare = async () => {
                 if (vue) return;
+                vue = true;
                 etat.hidden = false;
                 echec.hidden = true;
-                vue = document.createElement('model-viewer');
-                const reglages = {
-                    alt: document.documentElement.lang.startsWith('en') ? '3D model of the corvette Le Géographe under sail' : 'Modèle 3D de la corvette Le Géographe sous voiles',
-                    'camera-controls': '',
-                    'touch-action': 'none',
-                    'interaction-prompt': 'none',
-                    'camera-orbit': `142deg 76deg ${window.innerWidth < window.innerHeight ? 138 : 104}m`,
-                    'camera-target': '3.5m 17m 0m',
-                    'min-camera-orbit': 'auto auto 3m',
-                    'max-camera-orbit': 'auto 170deg 160m',
-                    'field-of-view': '32deg',
-                    'min-field-of-view': '12deg',
-                    'max-field-of-view': '45deg',
-                    'shadow-intensity': '0',
-                    'tone-mapping': 'neutral',
-                    'rotation-per-second': '9deg'
-                };
-                Object.entries(reglages).forEach(([nom, valeur]) => vue.setAttribute(nom, valeur));
-                if (!sansMouvement) vue.setAttribute('auto-rotate', '');
-                vue.addEventListener('load', () => { etat.hidden = true; });
-                vue.addEventListener('error', signaleEchec);
-                // La visionneuse mémorise les échecs par adresse : un nouvel essai demande une adresse nouvelle.
-                vue.setAttribute('src', echecs ? `${MODELE}&essai=${echecs}` : MODELE);
-                scene.append(vue);
+                affichePart(0);
+                // Un nouvel essai demande une adresse nouvelle : le navigateur mémorise l'échec d'un module.
+                const essai = echecs ? `&essai=${echecs}` : '';
                 try {
-                    await import(new URL(VISIONNEUSE, document.baseURI).href);
+                    const { creeVue } = await import(new URL(VISIONNEUSE + essai, document.baseURI).href);
+                    vue = await creeVue(scene, {
+                        modele: MODELE + essai,
+                        octets: OCTETS,
+                        alt: document.documentElement.lang.startsWith('en') ? '3D model of the corvette Le Géographe under sail' : 'Modèle 3D de la corvette Le Géographe sous voiles',
+                        tourne: !sansMouvement,
+                        orbite: [142, 76, window.innerWidth < window.innerHeight ? 138 : 104],
+                        cible: [3.5, 17, 0],
+                        surAvance: affichePart,
+                        // Carte graphique reprise par l'appareil : on reconstruit la vue, sauf si cela se répète.
+                        surPerte: () => {
+                            vue = null;
+                            pertes += 1;
+                            if (pertes > 2) echec.hidden = false;
+                            else if (fenetre.open) prepare();
+                        }
+                    });
                 } catch (erreur) {
-                    signaleEchec();
+                    console.error(erreur);
+                    scene.replaceChildren();
+                    vue = null;
+                    echecs += 1;
+                    echec.hidden = false;
                 }
+                etat.hidden = true;
             };
 
             const ouvre = () => {
